@@ -1,0 +1,17 @@
+{
+  "name": "@villesoftware/villeui-demos",
+  "version": "1.0.0",
+  "description": "Ville UI v1.0.0 (Guadalupe) Flagship Web Showcase Applications: West Texas Mountains Explorer (WTM), Texas 6-Man Football Analytics (DuckDB-WASM + Plotly.js), and 7-Theme Chameleon Widget Browser.",
+  "license": "MIT",
+  "author": "Chris Eskew (sqville / Ville Software)",
+  "repository": {
+    "type": "git",
+    "url": "github:Ville-Software/villeui-demos"
+  },
+  "scripts": {
+    "build": "node tools/build-demos.js",
+    "test": "node tools/test-demos.js",
+    "test:demos": "node tools/build-demos.js && node tools/test-demos.js",
+    "serve": "node tools/serve-dist.js 8095"
+  }
+}

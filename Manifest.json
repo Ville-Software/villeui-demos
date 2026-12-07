@@ -1,0 +1,22 @@
+{
+  "info": {
+    "name": "villeui-demos",
+    "summary": "Ville UI v1.0.0 (Guadalupe) Flagship Web Demos (WTM, SixMan, WidgetBrowser)",
+    "description": "Zero-cssuc, pure ES2025 .js showcase applications powered by @villeui/core v1.0.0.",
+    "license": "MIT",
+    "authors": [
+      {
+        "name": "Chris Eskew (sqville)",
+        "email": "sqville@gmail.com"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  "provides": {
+    "namespace": "villeuiapp",
+    "encoding": "utf-8",
+    "class": "source/class",
+    "resource": "source/resource",
+    "type": "application"
+  }
+}

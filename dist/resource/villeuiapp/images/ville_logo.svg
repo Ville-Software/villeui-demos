@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <title>Ville Software Official Logo</title>
+  <circle cx="40" cy="40" r="39" fill="#000000" />
+  <path
+    fill="#ffffff"
+    d="M 21 23.5 H 31.8 L 40.5 47.8 L 49.6 29.5 H 44 V 23.5 H 57.5 L 43.5 58.5 H 37.5 L 26.8 29.5 H 21 Z"
+  />
+</svg>

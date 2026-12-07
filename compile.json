@@ -1,0 +1,45 @@
+{
+  "$schema": "compile-schema.json",
+  "targets": [
+    {
+      "type": "source",
+      "outputPath": "dist",
+      "bundle": {
+        "include": ["ville.*", "villeuiapp.*"]
+      },
+      "exclude": []
+    }
+  ],
+  "defaultTarget": "source",
+  "locales": ["en"],
+  "environment": {
+    "qx.dynlocale": false,
+    "qx.dyntheme": false,
+    "ville.cssLayout": true,
+    "ville.cssEngine": "ville",
+    "ville.css.bundleAllThemes": true,
+    "ville.kernel.qxAliases": true
+  },
+  "applications": [
+    {
+      "class": "villeuiapp.Application",
+      "theme": "villeuiapp.theme.Theme",
+      "name": "wtm",
+      "title": "West Texas Mountains Explorer — Ville UI v1.0.0",
+      "default": true
+    },
+    {
+      "class": "villeuiapp.ApplicationSixMan",
+      "theme": "villeuiapp.theme.Theme",
+      "name": "sixman",
+      "title": "Texas 6-Man Football Stats (2022–2026) — Ville UI v1.0.0"
+    },
+    {
+      "class": "villeuiapp.ApplicationWidgetBrowser",
+      "theme": "villeuiapp.theme.Theme",
+      "name": "widgetbrowser",
+      "title": "7-Theme Chameleon Widget Browser — Ville UI v1.0.0"
+    }
+  ],
+  "libraries": ["../ville", "."]
+}
