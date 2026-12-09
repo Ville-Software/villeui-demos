@@ -244,10 +244,10 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
       btnRow.add(filledBtn, defaultBtn, subtleBtn, outlineBtn, disabledBtn);
       variantsCard.add(btnRow, statusText);
 
-      // Card 2: Toggle, Repeat & Popover MenuButton
+      // Card 2: Toggle, Repeat & Popover MenuButton (with Multi-Level Submenus)
       const interactiveCard = this._createSectionCard(
-        "ToggleButton, RepeatButton & Popover API MenuButton",
-        "MenuButton declaratively opens a native #top-layer Popover Menu via popovertarget."
+        "ToggleButton, RepeatButton & Popover MenuButton (with Submenus)",
+        "MenuButton opens a native #top-layer Popover Menu with nested submenus (hover or press → / ←)."
       );
       const ctrlRow = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
       ctrlRow.setStyles({ "flex-wrap": "wrap" });
@@ -269,14 +269,57 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
       const menu = new ville.ui.menu.Menu();
       const miNew = new ville.ui.menu.Button("New Workspace");
       miNew.addListener("execute", () => statusText.setText("Last action: Menu -> New Workspace"));
-      const miExport = new ville.ui.menu.Button("Export JSON");
-      miExport.addListener("execute", () => statusText.setText("Last action: Menu -> Export JSON"));
+
+      // Level 3 Submenu: Parquet Compression
+      const parquetSubMenu = new ville.ui.menu.Menu();
+      const miSnappy = new ville.ui.menu.Button("Snappy (Fast)");
+      miSnappy.addListener("execute", () =>
+        statusText.setText("Last action: Menu -> Export As -> Parquet -> Snappy")
+      );
+      const miZstd = new ville.ui.menu.Button("Zstd (Compact)");
+      miZstd.addListener("execute", () =>
+        statusText.setText("Last action: Menu -> Export As -> Parquet -> Zstd")
+      );
+      parquetSubMenu.add(miSnappy, miZstd);
+
+      // Level 2 Submenu: Export As
+      const exportSubMenu = new ville.ui.menu.Menu();
+      const miJson = new ville.ui.menu.Button("JSON (.json)");
+      miJson.addListener("execute", () =>
+        statusText.setText("Last action: Menu -> Export As -> JSON")
+      );
+      const miCsv = new ville.ui.menu.Button("CSV (.csv)");
+      miCsv.addListener("execute", () =>
+        statusText.setText("Last action: Menu -> Export As -> CSV")
+      );
+      const miParquet = new ville.ui.menu.Button("Parquet (.parquet)", null, null, parquetSubMenu);
+      exportSubMenu.add(miJson, miCsv, new ville.ui.menu.Separator(), miParquet);
+      const miExport = new ville.ui.menu.Button("Export As", null, null, exportSubMenu);
+
+      // Level 2 Submenu: Quick Theme Switch
+      const themeSubMenu = new ville.ui.menu.Menu();
+      for (const [label, vendor] of [
+        ["Ville Green", "ville"],
+        ["Fluent 2", "fluent"],
+        ["Carbon v11", "carbon"],
+        ["shadcn/ui", "shadcn"]
+      ]) {
+        const miTheme = new ville.ui.menu.Button(label);
+        miTheme.addListener("execute", () => {
+          this.switchTheme(vendor);
+          if (this.__themeSelect) this.__themeSelect.setValue(vendor);
+          statusText.setText(`Last action: Menu -> Switch Theme -> ${label}`);
+        });
+        themeSubMenu.add(miTheme);
+      }
+      const miThemes = new ville.ui.menu.Button("Switch Theme", null, null, themeSubMenu);
+
       const miCheck = new ville.ui.menu.CheckBox("Auto-Save Changes");
       miCheck.setValue(true);
       miCheck.addListener("changeValue", (e) =>
         statusText.setText(`Last action: Auto-Save = ${Boolean(e.getData())}`)
       );
-      menu.add(miNew, miExport, new ville.ui.menu.Separator(), miCheck);
+      menu.add(miNew, miExport, miThemes, new ville.ui.menu.Separator(), miCheck);
 
       const menuBtn = new ville.ui.form.MenuButton("Actions Menu", null, menu);
 
