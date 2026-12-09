@@ -29,6 +29,11 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
     __themeSelect: null,
     __darkToggle: null,
     __themeStatusBadge: null,
+    __mobileThemeBtn: null,
+    __themeModal: null,
+    __modalThemeSelect: null,
+    __modalLightBtn: null,
+    __modalDarkBtn: null,
     __sampleModal: null,
     __sampleDrawer: null,
     __sampleWindow: null,
@@ -81,20 +86,25 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
       });
       this.__appShell.addClass("ville-wb-shell");
 
-      // 1. Top Header with 7-Theme Chameleon Switcher & Light/Dark Toggle (top right)
+      // 1. Top Header with Responsive Theme Switcher & Light/Dark Toggle
       const header = this.__appShell.getHeader();
       header.addClass("ville-wb-header");
 
       const brandRow = new ville.ui.core.Box("div");
       brandRow.addClass("ville-wb-brand");
-      const title = new ville.ui.typography.Title(3, "Ville UI 7-Theme Widget Browser");
+      const title = new ville.ui.typography.Title(3, "Ville UI - Widget Browser");
+      title.addClass("ville-wb-title");
       this.__themeStatusBadge = new ville.ui.form.Tag(
         `Theme: ${initialTheme} · ${initialScheme}`
       );
+      this.__themeStatusBadge.addClass("ville-wb-status-badge");
       brandRow.add(title, this.__themeStatusBadge);
 
       const controlsRow = new ville.ui.core.Box("div");
       controlsRow.addClass("ville-wb-controls");
+
+      const desktopControls = new ville.ui.core.Box("div");
+      desktopControls.addClass("ville-wb-controls-desktop");
 
       this.__themeSelect = new ville.ui.form.NativeSelect();
       this.__themeSelect.addClass("ville-wb-theme-select");
@@ -114,12 +124,27 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
       this.__darkToggle.set({ variant: "default", size: "xs" });
       this.__darkToggle.addListener("changeValue", (e) => {
         const darkNow = Boolean(e.getData());
-        this.__darkToggle.setLabel(darkNow ? "Dark" : "Light");
-        this.__darkToggle.setIcon(darkNow ? "MOON" : "SUN");
         this.switchColorScheme(darkNow ? "dark" : "light");
       });
 
-      controlsRow.add(this.__themeSelect, this.__darkToggle);
+      desktopControls.add(this.__themeSelect, this.__darkToggle);
+
+      // Mobile-only (<= 768px) single button that opens the Theme & Appearance Modal
+      this.__themeModal = this._buildThemeModal(initialTheme, initialScheme);
+      this.__mobileThemeBtn = new ville.ui.form.Button(
+        "Theme",
+        isDark ? "MOON" : "SUN",
+        "default"
+      );
+      this.__mobileThemeBtn.setSize("xs");
+      this.__mobileThemeBtn.addClass("ville-wb-mobile-theme-btn");
+      this.__mobileThemeBtn.setAttribute("aria-label", "Theme and appearance settings");
+      this.__mobileThemeBtn.addListener("execute", () => {
+        this._syncThemeControls();
+        this.__themeModal.open();
+      });
+
+      controlsRow.add(desktopControls, this.__mobileThemeBtn);
       header.add(brandRow, controlsRow);
 
       // 2. Main Category TabView (7 canonical Qooxdoo-style widget categories)
@@ -155,6 +180,74 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
       }
     },
 
+    _buildThemeModal(initialTheme, initialScheme) {
+      const modal = new ville.ui.overlay.Modal("Theme & Appearance");
+      const stack = new ville.ui.core.Box("div");
+      stack.addClass("ville-wb-theme-modal-stack");
+
+      const intro = new ville.ui.typography.Text(
+        "Preview any of the 7 Chameleon themes and Light/Dark mode live, then close when done."
+      );
+      intro.setStyles({ opacity: "0.78", "font-size": "0.86rem" });
+
+      const themeField = new ville.ui.core.Box("div");
+      themeField.addClass("ville-wb-theme-modal-field");
+      const themeLabel = new ville.ui.typography.Text("Design System Theme");
+      themeLabel.setStyles({ "font-weight": "600", "font-size": "0.86rem" });
+
+      this.__modalThemeSelect = new ville.ui.form.NativeSelect();
+      this.__modalThemeSelect.setItems(villeuiapp.ApplicationWidgetBrowser.THEMES);
+      this.__modalThemeSelect.setValue(initialTheme);
+      this.__modalThemeSelect.addListener("changeValue", (e) => {
+        const vendor = e.getData() || "ville";
+        this.switchTheme(vendor);
+      });
+      themeField.add(themeLabel, this.__modalThemeSelect);
+
+      const schemeField = new ville.ui.core.Box("div");
+      schemeField.addClass("ville-wb-theme-modal-field");
+      const schemeLabel = new ville.ui.typography.Text("Color Scheme");
+      schemeLabel.setStyles({ "font-weight": "600", "font-size": "0.86rem" });
+
+      const schemeRow = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
+      this.__modalLightBtn = new ville.ui.form.Button(
+        "Light",
+        "SUN",
+        initialScheme === "light" ? "filled" : "default"
+      );
+      this.__modalLightBtn.setStyles({ flex: "1 1 0%" });
+      this.__modalLightBtn.addListener("execute", () => {
+        this.switchColorScheme("light");
+      });
+
+      this.__modalDarkBtn = new ville.ui.form.Button(
+        "Dark",
+        "MOON",
+        initialScheme === "dark" ? "filled" : "default"
+      );
+      this.__modalDarkBtn.setStyles({ flex: "1 1 0%" });
+      this.__modalDarkBtn.addListener("execute", () => {
+        this.switchColorScheme("dark");
+      });
+
+      schemeRow.add(this.__modalLightBtn, this.__modalDarkBtn);
+      schemeField.add(schemeLabel, schemeRow);
+
+      const footerRow = new ville.ui.layout.HGroup({
+        gap: "sm",
+        align: "center",
+        justify: "flex-end"
+      });
+      footerRow.setStyles({ "padding-top": "0.25rem" });
+      const doneBtn = new ville.ui.form.Button("Done", null, "filled");
+      doneBtn.addListener("execute", () => modal.close());
+      footerRow.add(doneBtn);
+
+      stack.add(intro, themeField, schemeField, footerRow);
+      modal.add(stack);
+      return modal;
+    },
+
     switchTheme(vendor) {
       const metaMgr = ville.ui.theme.manager.Meta.getInstance();
       metaMgr.setVendorTheme(vendor);
@@ -166,7 +259,7 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
           );
         }
       } catch (_) {}
-      this._syncStatusBadge();
+      this._syncThemeControls();
     },
 
     switchColorScheme(scheme) {
@@ -180,15 +273,39 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
           );
         }
       } catch (_) {}
-      this._syncStatusBadge();
+      this._syncThemeControls();
     },
 
-    _syncStatusBadge() {
+    _syncThemeControls() {
       const metaMgr = ville.ui.theme.manager.Meta.getInstance();
+      const vendor = metaMgr.getVendorTheme();
+      const scheme = metaMgr.getColorScheme();
+      const isDark = scheme === "dark";
+
       if (this.__themeStatusBadge) {
-        this.__themeStatusBadge.setLabel(
-          `Theme: ${metaMgr.getVendorTheme()} · ${metaMgr.getColorScheme()}`
-        );
+        this.__themeStatusBadge.setLabel(`Theme: ${vendor} · ${scheme}`);
+      }
+      if (this.__themeSelect && this.__themeSelect.getValue() !== vendor) {
+        this.__themeSelect.setValue(vendor);
+      }
+      if (this.__modalThemeSelect && this.__modalThemeSelect.getValue() !== vendor) {
+        this.__modalThemeSelect.setValue(vendor);
+      }
+      if (this.__darkToggle) {
+        if (Boolean(this.__darkToggle.getValue()) !== isDark) {
+          this.__darkToggle.setValue(isDark);
+        }
+        this.__darkToggle.setLabel(isDark ? "Dark" : "Light");
+        this.__darkToggle.setIcon(isDark ? "MOON" : "SUN");
+      }
+      if (this.__mobileThemeBtn) {
+        this.__mobileThemeBtn.setIcon(isDark ? "MOON" : "SUN");
+      }
+      if (this.__modalLightBtn) {
+        this.__modalLightBtn.setVariant(isDark ? "default" : "filled");
+      }
+      if (this.__modalDarkBtn) {
+        this.__modalDarkBtn.setVariant(isDark ? "filled" : "default");
       }
     },
 

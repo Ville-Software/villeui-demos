@@ -228,7 +228,7 @@ async function runDemosTestSuite() {
   );
   const wbHtml = ville.html.Serializer.serialize(wbApp.getAppShell());
   assert.ok(
-    wbHtml.includes("Ville UI 7-Theme Widget Browser"),
+    wbHtml.includes("Ville UI - Widget Browser"),
     "WidgetBrowser AppShell serializes title and 7 category tabs"
   );
   assert.ok(

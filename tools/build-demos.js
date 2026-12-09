@@ -292,7 +292,7 @@ function buildDemos() {
     {
       slug: "widgetbrowser",
       appClass: "villeuiapp.ApplicationWidgetBrowser",
-      title: "7-Theme Chameleon Widget Browser — Ville UI v1.0.0",
+      title: "Ville UI - Widget Browser",
       subtitle: "Live Hot-Swapping Across Ville, Fluent 2, IBM Carbon, Material UI, Mantine, Obsidian & shadcn/ui"
     }
   ];
