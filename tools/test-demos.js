@@ -221,6 +221,11 @@ async function runDemosTestSuite() {
   wbApp.switchColorScheme("light");
   wbApp.switchTheme("ville");
 
+  assert.strictEqual(
+    wbApp.getTabView().getChildren().length,
+    7,
+    "WidgetBrowser TabView holds all 7 category pages"
+  );
   const wbHtml = ville.html.Serializer.serialize(wbApp.getAppShell());
   assert.ok(
     wbHtml.includes("Ville UI 7-Theme Widget Browser"),

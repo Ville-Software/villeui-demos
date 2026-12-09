@@ -136,7 +136,7 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
         "box-sizing": "border-box"
       });
 
-      this.__tabView.add(
+      for (const tabPage of [
         this._buildButtonsAndControlsTab(),
         this._buildFormsAndPickersTab(),
         this._buildTableAndDataViewsTab(),
@@ -144,7 +144,9 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
         this._buildOverlaysAndIndicatorsTab(),
         this._buildLayoutsAndFieldSetsTab(),
         this._buildTypographyAndLocaleTab()
-      );
+      ]) {
+        this.__tabView.add(tabPage);
+      }
 
       this.__appShell.getMain().add(this.__tabView);
 
