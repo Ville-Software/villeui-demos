@@ -137,6 +137,14 @@ body,
   .wtx-welcome-card {
     grid-template-columns: 1fr;
   }
+  .wtx-welcome-right {
+    order: -1;
+    border-left: none;
+    border-bottom: 1px solid var(--wtx-border);
+  }
+  .wtx-welcome-left {
+    padding: 2.25rem 1.75rem;
+  }
 }
 
 .wtx-welcome-left {
@@ -1062,6 +1070,38 @@ textarea.ville-input {
   background-color: var(--wtx-bg-elevated);
   border: 1px solid var(--wtx-border);
   border-radius: 0.55rem;
+}
+
+.wtx-tfa-modal-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.wtx-tfa-secret-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.4rem;
+  padding: 0.85rem 1rem;
+  background-color: var(--wtx-bg-elevated);
+  border: 1px solid var(--wtx-border);
+  border-radius: 0.6rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.wtx-tfa-control-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.55rem;
+  width: 100%;
 }
 
 /* ============================================================================

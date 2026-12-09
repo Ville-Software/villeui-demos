@@ -321,7 +321,7 @@ qx.Class.define("villeuiapp.pages.settings.Security", {
       this.__tfaModal.setSize("md");
 
       const stack = new ville.ui.core.Box("div");
-      stack.addClass("wtx-delete-dialog-stack");
+      stack.addClass("wtx-tfa-modal-stack");
 
       const intro = new ville.ui.typography.Text(
         "Scan the TOTP key below in your authenticator app (or enter a masked recovery phone number), then type any 6-digit verification PIN (e.g. 123456) to activate 2FA."
@@ -329,11 +329,12 @@ qx.Class.define("villeuiapp.pages.settings.Security", {
       intro.setStyles({
         fontSize: "0.84rem",
         color: "var(--wtx-text-secondary)",
-        lineHeight: "1.5"
+        lineHeight: "1.5",
+        margin: "0"
       });
 
       const secretCard = new ville.ui.core.Box("div");
-      secretCard.addClass("wtx-progress-box");
+      secretCard.addClass("wtx-tfa-secret-box");
       const secretTitle = new ville.ui.basic.Label(
         "TOTP Setup Key: VILLE-WTX30-2FA9-2026"
       );
@@ -354,7 +355,7 @@ qx.Class.define("villeuiapp.pages.settings.Security", {
 
       // Masked Phone Number Field (`ville.ui.form.MInputMask` — `"phone-us"`)
       const phoneGroup = new ville.ui.core.Box("div");
-      phoneGroup.addClass("wtx-field-group");
+      phoneGroup.addClass("wtx-tfa-control-group");
       const phoneLbl = new ville.ui.basic.Label(
         "Backup SMS Phone Number (ville.ui.form.MInputMask · 'phone-us')"
       );
@@ -365,11 +366,16 @@ qx.Class.define("villeuiapp.pages.settings.Security", {
       );
       this.__phoneInput.setPlaceholder("(432) 555-0199");
       this.__phoneInput.setMask("phone-us");
+      this.__phoneInput.setStyles({
+        width: "100%",
+        maxWidth: "20rem",
+        textAlign: "center"
+      });
       phoneGroup.add(phoneLbl, this.__phoneInput);
 
       // 6-Digit `ville.ui.form.PinInput`
       const pinGroup = new ville.ui.core.Box("div");
-      pinGroup.addClass("wtx-field-group");
+      pinGroup.addClass("wtx-tfa-control-group");
       const pinLbl = new ville.ui.basic.Label(
         "6-Digit Authenticator Verification PIN (ville.ui.form.PinInput)"
       );
@@ -390,7 +396,8 @@ qx.Class.define("villeuiapp.pages.settings.Security", {
       pinGroup.add(pinLbl, this.__pinInput, this.__tfaErrorLabel);
 
       const btnRow = new ville.ui.layout.HGroup("flex-end");
-      btnRow.setGap("xs");
+      btnRow.setGap("sm");
+      btnRow.setStyles({ width: "100%" });
 
       const btnCancel = new ville.ui.form.Button("Cancel", "CLOSE");
       btnCancel.setVariant("default");
