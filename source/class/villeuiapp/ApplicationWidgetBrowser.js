@@ -75,6 +75,11 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
       const metaMgr = ville.ui.theme.manager.Meta.getInstance();
       ville.core.Environment.set("ville.css.bundleAllThemes", true);
 
+      if (typeof document !== "undefined" && document.documentElement) {
+        document.documentElement.setAttribute("data-wb-signature-colors", "true");
+        document.documentElement.setAttribute("data-fluent-brand", "blue");
+      }
+
       const initialTheme = this._readSavedTheme();
       const initialScheme = this._readSavedScheme();
       metaMgr.setVendorTheme(initialTheme);
@@ -493,11 +498,11 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
         "DateField (Popover Calendar) & Standalone DateChooser",
         "Themed Intl-powered calendar widget used both in DateField's #top-layer popover and standalone."
       );
-      const calRow = new ville.ui.layout.HGroup({ gap: "lg", align: "flex-start" });
-      calRow.setStyles({ "flex-wrap": "wrap" });
+      const calRow = new ville.ui.core.Box("div");
+      calRow.addClass("ville-wb-calendar-grid");
 
       const dateFieldCol = new ville.ui.layout.VStack({ gap: "xs" });
-      dateFieldCol.setStyles({ "min-width": "15rem", flex: "1 1 15rem" });
+      dateFieldCol.addClass("ville-wb-calendar-field-col");
       const dateFieldReadout = new ville.ui.typography.Text(
         "DateField value: 2026-12-09"
       );
@@ -512,6 +517,7 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
       );
 
       const standaloneCol = new ville.ui.layout.VStack({ gap: "xs" });
+      standaloneCol.addClass("ville-wb-calendar-standalone-col");
       const chooserReadout = new ville.ui.typography.Text(
         "Standalone DateChooser: 2026-12-09"
       );

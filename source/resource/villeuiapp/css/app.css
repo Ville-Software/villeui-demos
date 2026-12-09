@@ -2017,6 +2017,197 @@ input.sixman-sql-input {
   z-index: 9999 !important;
 }
 
+/* 50/50 DateField & Standalone DateChooser Grid (stacks cleanly on narrow screens) */
+.ville-wb-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+  width: 100%;
+}
+
+.ville-wb-calendar-field-col,
+.ville-wb-calendar-standalone-col {
+  min-width: 0;
+  width: 100%;
+}
+
+.ville-wb-calendar-standalone-col {
+  align-items: center !important;
+}
+
+.ville-wb-calendar-standalone-col .ville-datechooser {
+  width: min(100%, 22rem);
+}
+
+@media (max-width: 768px) {
+  .ville-wb-calendar-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================================
+ * 13B. WIDGET BROWSER SIGNATURE 7-THEME PRIMARY PALETTES
+ *      Ville (Green), Mantine (Blue), Carbon (IBM Blue), Fluent (Fluent Blue),
+ *      Material UI (Material Blue), Obsidian (Purple), shadcn/ui (Zinc/Charcoal)
+ * ========================================================================== */
+
+/* Mantine: Signature Mantine Blue (#228be6 light / #339af0 dark) */
+html[data-wb-signature-colors="true"][data-ville-theme="mantine"] {
+  --mantine-primary-color-filled: #228be6;
+  --mantine-primary-color-filled-hover: #1c7ed6;
+  --mantine-primary-color-light: rgba(34, 139, 230, 0.12);
+  --mantine-primary-color-light-hover: rgba(34, 139, 230, 0.18);
+  --mantine-primary-color-light-color: #228be6;
+  --primary: #228be6;
+  --primary-foreground: #ffffff;
+  --accent: #228be6;
+  --accent-soft: rgba(34, 139, 230, 0.12);
+  --villeui-color-filled: #228be6;
+  --villeui-color-filled-hover: #1c7ed6;
+  --villeui-color-text: #228be6;
+  --villeui-color-light: rgba(34, 139, 230, 0.12);
+  --villeui-color-light-hover: rgba(34, 139, 230, 0.18);
+  --villeui-color-light-color: #228be6;
+  --villeui-color-outline: #228be6;
+  --wtx-theme-accent: #228be6;
+  --wtx-theme-accent-text: #228be6;
+}
+
+html[data-wb-signature-colors="true"][data-ville-theme="mantine"][data-mantine-color-scheme="dark"],
+html[data-wb-signature-colors="true"][data-ville-theme="mantine"].dark {
+  --mantine-primary-color-filled: #339af0;
+  --mantine-primary-color-filled-hover: #228be6;
+  --mantine-primary-color-light: rgba(51, 154, 240, 0.18);
+  --mantine-primary-color-light-hover: rgba(51, 154, 240, 0.26);
+  --mantine-primary-color-light-color: #74c0fc;
+  --primary: #339af0;
+  --primary-foreground: #ffffff;
+  --accent: #339af0;
+  --accent-soft: rgba(51, 154, 240, 0.18);
+  --villeui-color-filled: #339af0;
+  --villeui-color-filled-hover: #228be6;
+  --villeui-color-text: #74c0fc;
+  --villeui-color-light: rgba(51, 154, 240, 0.18);
+  --villeui-color-light-hover: rgba(51, 154, 240, 0.26);
+  --villeui-color-light-color: #74c0fc;
+  --villeui-color-outline: #74c0fc;
+  --wtx-theme-accent: #339af0;
+  --wtx-theme-accent-text: #74c0fc;
+}
+
+/* Fluent 2: Classic Microsoft Fluent Blue (#0078d4 light / #2899f5 dark) */
+html[data-wb-signature-colors="true"][data-ville-theme="fluent"] {
+  --primary: #0078d4;
+  --primary-foreground: #ffffff;
+  --villeui-color-filled: #0078d4;
+  --villeui-color-filled-hover: #106ebe;
+  --villeui-color-text: #0078d4;
+  --villeui-color-light: rgba(0, 120, 212, 0.12);
+  --villeui-color-light-hover: rgba(0, 120, 212, 0.18);
+  --villeui-color-light-color: #0078d4;
+  --villeui-color-outline: #0078d4;
+  --wtx-theme-accent: #0078d4;
+  --wtx-theme-accent-text: #0078d4;
+}
+
+html[data-wb-signature-colors="true"][data-ville-theme="fluent"][data-mantine-color-scheme="dark"],
+html[data-wb-signature-colors="true"][data-ville-theme="fluent"].dark {
+  --primary: #2899f5;
+  --primary-foreground: #ffffff;
+  --villeui-color-filled: #106ebe;
+  --villeui-color-filled-hover: #0078d4;
+  --villeui-color-text: #6cb8f6;
+  --villeui-color-light: rgba(40, 153, 245, 0.18);
+  --villeui-color-light-hover: rgba(40, 153, 245, 0.26);
+  --villeui-color-light-color: #6cb8f6;
+  --villeui-color-outline: #2899f5;
+  --wtx-theme-accent: #2899f5;
+  --wtx-theme-accent-text: #6cb8f6;
+}
+
+/* Obsidian: Signature Obsidian Purple (#7c3aed light / #a882ff dark) */
+html[data-wb-signature-colors="true"][data-ville-theme="obsidian"] {
+  --interactive-accent: #7c3aed;
+  --interactive-accent-hover: #6d28d9;
+  --text-accent: #7c3aed;
+  --text-accent-hover: #6d28d9;
+  --background-modifier-border-focus: #7c3aed;
+  --background-modifier-active-hover: rgba(124, 58, 237, 0.12);
+  --primary: #7c3aed;
+  --primary-foreground: #ffffff;
+  --accent: #7c3aed;
+  --accent-soft: rgba(124, 58, 237, 0.12);
+  --villeui-color-filled: #7c3aed;
+  --villeui-color-filled-hover: #6d28d9;
+  --villeui-color-text: #7c3aed;
+  --villeui-color-light: rgba(124, 58, 237, 0.12);
+  --villeui-color-light-hover: rgba(124, 58, 237, 0.18);
+  --villeui-color-light-color: #7c3aed;
+  --villeui-color-outline: #7c3aed;
+  --wtx-theme-accent: #7c3aed;
+  --wtx-theme-accent-text: #7c3aed;
+}
+
+html[data-wb-signature-colors="true"][data-ville-theme="obsidian"][data-mantine-color-scheme="dark"],
+html[data-wb-signature-colors="true"][data-ville-theme="obsidian"].dark {
+  --interactive-accent: #8b5cf6;
+  --interactive-accent-hover: #7c3aed;
+  --text-accent: #c4b5fd;
+  --text-accent-hover: #ddd6fe;
+  --background-modifier-border-focus: #a882ff;
+  --background-modifier-active-hover: rgba(139, 92, 246, 0.2);
+  --primary: #8b5cf6;
+  --primary-foreground: #ffffff;
+  --accent: #8b5cf6;
+  --accent-soft: rgba(139, 92, 246, 0.2);
+  --villeui-color-filled: #8b5cf6;
+  --villeui-color-filled-hover: #7c3aed;
+  --villeui-color-text: #c4b5fd;
+  --villeui-color-light: rgba(139, 92, 246, 0.2);
+  --villeui-color-light-hover: rgba(139, 92, 246, 0.28);
+  --villeui-color-light-color: #c4b5fd;
+  --villeui-color-outline: #a882ff;
+  --wtx-theme-accent: #a882ff;
+  --wtx-theme-accent-text: #c4b5fd;
+}
+
+/* shadcn/ui: Signature Neutral Zinc (#18181b light / #fafafa dark) */
+html[data-wb-signature-colors="true"][data-ville-theme="shadcn"] {
+  --primary: #18181b;
+  --primary-foreground: #fafafa;
+  --ring: #18181b;
+  --accent: rgba(24, 24, 27, 0.08);
+  --accent-soft: rgba(24, 24, 27, 0.08);
+  --villeui-color-filled: #18181b;
+  --villeui-color-filled-hover: #27272a;
+  --villeui-color-text: #18181b;
+  --villeui-color-light: rgba(24, 24, 27, 0.08);
+  --villeui-color-light-hover: rgba(24, 24, 27, 0.14);
+  --villeui-color-light-color: #18181b;
+  --villeui-color-outline: #18181b;
+  --wtx-theme-accent: #18181b;
+  --wtx-theme-accent-text: #18181b;
+}
+
+html[data-wb-signature-colors="true"][data-ville-theme="shadcn"][data-mantine-color-scheme="dark"],
+html[data-wb-signature-colors="true"][data-ville-theme="shadcn"].dark {
+  --primary: #fafafa;
+  --primary-foreground: #18181b;
+  --ring: #d4d4d8;
+  --accent: rgba(250, 250, 250, 0.12);
+  --accent-soft: rgba(250, 250, 250, 0.12);
+  --villeui-color-filled: #fafafa;
+  --villeui-color-filled-hover: #e4e4e7;
+  --villeui-color-text: #e4e4e7;
+  --villeui-color-light: rgba(250, 250, 250, 0.12);
+  --villeui-color-light-hover: rgba(250, 250, 250, 0.18);
+  --villeui-color-light-color: #fafafa;
+  --villeui-color-outline: #d4d4d8;
+  --wtx-theme-accent: #fafafa;
+  --wtx-theme-accent-text: #e4e4e7;
+}
+
 html[data-ville-theme="ville"] .ville-tree-label[data-selected="true"] {
   background-color: var(--accent-soft);
   color: var(--accent-soft-foreground);
