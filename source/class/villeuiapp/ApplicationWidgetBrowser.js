@@ -85,18 +85,15 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
       const header = this.__appShell.getHeader();
       header.addClass("ville-wb-header");
 
-      const brandRow = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
+      const brandRow = new ville.ui.core.Box("div");
+      brandRow.addClass("ville-wb-brand");
       const title = new ville.ui.typography.Title(3, "Ville UI 7-Theme Widget Browser");
       this.__themeStatusBadge = new ville.ui.form.Tag(
         `Theme: ${initialTheme} · ${initialScheme}`
       );
       brandRow.add(title, this.__themeStatusBadge);
 
-      const controlsRow = new ville.ui.layout.HGroup({
-        gap: "sm",
-        align: "center",
-        wrap: "nowrap"
-      });
+      const controlsRow = new ville.ui.core.Box("div");
       controlsRow.addClass("ville-wb-controls");
 
       this.__themeSelect = new ville.ui.form.NativeSelect();
@@ -114,7 +111,7 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
         isDark ? "MOON" : "SUN",
         isDark
       );
-      this.__darkToggle.set({ variant: "default", size: "sm" });
+      this.__darkToggle.set({ variant: "default", size: "xs" });
       this.__darkToggle.addListener("changeValue", (e) => {
         const darkNow = Boolean(e.getData());
         this.__darkToggle.setLabel(darkNow ? "Dark" : "Light");

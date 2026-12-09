@@ -1860,25 +1860,43 @@ input.sixman-sql-input {
   flex-shrink: 0;
   width: 100%;
   box-sizing: border-box;
-  min-height: 4.25rem;
-  padding: 0.9rem 1.75rem !important;
+  height: 3.75rem !important;
+  min-height: 3.75rem !important;
+  padding: 0 1.5rem !important;
   background-color: var(--wtx-bg-surface);
   border-bottom: 1px solid var(--wtx-border);
   display: flex !important;
+  flex-direction: row !important;
   align-items: center !important;
   justify-content: space-between !important;
   gap: 1rem;
-  flex-wrap: wrap;
+  flex-wrap: nowrap !important;
   z-index: 20;
 }
 
+.ville-wb-brand {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
 .ville-wb-controls {
-  margin-left: auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: nowrap;
   flex-shrink: 0;
 }
 
 .ville-wb-theme-select {
-  min-width: 12.5rem;
+  width: 12.5rem !important;
+  min-width: 12.5rem !important;
+  max-width: 12.5rem !important;
+  flex: 0 0 12.5rem !important;
 }
 
 .ville-wb-main {
@@ -1895,4 +1913,10 @@ input.sixman-sql-input {
 
 .ville-wb-window {
   z-index: 9999 !important;
+}
+
+html[data-ville-theme="ville"] .ville-tree-label[data-selected="true"] {
+  background-color: var(--accent-soft);
+  color: var(--accent-soft-foreground);
+  box-shadow: none;
 }
