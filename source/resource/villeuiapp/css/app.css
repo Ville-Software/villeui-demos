@@ -2127,7 +2127,8 @@ html[data-wb-signature-colors="true"][data-ville-theme="fluent"].dark {
 }
 
 /* Obsidian: Signature Obsidian Purple (#7c3aed light / #a882ff dark) */
-html[data-wb-signature-colors="true"][data-ville-theme="obsidian"] {
+html[data-wb-signature-colors="true"][data-ville-theme="obsidian"],
+html[data-wb-signature-colors="true"][data-ville-theme="obsidian"] body.theme-light {
   --interactive-accent: #7c3aed;
   --interactive-accent-hover: #6d28d9;
   --text-accent: #7c3aed;
@@ -2150,7 +2151,8 @@ html[data-wb-signature-colors="true"][data-ville-theme="obsidian"] {
 }
 
 html[data-wb-signature-colors="true"][data-ville-theme="obsidian"][data-mantine-color-scheme="dark"],
-html[data-wb-signature-colors="true"][data-ville-theme="obsidian"].dark {
+html[data-wb-signature-colors="true"][data-ville-theme="obsidian"].dark,
+html[data-wb-signature-colors="true"][data-ville-theme="obsidian"] body.theme-dark {
   --interactive-accent: #8b5cf6;
   --interactive-accent-hover: #7c3aed;
   --text-accent: #c4b5fd;
