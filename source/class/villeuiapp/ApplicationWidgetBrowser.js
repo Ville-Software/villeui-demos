@@ -332,7 +332,7 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
       // Card 2: SelectBox, ComboBox & CheckedSelectBox
       const pickersCard = this._createSectionCard(
         "SelectBox, ComboBox & CheckedSelectBox",
-        "Popover-anchored dropdowns with keyboard navigation and zero wrapper bloat."
+        "Popover-anchored dropdowns with keyboard navigation and clean semantic HTML."
       );
       const pickerReadout = new ville.ui.typography.Text("Selected Peak: Guadalupe Peak");
 

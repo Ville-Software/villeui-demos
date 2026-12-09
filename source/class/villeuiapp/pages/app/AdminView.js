@@ -951,7 +951,7 @@ qx.Class.define("villeuiapp.pages.app.AdminView", {
           wtSupported ? "Supported" : "Fallback"
         }) / WebSocket (${
           wsSupported ? "Supported" : "Unavailable"
-        }) · Legacy qx.* files in bundle: 0.`
+        }) · Standalone @villeui/core runtime (qx.* aliases enabled).`
       );
     }
   }

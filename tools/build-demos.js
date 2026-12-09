@@ -510,7 +510,7 @@ function buildDemos() {
     `      <button type="button" id="launcher-scheme-toggle" class="scheme-toggle" aria-label="Toggle Light and Dark mode"></button>`,
     `    </div>`,
     `    <h1 style="margin:0;">Ville UI Flagship Web Showcase Applications</h1>`,
-    `    <p class="subtitle-lead">100% pure ES2025 .js + JSDoc, zero legacy qx.* files, zero cssuc remnants, and live theme hot-swapping.</p>`,
+    `    <p class="subtitle-lead">Pure ES2025 .js + JSDoc, standalone browser-native runtime with familiar qx.* compatibility, and live theme hot-swapping.</p>`,
     `    <div class="grid">`,
     ...demoTargets.map(renderLauncherCard),
     `    </div>`,
