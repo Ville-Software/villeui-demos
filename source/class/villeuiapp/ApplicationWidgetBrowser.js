@@ -75,21 +75,15 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
       metaMgr.setVendorTheme(initialTheme);
       metaMgr.setColorScheme(initialScheme);
 
-      this.__appShell = new ville.ui.layout.AppShell();
+      this.__appShell = new ville.ui.layout.AppShell({
+        mode: "static",
+        withBorder: false
+      });
       this.__appShell.addClass("ville-wb-shell");
 
-      // 1. Top Header with 7-Theme Chameleon Switcher & Light/Dark Toggle
-      const toolbar = new ville.ui.toolbar.ToolBar();
-      toolbar.setStyles({
-        display: "flex",
-        "align-items": "center",
-        "justify-content": "space-between",
-        "flex-wrap": "wrap",
-        gap: "0.75rem",
-        padding: "0.65rem 1.25rem",
-        "min-height": "58px",
-        "border-bottom": "1px solid var(--ville-border-color, #e4e4e7)"
-      });
+      // 1. Top Header with 7-Theme Chameleon Switcher & Light/Dark Toggle (top right)
+      const header = this.__appShell.getHeader();
+      header.addClass("ville-wb-header");
 
       const brandRow = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
       const title = new ville.ui.typography.Title(3, "Ville UI 7-Theme Widget Browser");
@@ -98,8 +92,15 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
       );
       brandRow.add(title, this.__themeStatusBadge);
 
-      const controlsRow = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
+      const controlsRow = new ville.ui.layout.HGroup({
+        gap: "sm",
+        align: "center",
+        wrap: "nowrap"
+      });
+      controlsRow.addClass("ville-wb-controls");
+
       this.__themeSelect = new ville.ui.form.NativeSelect();
+      this.__themeSelect.addClass("ville-wb-theme-select");
       this.__themeSelect.setItems(villeuiapp.ApplicationWidgetBrowser.THEMES);
       this.__themeSelect.setValue(initialTheme);
       this.__themeSelect.addListener("changeValue", (e) => {
@@ -113,7 +114,7 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
         isDark ? "MOON" : "SUN",
         isDark
       );
-      this.__darkToggle.set({ variant: "default", size: "xs" });
+      this.__darkToggle.set({ variant: "default", size: "sm" });
       this.__darkToggle.addListener("changeValue", (e) => {
         const darkNow = Boolean(e.getData());
         this.__darkToggle.setLabel(darkNow ? "Dark" : "Light");
@@ -122,14 +123,15 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
       });
 
       controlsRow.add(this.__themeSelect, this.__darkToggle);
-      toolbar.add(brandRow, controlsRow);
-      this.__appShell.getHeader().add(toolbar);
+      header.add(brandRow, controlsRow);
 
       // 2. Main Category TabView (7 canonical Qooxdoo-style widget categories)
+      const mainRegion = this.__appShell.getMain();
+      mainRegion.addClass("ville-wb-main");
+
       this.__tabView = new ville.ui.tabview.TabView();
       this.__tabView.setVariant("primary");
       this.__tabView.setStyles({
-        padding: "1rem 1.25rem 2.5rem",
         "max-width": "1200px",
         margin: "0 auto",
         width: "100%",
@@ -598,6 +600,7 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
       this.__sampleDrawer.addFooter(closeDrawerBtn);
 
       this.__sampleWindow = new ville.ui.overlay.Window("Floating Tool Window");
+      this.__sampleWindow.addClass("ville-wb-window");
       this.__sampleWindow.add(
         new ville.ui.typography.Text("Classic Qooxdoo-style Window built on semantic HTML5.")
       );
@@ -612,15 +615,13 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
       openDrawerBtn.addListener("execute", () => this.__sampleDrawer.open());
 
       const openWinBtn = new ville.ui.form.Button("Open Window", null, "outline");
-      openWinBtn.addListener("execute", () => this.__sampleWindow.open());
+      openWinBtn.addListener("execute", () => {
+        this.__sampleWindow.open();
+        this.__sampleWindow.center();
+      });
 
       overlayBtns.add(openModalBtn, openDrawerBtn, openWinBtn);
-      dialogCard.add(
-        overlayBtns,
-        this.__sampleModal,
-        this.__sampleDrawer,
-        this.__sampleWindow
-      );
+      dialogCard.add(overlayBtns);
 
       // Card 2: Top-Layer Toast Notifications
       const toastCard = this._createSectionCard(
