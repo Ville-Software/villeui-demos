@@ -539,10 +539,7 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
         "Native HTML5 <details> Accordion",
         "Built on native <details>/<summary> for zero-JS keyboard accessibility."
       );
-      const accordion = new ville.ui.disclosure.Accordion({
-        multiple: false,
-        variant: "splitted"
-      });
+      const accordion = new ville.ui.disclosure.Accordion("splitted", false);
       const d1 = new ville.ui.disclosure.Disclosure("1. Pure ES2025 Kernel (ville-kernel.js)");
       d1.add(
         new ville.ui.typography.Text(
@@ -732,7 +729,12 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
       const gridCard = this._createSectionCard(
         "Responsive CSS SimpleGrid (3 Columns)"
       );
-      const grid = new ville.ui.layout.SimpleGrid({ cols: 3, spacing: "md" });
+      const grid = new ville.ui.layout.SimpleGrid();
+      grid.setStyles({
+        display: "grid",
+        "grid-template-columns": "repeat(auto-fit, minmax(220px, 1fr))",
+        gap: "1rem"
+      });
       const cards = [
         ["Hueco (v0.1)", "Core OOP Kernel & Semantic HTML5 Vessels"],
         ["Chinati (v0.4)", "7-Theme Chameleon CSS Foundry"],
