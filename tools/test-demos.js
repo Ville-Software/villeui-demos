@@ -193,6 +193,11 @@ async function runDemosTestSuite() {
   );
 
   // 5. Verify Demo 3 — 7-Theme Chameleon Widget Browser (`villeuiapp.ApplicationWidgetBrowser`)
+  assert.strictEqual(
+    villeuiapp.ApplicationWidgetBrowser.THEMES.length,
+    7,
+    "WidgetBrowser exposes all 7 vendor themes in statics.THEMES"
+  );
   const wbApp = new villeuiapp.ApplicationWidgetBrowser();
   qx.core.Init.setApplication(wbApp);
   wbApp.main();
@@ -219,11 +224,15 @@ async function runDemosTestSuite() {
   const wbHtml = ville.html.Serializer.serialize(wbApp.getAppShell());
   assert.ok(
     wbHtml.includes("Ville UI 7-Theme Widget Browser"),
-    "WidgetBrowser AppShell serializes title and 6 category tabs"
+    "WidgetBrowser AppShell serializes title and 7 category tabs"
+  );
+  assert.ok(
+    wbHtml.includes("7. Typography"),
+    "WidgetBrowser AppShell includes 7th Typography & Locale tab"
   );
   assert.ok(!wbHtml.includes("[object Object]"), "Zero [object Object] in WidgetBrowser HTML");
   console.log(
-    "✅ [5/6] Demo 3 — 7-Theme Chameleon Widget Browser (villeuiapp.ApplicationWidgetBrowser): 6 category tabs & live 7-Theme hot-swap verified."
+    "✅ [5/6] Demo 3 — 7-Theme Chameleon Widget Browser (villeuiapp.ApplicationWidgetBrowser): 7 category tabs & live 7-Theme hot-swap verified."
   );
 
   // 6. Verify all 4 HTML entry points exist in dist/

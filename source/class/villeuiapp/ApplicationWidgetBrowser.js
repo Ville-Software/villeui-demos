@@ -1,18 +1,25 @@
 /**
  * Demo App 3 — 7-Theme Chameleon Widget Browser (`villeuiapp.ApplicationWidgetBrowser`)
  *
- * Showcases all 26 semantic widget namespaces in `@villeui/core` v1.0.0 (`Guadalupe`)
- * with live hot-swapping across all 7 Chameleon themes (`ville`, `fluent`, `carbon`,
- * `mui`, `mantine`, `obsidian`, `shadcn`) and `light`/`dark` color schemes via
- * `ville.ui.theme.manager.Meta.getInstance()`.
+ * Classic Qooxdoo-style interactive Widget Browser showcasing `@villeui/core` v1.0.0
+ * (`Guadalupe`) widgets across 7 category tabs with live hot-swapping across all
+ * 7 Chameleon themes (`ville`, `fluent`, `carbon`, `mui`, `mantine`, `obsidian`,
+ * `shadcn`) and `light`/`dark` color schemes via `ville.ui.theme.manager.Meta`.
  */
 qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
   extend: ville.ui.application.Standalone,
 
   statics: {
+    THEME_STORAGE_KEY: "ville_wb_vendor_theme",
+    SCHEME_STORAGE_KEY: "ville_wb_color_scheme",
     THEMES: [
-      { label: "Ville (Default)", value: "ville" },
-      { label: "Microsoft Fluent 2", value: "fluent" }
+      { label: "Ville (Flagship Green)", value: "ville" },
+      { label: "Microsoft Fluent 2", value: "fluent" },
+      { label: "IBM Carbon v11", value: "carbon" },
+      { label: "Material UI", value: "mui" },
+      { label: "Mantine", value: "mantine" },
+      { label: "Obsidian", value: "obsidian" },
+      { label: "shadcn/ui", value: "shadcn" }
     ]
   },
 
@@ -23,14 +30,50 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
     __darkToggle: null,
     __themeStatusBadge: null,
     __sampleModal: null,
+    __sampleDrawer: null,
+    __sampleWindow: null,
+
+    _readSavedTheme() {
+      try {
+        if (typeof window !== "undefined" && window.localStorage) {
+          const saved = window.localStorage.getItem(
+            villeuiapp.ApplicationWidgetBrowser.THEME_STORAGE_KEY
+          );
+          if (
+            saved &&
+            villeuiapp.ApplicationWidgetBrowser.THEMES.some((t) => t.value === saved)
+          ) {
+            return saved;
+          }
+        }
+      } catch (_) {}
+      return "ville";
+    },
+
+    _readSavedScheme() {
+      try {
+        if (typeof window !== "undefined" && window.localStorage) {
+          const saved = window.localStorage.getItem(
+            villeuiapp.ApplicationWidgetBrowser.SCHEME_STORAGE_KEY
+          );
+          if (saved === "dark" || saved === "light") {
+            return saved;
+          }
+        }
+      } catch (_) {}
+      return "light";
+    },
 
     main() {
       super.main();
 
       const metaMgr = ville.ui.theme.manager.Meta.getInstance();
       ville.core.Environment.set("ville.css.bundleAllThemes", true);
-      metaMgr.setVendorTheme("ville");
-      metaMgr.setColorScheme("light");
+
+      const initialTheme = this._readSavedTheme();
+      const initialScheme = this._readSavedScheme();
+      metaMgr.setVendorTheme(initialTheme);
+      metaMgr.setColorScheme(initialScheme);
 
       this.__appShell = new ville.ui.layout.AppShell();
       this.__appShell.addClass("ville-wb-shell");
@@ -41,41 +84,60 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
         display: "flex",
         "align-items": "center",
         "justify-content": "space-between",
-        padding: "0 1.25rem",
-        height: "56px",
+        "flex-wrap": "wrap",
+        gap: "0.75rem",
+        padding: "0.65rem 1.25rem",
+        "min-height": "58px",
         "border-bottom": "1px solid var(--ville-border-color, #e4e4e7)"
       });
 
       const brandRow = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
       const title = new ville.ui.typography.Title(3, "Ville UI 7-Theme Widget Browser");
-      this.__themeStatusBadge = new ville.ui.form.Tag("Theme: ville · light");
+      this.__themeStatusBadge = new ville.ui.form.Tag(
+        `Theme: ${initialTheme} · ${initialScheme}`
+      );
       brandRow.add(title, this.__themeStatusBadge);
 
       const controlsRow = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
       this.__themeSelect = new ville.ui.form.NativeSelect();
       this.__themeSelect.setItems(villeuiapp.ApplicationWidgetBrowser.THEMES);
-      this.__themeSelect.setValue("ville");
+      this.__themeSelect.setValue(initialTheme);
       this.__themeSelect.addListener("changeValue", (e) => {
         const vendor = e.getData() || "ville";
         this.switchTheme(vendor);
       });
 
-      this.__darkToggle = new ville.ui.form.ToggleButton("Dark Mode", null, false);
+      const isDark = initialScheme === "dark";
+      this.__darkToggle = new ville.ui.form.ToggleButton(
+        isDark ? "Dark" : "Light",
+        isDark ? "MOON" : "SUN",
+        isDark
+      );
       this.__darkToggle.set({ variant: "default", size: "xs" });
       this.__darkToggle.addListener("changeValue", (e) => {
-        const scheme = e.getData() ? "dark" : "light";
-        this.switchColorScheme(scheme);
+        const darkNow = Boolean(e.getData());
+        this.__darkToggle.setLabel(darkNow ? "Dark" : "Light");
+        this.__darkToggle.setIcon(darkNow ? "MOON" : "SUN");
+        this.switchColorScheme(darkNow ? "dark" : "light");
       });
 
       controlsRow.add(this.__themeSelect, this.__darkToggle);
       toolbar.add(brandRow, controlsRow);
       this.__appShell.getHeader().add(toolbar);
 
-      // 2. Main Category TabView (6 canonical widget categories)
+      // 2. Main Category TabView (7 canonical Qooxdoo-style widget categories)
       this.__tabView = new ville.ui.tabview.TabView();
       this.__tabView.setVariant("primary");
+      this.__tabView.setStyles({
+        padding: "1rem 1.25rem 2.5rem",
+        "max-width": "1200px",
+        margin: "0 auto",
+        width: "100%",
+        "box-sizing": "border-box"
+      });
 
       this.__tabView.add(
+        this._buildButtonsAndControlsTab(),
         this._buildFormsAndPickersTab(),
         this._buildTableAndDataViewsTab(),
         this._buildTabsMenusAndNavTab(),
@@ -95,12 +157,28 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
     switchTheme(vendor) {
       const metaMgr = ville.ui.theme.manager.Meta.getInstance();
       metaMgr.setVendorTheme(vendor);
+      try {
+        if (typeof window !== "undefined" && window.localStorage) {
+          window.localStorage.setItem(
+            villeuiapp.ApplicationWidgetBrowser.THEME_STORAGE_KEY,
+            vendor
+          );
+        }
+      } catch (_) {}
       this._syncStatusBadge();
     },
 
     switchColorScheme(scheme) {
       const metaMgr = ville.ui.theme.manager.Meta.getInstance();
       metaMgr.setColorScheme(scheme);
+      try {
+        if (typeof window !== "undefined" && window.localStorage) {
+          window.localStorage.setItem(
+            villeuiapp.ApplicationWidgetBrowser.SCHEME_STORAGE_KEY,
+            scheme
+          );
+        }
+      } catch (_) {}
       this._syncStatusBadge();
     },
 
@@ -113,195 +191,633 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
       }
     },
 
-    _buildFormsAndPickersTab() {
-      const page = new ville.ui.tabview.Page("1. Forms & Pickers");
-      const stack = new ville.ui.layout.VStack({ gap: "md", padding: 16 });
+    _createSectionCard(heading, subtitle) {
+      const card = new ville.ui.core.Paper();
+      card.setStyles({
+        padding: "1.25rem 1.35rem",
+        display: "flex",
+        "flex-direction": "column",
+        gap: "0.85rem"
+      });
+      card.add(new ville.ui.typography.Title(4, heading));
+      if (subtitle) {
+        const sub = new ville.ui.typography.Text(subtitle);
+        sub.setStyles({ opacity: "0.78", "font-size": "0.88rem" });
+        card.add(sub);
+      }
+      return card;
+    },
 
-      const btnRow = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
-      btnRow.add(
-        new ville.ui.form.Button("Filled Button", { variant: "filled" }),
-        new ville.ui.form.Button("Default Button", { variant: "default" }),
-        new ville.ui.form.Button("Subtle Button", { variant: "subtle" }),
-        new ville.ui.form.ToggleButton("Toggle Button", null, true)
+    // =========================================================================
+    // TAB 1: Buttons, Menus & Controls
+    // =========================================================================
+    _buildButtonsAndControlsTab() {
+      const page = new ville.ui.tabview.Page("1. Buttons & Menus");
+      const stack = new ville.ui.layout.VStack({ gap: "md", padding: 12 });
+
+      const statusText = new ville.ui.typography.Text("Last action: Ready");
+
+      // Card 1: Button Variants
+      const variantsCard = this._createSectionCard(
+        "Semantic <button> Variants",
+        "Native HTML5 buttons styled purely via CSS custom properties across all 7 themes."
       );
+      const btnRow = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
+      btnRow.setStyles({ "flex-wrap": "wrap" });
 
+      const filledBtn = new ville.ui.form.Button("Filled", null, "filled");
+      filledBtn.addListener("execute", () => statusText.setText("Last action: Clicked Filled Button"));
+
+      const defaultBtn = new ville.ui.form.Button("Default", null, "default");
+      defaultBtn.addListener("execute", () => statusText.setText("Last action: Clicked Default Button"));
+
+      const subtleBtn = new ville.ui.form.Button("Subtle", null, "subtle");
+      subtleBtn.addListener("execute", () => statusText.setText("Last action: Clicked Subtle Button"));
+
+      const outlineBtn = new ville.ui.form.Button("Outline", null, "outline");
+      outlineBtn.addListener("execute", () => statusText.setText("Last action: Clicked Outline Button"));
+
+      const disabledBtn = new ville.ui.form.Button("Disabled", null, "default");
+      disabledBtn.setEnabled(false);
+
+      btnRow.add(filledBtn, defaultBtn, subtleBtn, outlineBtn, disabledBtn);
+      variantsCard.add(btnRow, statusText);
+
+      // Card 2: Toggle, Repeat & Popover MenuButton
+      const interactiveCard = this._createSectionCard(
+        "ToggleButton, RepeatButton & Popover API MenuButton",
+        "MenuButton declaratively opens a native #top-layer Popover Menu via popovertarget."
+      );
+      const ctrlRow = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
+      ctrlRow.setStyles({ "flex-wrap": "wrap" });
+
+      const toggleBtn = new ville.ui.form.ToggleButton("Toggle: ON", null, true);
+      toggleBtn.addListener("changeValue", (e) => {
+        const on = Boolean(e.getData());
+        toggleBtn.setLabel(on ? "Toggle: ON" : "Toggle: OFF");
+        statusText.setText(`Last action: ToggleButton is ${on ? "ON" : "OFF"}`);
+      });
+
+      let repeatCount = 0;
+      const repeatBtn = new ville.ui.form.RepeatButton("Hold / Click (0)");
+      repeatBtn.addListener("execute", () => {
+        repeatCount += 1;
+        repeatBtn.setLabel(`Hold / Click (${repeatCount})`);
+      });
+
+      const menu = new ville.ui.menu.Menu();
+      const miNew = new ville.ui.menu.Button("New Workspace");
+      miNew.addListener("execute", () => statusText.setText("Last action: Menu -> New Workspace"));
+      const miExport = new ville.ui.menu.Button("Export JSON");
+      miExport.addListener("execute", () => statusText.setText("Last action: Menu -> Export JSON"));
+      const miCheck = new ville.ui.menu.CheckBox("Auto-Save Changes");
+      miCheck.setValue(true);
+      miCheck.addListener("changeValue", (e) =>
+        statusText.setText(`Last action: Auto-Save = ${Boolean(e.getData())}`)
+      );
+      menu.add(miNew, miExport, new ville.ui.menu.Separator(), miCheck);
+
+      const menuBtn = new ville.ui.form.MenuButton("Actions Menu", null, menu);
+
+      ctrlRow.add(toggleBtn, repeatBtn, menuBtn, menu);
+      interactiveCard.add(ctrlRow);
+
+      // Card 3: Tags
+      const tagsCard = this._createSectionCard("Tags & Status Pills");
+      const tagRow = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
+      tagRow.setStyles({ "flex-wrap": "wrap" });
+      tagRow.add(
+        new ville.ui.form.Tag("Guadalupe v1.0"),
+        new ville.ui.form.Tag("ES2025 Pure JS"),
+        new ville.ui.form.Tag("Popover API"),
+        new ville.ui.form.Tag("7 Themes")
+      );
+      tagsCard.add(tagRow);
+
+      stack.add(variantsCard, interactiveCard, tagsCard);
+      page.add(stack);
+      return page;
+    },
+
+    // =========================================================================
+    // TAB 2: Forms & Pickers
+    // =========================================================================
+    _buildFormsAndPickersTab() {
+      const page = new ville.ui.tabview.Page("2. Forms & Pickers");
+      const stack = new ville.ui.layout.VStack({ gap: "md", padding: 12 });
+
+      // Card 1: Text & Secret Inputs
+      const textCard = this._createSectionCard(
+        "TextField, PasswordField, TextArea, DateField & PinInput"
+      );
       const txtField = new ville.ui.form.TextField("Guadalupe Mountains");
+      txtField.setPlaceholder("Enter mountain range...");
+
       const passField = new ville.ui.form.PasswordField("secret-8751");
       const passGroup = new ville.ui.form.InputGroup(passField, {
         variant: "primary",
         showPasswordToggle: true
       });
+
+      const textArea = new ville.ui.form.TextArea(
+        "Trans-Pecos highlands above 7,500 ft elevation in West Texas."
+      );
+      const dateField = new ville.ui.form.DateField();
       const pinInput = new ville.ui.form.PinInput(6);
       pinInput.setValue("875100");
 
+      textCard.add(txtField, passGroup, textArea, dateField, pinInput);
+
+      // Card 2: SelectBox, ComboBox & CheckedSelectBox
+      const pickersCard = this._createSectionCard(
+        "SelectBox, ComboBox & CheckedSelectBox",
+        "Popover-anchored dropdowns with keyboard navigation and zero wrapper bloat."
+      );
+      const pickerReadout = new ville.ui.typography.Text("Selected Peak: Guadalupe Peak");
+
+      const selectBox = new ville.ui.form.SelectBox(
+        [
+          { label: "Guadalupe Peak (8,751 ft)", value: "guadalupe" },
+          { label: "Mount Livermore (8,378 ft)", value: "livermore" },
+          { label: "Emory Peak (7,825 ft)", value: "emory" },
+          { label: "Chinati Peak (7,728 ft)", value: "chinati" },
+          { label: "Eagle Peak (7,484 ft)", value: "eagle" }
+        ],
+        "guadalupe"
+      );
+      selectBox.addListener("changeValue", (e) => {
+        pickerReadout.setText(`Selected Peak: ${e.getData() || "none"}`);
+      });
+
+      const comboBox = new ville.ui.form.ComboBox(
+        ["Alpine", "Marfa", "Fort Davis", "Van Horn", "Terlingua", "El Paso"],
+        "Fort Davis"
+      );
+      comboBox.setPlaceholder("Type or pick a West Texas town...");
+
+      const checkedSelect = new ville.ui.form.CheckedSelectBox();
+      if (typeof checkedSelect.setItems === "function") {
+        checkedSelect.setItems([
+          { label: "Hiking", value: "hiking" },
+          { label: "Dark Skies", value: "dark-skies" },
+          { label: "Backcountry Camping", value: "camping" },
+          { label: "Geology", value: "geology" }
+        ]);
+      }
+
+      pickersCard.add(selectBox, comboBox, checkedSelect, pickerReadout);
+
+      // Card 3: RadioButtonGroup, CheckBox, Switch, Slider & Spinner
+      const togglesCard = this._createSectionCard(
+        "RadioButtonGroup, CheckBox, Switch, Slider & Spinner"
+      );
+
+      const radioGroup = new ville.ui.form.RadioButtonGroup(
+        new ville.ui.layout.HBox(16)
+      );
+      const r1 = new ville.ui.form.RadioButton("Day Hike");
+      r1.setValue(true);
+      const r2 = new ville.ui.form.RadioButton("Overnight");
+      const r3 = new ville.ui.form.RadioButton("Multi-Day");
+      radioGroup.add(r1, r2, r3);
+
       const togglesRow = new ville.ui.layout.HGroup({ gap: "md", align: "center" });
+      togglesRow.setStyles({ "flex-wrap": "wrap" });
       togglesRow.add(
         new ville.ui.form.CheckBox("Sky Island (> 7,500 ft)"),
         new ville.ui.form.Switch("Public Park Access")
       );
 
+      const sliderLabel = new ville.ui.typography.Text("Elevation Filter: 75%");
       const slider = new ville.ui.form.Slider();
       slider.set({ minimum: 0, maximum: 100, value: 75 });
+      slider.addListener("changeValue", (e) => {
+        sliderLabel.setText(`Elevation Filter: ${e.getData()}%`);
+      });
+
       const spinner = new ville.ui.form.Spinner(0, 50, 100);
 
-      const checkedSelect = new ville.ui.form.CheckedSelectBox();
-      const tag = new ville.ui.form.Tag("Guadalupe v1.0 LTS");
+      togglesCard.add(radioGroup, togglesRow, sliderLabel, slider, spinner);
 
-      stack.add(
-        new ville.ui.typography.Title(3, "Buttons, Inputs, PinInput, Toggles & Pickers"),
-        btnRow,
-        txtField,
-        passGroup,
-        pinInput,
-        togglesRow,
-        slider,
-        spinner,
-        checkedSelect,
-        tag
-      );
+      stack.add(textCard, pickersCard, togglesCard);
       page.add(stack);
       return page;
     },
 
+    // =========================================================================
+    // TAB 3: Table, Tree & Data Views
+    // =========================================================================
     _buildTableAndDataViewsTab() {
-      const page = new ville.ui.tabview.Page("2. Table, Tree & List");
-      const stack = new ville.ui.layout.VStack({ gap: "md", padding: 16 });
+      const page = new ville.ui.tabview.Page("3. Table & Tree");
+      const stack = new ville.ui.layout.VStack({ gap: "md", padding: 12 });
+
+      // Card 1: Extensible Table
+      const tableCard = this._createSectionCard(
+        "Extensible Data Table (ICellRenderer & Sortable Columns)",
+        "Click column headers to sort; boolean column renders with cellrenderer.Boolean."
+      );
 
       const model = new ville.ui.table.model.Simple();
-      model.setColumns(["Range", "Peak", "Elevation (ft)", "Public Park"], ["range", "peak", "elev", "public"]);
+      model.setColumns(
+        ["Range", "Highest Peak", "Elevation (ft)", "County", "Public Park"],
+        ["range", "peak", "elev", "county", "public"]
+      );
       model.setData([
-        ["Guadalupe Mountains", "Guadalupe Peak", 8751, true],
-        ["Davis Mountains", "Mount Livermore", 8378, true],
-        ["Chisos Mountains", "Emory Peak", 7825, true],
-        ["Chinati Mountains", "Chinati Peak", 7728, false]
+        ["Guadalupe Mountains", "Guadalupe Peak", 8751, "Culberson", true],
+        ["Davis Mountains", "Mount Livermore", 8378, "Jeff Davis", true],
+        ["Chisos Mountains", "Emory Peak", 7825, "Brewster", true],
+        ["Chinati Mountains", "Chinati Peak", 7728, "Presidio", false],
+        ["Eagle Mountains", "Eagle Peak", 7484, "Hudspeth", false],
+        ["Franklin Mountains", "North Franklin Peak", 7192, "El Paso", true]
       ]);
 
       const table = new ville.ui.table.Table(model);
       table.getTableColumnModel().setDataCellRenderer(
-        3,
+        4,
         new ville.ui.table.cellrenderer.Boolean()
       );
+      tableCard.add(table);
+
+      // Card 2: Hierarchical Tree with Expand/Collapse controls
+      const treeCard = this._createSectionCard(
+        "Hierarchical Tree (TreeFolder & TreeFile)",
+        "Native keyboard navigation with programmatic expandAll() and selection events."
+      );
+      const treeStatus = new ville.ui.typography.Text("Selected node: (none)");
 
       const tree = new ville.ui.tree.Tree();
-      const rootFolder = new ville.ui.tree.TreeFolder("Trans-Pecos Ranges (30)");
+      const rootFolder = new ville.ui.tree.TreeFolder("Trans-Pecos Ranges");
       rootFolder.setOpen(true);
-      rootFolder.add(
+
+      const skyIslands = new ville.ui.tree.TreeFolder("Sky Islands (> 7,500 ft)");
+      skyIslands.setOpen(true);
+      skyIslands.add(
         new ville.ui.tree.TreeFile("Guadalupe Mountains (8,751 ft)"),
         new ville.ui.tree.TreeFile("Davis Mountains (8,378 ft)"),
-        new ville.ui.tree.TreeFile("Chisos Mountains (7,825 ft)")
+        new ville.ui.tree.TreeFile("Chisos Mountains (7,825 ft)"),
+        new ville.ui.tree.TreeFile("Chinati Mountains (7,728 ft)")
       );
+
+      const desertRanges = new ville.ui.tree.TreeFolder("Desert Ranges");
+      desertRanges.setOpen(false);
+      desertRanges.add(
+        new ville.ui.tree.TreeFile("Eagle Mountains (7,484 ft)"),
+        new ville.ui.tree.TreeFile("Franklin Mountains (7,192 ft)"),
+        new ville.ui.tree.TreeFile("Hueco Mountains (6,767 ft)")
+      );
+
+      rootFolder.add(skyIslands, desertRanges);
       tree.setRoot(rootFolder);
 
-      stack.add(
-        new ville.ui.typography.Title(3, "Extensible Table (ICellRenderer) & Hierarchical Tree"),
-        table,
-        tree
-      );
+      tree.addListener("changeSelection", (e) => {
+        const sel = e.getData() || [];
+        const first = sel[0];
+        if (first && typeof first.getLabel === "function") {
+          treeStatus.setText(`Selected node: ${first.getLabel()}`);
+        }
+      });
+
+      const treeActions = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
+      const btnExpand = new ville.ui.form.Button("Expand All", null, "default");
+      btnExpand.setSize("xs");
+      btnExpand.addListener("execute", () => tree.expandAll());
+      const btnCollapse = new ville.ui.form.Button("Collapse Subfolders", null, "subtle");
+      btnCollapse.setSize("xs");
+      btnCollapse.addListener("execute", () => {
+        skyIslands.setOpen(false);
+        desertRanges.setOpen(false);
+      });
+      treeActions.add(btnExpand, btnCollapse);
+
+      treeCard.add(treeActions, tree, treeStatus);
+
+      stack.add(tableCard, treeCard);
       page.add(stack);
       return page;
     },
 
+    // =========================================================================
+    // TAB 4: Navigation & Disclosures
+    // =========================================================================
     _buildTabsMenusAndNavTab() {
-      const page = new ville.ui.tabview.Page("3. Navigation & Accordion");
-      const stack = new ville.ui.layout.VStack({ gap: "md", padding: 16 });
+      const page = new ville.ui.tabview.Page("4. Navigation & Accordion");
+      const stack = new ville.ui.layout.VStack({ gap: "md", padding: 12 });
 
+      // Card 1: Breadcrumbs, NavLink & Burger
+      const navCard = this._createSectionCard(
+        "Breadcrumbs, NavLink & Burger",
+        "Semantic <nav> and <a> navigation primitives."
+      );
       const crumbs = new ville.ui.navigation.Breadcrumbs([
         { label: "Ville UI", href: "#" },
         { label: "Widget Browser", href: "#wb" },
         { label: "Navigation & Disclosures", active: true }
       ]);
 
-      const accordion = new ville.ui.disclosure.Accordion({ multiple: false, variant: "splitted" });
-      const d1 = new ville.ui.disclosure.Disclosure("1. Zero-qx.* ~15 KB Kernel");
-      d1.add(new ville.ui.typography.Text("Supports strict-mode this.base(arguments), private __field isolation, and dual-syntax ES2025 classes."));
-      const d2 = new ville.ui.disclosure.Disclosure("2. 7-Theme Chameleon CSS Foundry");
-      d2.add(new ville.ui.typography.Text("Hot-swaps live across ville, fluent, carbon, mui, mantine, obsidian, and shadcn."));
-      accordion.add(d1, d2);
+      const navStatus = new ville.ui.typography.Text("Active NavLink: Overview");
+      const navStack = new ville.ui.layout.VStack({ gap: "xs" });
+      const nl1 = new ville.ui.navigation.NavLink("Overview", "#overview");
+      const nl2 = new ville.ui.navigation.NavLink("Components & Themes", "#components");
+      const nl3 = new ville.ui.navigation.NavLink("Qooxdoo v7 Migration", "#migration");
+      [nl1, nl2, nl3].forEach((nl) => {
+        nl.addListener("click", () => {
+          navStatus.setText(`Active NavLink: ${nl.getLabel()}`);
+        });
+      });
+      navStack.add(nl1, nl2, nl3);
 
-      stack.add(
-        new ville.ui.typography.Title(3, "Breadcrumbs & Native HTML5 <details> Accordion"),
-        crumbs,
-        accordion
+      const burgerRow = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
+      const burger = new ville.ui.navigation.Burger();
+      burgerRow.add(burger, new ville.ui.typography.Text("Interactive Burger menu icon"));
+
+      navCard.add(crumbs, navStack, navStatus, burgerRow);
+
+      // Card 2: Native <details> Accordion
+      const accCard = this._createSectionCard(
+        "Native HTML5 <details> Accordion",
+        "Built on native <details>/<summary> for zero-JS keyboard accessibility."
       );
+      const accordion = new ville.ui.disclosure.Accordion({
+        multiple: false,
+        variant: "splitted"
+      });
+      const d1 = new ville.ui.disclosure.Disclosure("1. Pure ES2025 Kernel (ville-kernel.js)");
+      d1.add(
+        new ville.ui.typography.Text(
+          "Supports strict-mode this.base(arguments), private __field isolation, single-value binding, and dual-syntax ES2025 classes."
+        )
+      );
+      const d2 = new ville.ui.disclosure.Disclosure("2. 7-Theme Chameleon CSS Foundry");
+      d2.add(
+        new ville.ui.typography.Text(
+          "Hot-swaps live across ville, fluent, carbon, mui, mantine, obsidian, and shadcn without recompiling."
+        )
+      );
+      const d3 = new ville.ui.disclosure.Disclosure("3. Native Popover API & <dialog> Top-Layer");
+      d3.add(
+        new ville.ui.typography.Text(
+          "Menus, Popups, ToolTips, Modals, Drawers, and Toasts render in the browser's #top-layer with zero z-index conflicts."
+        )
+      );
+      accordion.add(d1, d2, d3);
+      accCard.add(accordion);
+
+      stack.add(navCard, accCard);
       page.add(stack);
       return page;
     },
 
+    // =========================================================================
+    // TAB 5: Overlays, Dialogs, Toasts & Indicators
+    // =========================================================================
     _buildOverlaysAndIndicatorsTab() {
-      const page = new ville.ui.tabview.Page("4. Overlays & Indicators");
-      const stack = new ville.ui.layout.VStack({ gap: "md", padding: 16 });
+      const page = new ville.ui.tabview.Page("5. Overlays & Toasts");
+      const stack = new ville.ui.layout.VStack({ gap: "md", padding: 12 });
 
-      const progress = new ville.ui.indicator.ProgressBar();
-      progress.setValue(88);
-
-      const meter = new ville.ui.indicator.Meter();
-      meter.setValue(94);
+      // Card 1: Modal, Drawer & Window
+      const dialogCard = this._createSectionCard(
+        "Top-Layer <dialog> Modal, Slide-Out Drawer & Window",
+        "Native focus trapping, Escape dismissal, and ::backdrop styling."
+      );
 
       this.__sampleModal = new ville.ui.overlay.Modal("Native HTML5 <dialog> Modal");
       this.__sampleModal.add(
-        new ville.ui.typography.Text("Rendered in the browser's #top-layer with zero z-index collisions.")
+        new ville.ui.typography.Text(
+          "Rendered in the browser's #top-layer with zero z-index collisions. Press Escape or click outside to close."
+        )
       );
 
-      const openModalBtn = new ville.ui.form.Button("Open <dialog> Modal", { variant: "filled" });
+      this.__sampleDrawer = new ville.ui.overlay.Drawer("Slide-Out Inspector Drawer", "right");
+      this.__sampleDrawer.setSubtitle("Extends Modal with edge placement & sticky footer");
+      this.__sampleDrawer.add(
+        new ville.ui.typography.Text(
+          "Drawers slide smoothly from right, left, top, or bottom using native <dialog> and CSS @starting-style."
+        )
+      );
+      const closeDrawerBtn = new ville.ui.form.Button("Close Drawer", null, "filled");
+      closeDrawerBtn.addListener("execute", () => this.__sampleDrawer.close());
+      this.__sampleDrawer.addFooter(closeDrawerBtn);
+
+      this.__sampleWindow = new ville.ui.overlay.Window("Floating Tool Window");
+      this.__sampleWindow.add(
+        new ville.ui.typography.Text("Classic Qooxdoo-style Window built on semantic HTML5.")
+      );
+
+      const overlayBtns = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
+      overlayBtns.setStyles({ "flex-wrap": "wrap" });
+
+      const openModalBtn = new ville.ui.form.Button("Open Modal", null, "filled");
       openModalBtn.addListener("execute", () => this.__sampleModal.open());
 
-      stack.add(
-        new ville.ui.typography.Title(3, "ProgressBar, Meter & #top-layer <dialog> Modal"),
-        progress,
-        meter,
-        openModalBtn,
-        this.__sampleModal
+      const openDrawerBtn = new ville.ui.form.Button("Open Right Drawer", null, "default");
+      openDrawerBtn.addListener("execute", () => this.__sampleDrawer.open());
+
+      const openWinBtn = new ville.ui.form.Button("Open Window", null, "outline");
+      openWinBtn.addListener("execute", () => this.__sampleWindow.open());
+
+      overlayBtns.add(openModalBtn, openDrawerBtn, openWinBtn);
+      dialogCard.add(
+        overlayBtns,
+        this.__sampleModal,
+        this.__sampleDrawer,
+        this.__sampleWindow
       );
+
+      // Card 2: Top-Layer Toast Notifications
+      const toastCard = this._createSectionCard(
+        "Popover API Toast Notifications (ville.ui.overlay.Notification)",
+        "Stacked #top-layer toasts that fan out and pause countdowns on hover."
+      );
+      const toastBtns = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
+      toastBtns.setStyles({ "flex-wrap": "wrap" });
+
+      const tSuccess = new ville.ui.form.Button("Success Toast", null, "filled");
+      tSuccess.addListener("execute", () => {
+        ville.ui.overlay.Notification.success("Saved Successfully", "All 7 themes are active.");
+      });
+      const tInfo = new ville.ui.form.Button("Info Toast", null, "default");
+      tInfo.addListener("execute", () => {
+        ville.ui.overlay.Notification.info("Guadalupe v1", "Hover any toast stack to expand.");
+      });
+      const tWarn = new ville.ui.form.Button("Warning Toast", null, "subtle");
+      tWarn.addListener("execute", () => {
+        ville.ui.overlay.Notification.warning("Weather Advisory", "High winds on Guadalupe Peak.");
+      });
+      const tDanger = new ville.ui.form.Button("Danger Toast", null, "outline");
+      tDanger.addListener("execute", () => {
+        ville.ui.overlay.Notification.danger("Connection Lost", "Retrying WebTransport channel...");
+      });
+
+      toastBtns.add(tSuccess, tInfo, tWarn, tDanger);
+      toastCard.add(toastBtns);
+
+      // Card 3: ProgressBar & Meter
+      const indCard = this._createSectionCard("ProgressBar & Semantic <meter>");
+      const progress = new ville.ui.indicator.ProgressBar();
+      progress.setValue(75);
+      const meter = new ville.ui.indicator.Meter();
+      meter.setValue(92);
+
+      const progBtns = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
+      const decBtn = new ville.ui.form.Button("-15%", null, "default");
+      decBtn.setSize("xs");
+      decBtn.addListener("execute", () => {
+        progress.setValue(Math.max(0, (progress.getValue() || 0) - 15));
+      });
+      const incBtn = new ville.ui.form.Button("+15%", null, "filled");
+      incBtn.setSize("xs");
+      incBtn.addListener("execute", () => {
+        progress.setValue(Math.min(100, (progress.getValue() || 0) + 15));
+      });
+      progBtns.add(decBtn, incBtn);
+
+      indCard.add(progress, progBtns, meter);
+
+      stack.add(dialogCard, toastCard, indCard);
       page.add(stack);
       return page;
     },
 
+    // =========================================================================
+    // TAB 6: Layouts, SplitPane & FieldSets
+    // =========================================================================
     _buildLayoutsAndFieldSetsTab() {
-      const page = new ville.ui.tabview.Page("5. Layouts & FieldSets");
-      const stack = new ville.ui.layout.VStack({ gap: "md", padding: 16 });
+      const page = new ville.ui.tabview.Page("6. Layouts & SplitPane");
+      const stack = new ville.ui.layout.VStack({ gap: "md", padding: 12 });
 
+      // Card 1: CheckGroupBox FieldSet
+      const fsCard = this._createSectionCard(
+        "Native <fieldset> CheckGroupBox",
+        "Unchecking the legend checkbox automatically disables child controls."
+      );
       const checkGroupBox = new ville.ui.form.FieldSet("Enable Telemetry Channels", "checkbox");
       checkGroupBox.setValue(true);
       checkGroupBox.add(
-        new ville.ui.typography.Text("CheckGroupBox legendMode controls child enabled state via native <fieldset>.")
+        new ville.ui.form.TextField("wss://telemetry.westtexas.example/stream"),
+        new ville.ui.form.CheckBox("Include Barometric Pressure")
       );
+      fsCard.add(checkGroupBox);
 
-      const grid = new ville.ui.layout.SimpleGrid({ cols: 3 });
-      grid.add(
-        new ville.ui.core.Paper(),
-        new ville.ui.core.Paper(),
-        new ville.ui.core.Paper()
+      // Card 2: Interactive Horizontal SplitPane
+      const splitCard = this._createSectionCard(
+        "Draggable SplitPane (ville.ui.splitpane.Pane)",
+        "Drag the center handle to resize panes dynamically."
       );
+      const splitPane = new ville.ui.splitpane.Pane("horizontal");
+      splitPane.setStyles({
+        height: "150px",
+        border: "1px solid var(--ville-border-color, #e4e4e7)",
+        "border-radius": "8px",
+        overflow: "hidden"
+      });
+      const leftPane = new ville.ui.core.Paper();
+      leftPane.setStyles({ padding: "1rem" });
+      leftPane.add(
+        new ville.ui.typography.Title(4, "Left Pane (Flex 1)"),
+        new ville.ui.typography.Text("Navigation or master list region.")
+      );
+      const rightPane = new ville.ui.core.Paper();
+      rightPane.setStyles({ padding: "1rem" });
+      rightPane.add(
+        new ville.ui.typography.Title(4, "Right Pane (Flex 2)"),
+        new ville.ui.typography.Text("Detail inspector or live workspace canvas.")
+      );
+      splitPane.add(leftPane, 1);
+      splitPane.add(rightPane, 2);
+      splitCard.add(splitPane);
 
-      stack.add(
-        new ville.ui.typography.Title(3, "CheckGroupBox FieldSet & Standards-Backed QxLayout Grid"),
-        checkGroupBox,
-        grid
+      // Card 3: Responsive SimpleGrid
+      const gridCard = this._createSectionCard(
+        "Responsive CSS SimpleGrid (3 Columns)"
       );
+      const grid = new ville.ui.layout.SimpleGrid({ cols: 3, spacing: "md" });
+      const cards = [
+        ["Hueco (v0.1)", "Core OOP Kernel & Semantic HTML5 Vessels"],
+        ["Chinati (v0.4)", "7-Theme Chameleon CSS Foundry"],
+        ["Guadalupe (v1.0)", "236 Classes, 33 Kernel Primitives & SSR"]
+      ];
+      for (const [heading, desc] of cards) {
+        const p = new ville.ui.core.Paper();
+        p.setStyles({ padding: "1rem" });
+        p.add(
+          new ville.ui.typography.Title(4, heading),
+          new ville.ui.typography.Text(desc)
+        );
+        grid.add(p);
+      }
+      gridCard.add(grid);
+
+      stack.add(fsCard, splitCard, gridCard);
       page.add(stack);
       return page;
     },
 
+    // =========================================================================
+    // TAB 7: Typography & Live Intl Localization
+    // =========================================================================
     _buildTypographyAndLocaleTab() {
-      const page = new ville.ui.tabview.Page("6. Typography & Intl Locale");
-      const stack = new ville.ui.layout.VStack({ gap: "md", padding: 16 });
+      const page = new ville.ui.tabview.Page("7. Typography & Locale");
+      const stack = new ville.ui.layout.VStack({ gap: "md", padding: 12 });
+
+      // Card 1: Live Intl Localization Manager
+      const locCard = this._createSectionCard(
+        "Zero-CLDR Intl Localization (ville.locale.Manager)",
+        "Click a locale button to live-translate formatted strings."
+      );
 
       const locMgr = ville.locale.Manager.getInstance();
       locMgr.addTranslation("de", {
-        "Summit Elevation: %1 ft": "Gipfelhöhe: %1 Fuß"
+        "Summit Elevation: %1 ft": "Gipfelhöhe: %1 Fuß",
+        "Welcome to the Widget Browser": "Willkommen im Widget-Browser"
       });
       locMgr.addTranslation("es", {
-        "Summit Elevation: %1 ft": "Elevación de la cumbre: %1 pies"
+        "Summit Elevation: %1 ft": "Elevación de la cumbre: %1 pies",
+        "Welcome to the Widget Browser": "Bienvenido al Explorador de Widgets"
       });
 
+      const headline = new ville.ui.typography.Title(
+        3,
+        locMgr.tr("Welcome to the Widget Browser")
+      );
       const translatedText = new ville.ui.typography.Text(
         locMgr.tr("Summit Elevation: %1 ft", "8,751")
       );
 
-      stack.add(
-        new ville.ui.typography.Title(2, "Guadalupe Peak — 8,751 ft"),
-        translatedText
+      const updateTranslations = () => {
+        headline.setText(locMgr.tr("Welcome to the Widget Browser"));
+        translatedText.setText(locMgr.tr("Summit Elevation: %1 ft", "8,751"));
+      };
+
+      const localeBtns = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
+      for (const [code, label] of [
+        ["en", "English (en)"],
+        ["es", "Español (es)"],
+        ["de", "Deutsch (de)"]
+      ]) {
+        const b = new ville.ui.form.Button(label, null, "default");
+        b.setSize("xs");
+        b.addListener("execute", () => {
+          locMgr.setLocale(code);
+          updateTranslations();
+        });
+        localeBtns.add(b);
+      }
+
+      locCard.add(localeBtns, headline, translatedText);
+
+      // Card 2: Heading Scale
+      const typeCard = this._createSectionCard("Semantic Heading & Text Scale");
+      typeCard.add(
+        new ville.ui.typography.Title(1, "Heading 1 — Guadalupe Peak"),
+        new ville.ui.typography.Title(2, "Heading 2 — Davis Mountains"),
+        new ville.ui.typography.Title(3, "Heading 3 — Chisos Basin"),
+        new ville.ui.typography.Title(4, "Heading 4 — Chinati Foothills"),
+        new ville.ui.typography.Text(
+          "Body text adapts automatically across all 7 themes and Light/Dark color schemes."
+        )
       );
+
+      stack.add(locCard, typeCard);
       page.add(stack);
       return page;
     },

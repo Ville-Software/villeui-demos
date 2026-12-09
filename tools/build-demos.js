@@ -375,23 +375,16 @@ function buildDemos() {
 
   // Emit root launcher page `dist/index.html`
   const renderLauncherCard = (t) => {
-    const isInProgress = t.slug === "widgetbrowser";
-    if (isInProgress) {
-      return [
-        `      <div class="card card--disabled" aria-disabled="true">`,
-        `        <div class="card-top">`,
-        `          <span class="badge badge--muted">${t.appClass}</span>`,
-        `          <span class="status-pill status-pill--wip"><span class="dot dot--wip"></span>In Progress</span>`,
-        `        </div>`,
-        `        <h2>${t.title}</h2>`,
-        `        <p>${t.subtitle}</p>`,
-        `        <div class="card-footer">`,
-        `          <span class="theme-label">Status:</span>`,
-        `          <span class="theme-pill theme-pill--wip">Coming in next iteration</span>`,
-        `        </div>`,
-        `      </div>`
-      ].join("\n");
-    }
+    const isWidgetBrowser = t.slug === "widgetbrowser";
+    const themePills = isWidgetBrowser
+      ? [
+          `          <span class="theme-pill theme-pill--ville"><span class="dot dot--ville"></span>All 7 Themes</span>`,
+          `          <span class="theme-pill theme-pill--fluent"><span class="dot dot--fluent"></span>Light / Dark</span>`
+        ]
+      : [
+          `          <span class="theme-pill theme-pill--ville"><span class="dot dot--ville"></span>ville</span>`,
+          `          <span class="theme-pill theme-pill--fluent"><span class="dot dot--fluent"></span>Fluent</span>`
+        ];
 
     return [
       `      <a class="card" href="${t.slug}/index.html">`,
@@ -402,8 +395,7 @@ function buildDemos() {
       `        <p>${t.subtitle}</p>`,
       `        <div class="card-footer">`,
       `          <span class="theme-label">Themes:</span>`,
-      `          <span class="theme-pill theme-pill--ville"><span class="dot dot--ville"></span>ville</span>`,
-      `          <span class="theme-pill theme-pill--fluent"><span class="dot dot--fluent"></span>Fluent</span>`,
+      ...themePills,
       `        </div>`,
       `      </a>`
     ].join("\n");
