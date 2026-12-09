@@ -309,7 +309,7 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
 
       // Card 1: Text & Secret Inputs
       const textCard = this._createSectionCard(
-        "TextField, PasswordField, TextArea, DateField & PinInput"
+        "TextField, PasswordField, TextArea & PinInput"
       );
       const txtField = new ville.ui.form.TextField("Guadalupe Mountains");
       txtField.setPlaceholder("Enter mountain range...");
@@ -323,11 +323,48 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
       const textArea = new ville.ui.form.TextArea(
         "Trans-Pecos highlands above 7,500 ft elevation in West Texas."
       );
-      const dateField = new ville.ui.form.DateField();
       const pinInput = new ville.ui.form.PinInput(6);
       pinInput.setValue("875100");
 
-      textCard.add(txtField, passGroup, textArea, dateField, pinInput);
+      textCard.add(txtField, passGroup, textArea, pinInput);
+
+      // Card 1B: Popover DateField & Standalone DateChooser Calendar
+      const calendarCard = this._createSectionCard(
+        "DateField (Popover Calendar) & Standalone DateChooser",
+        "Themed Intl-powered calendar widget used both in DateField's #top-layer popover and standalone."
+      );
+      const calRow = new ville.ui.layout.HGroup({ gap: "lg", align: "flex-start" });
+      calRow.setStyles({ "flex-wrap": "wrap" });
+
+      const dateFieldCol = new ville.ui.layout.VStack({ gap: "xs" });
+      dateFieldCol.setStyles({ "min-width": "15rem", flex: "1 1 15rem" });
+      const dateFieldReadout = new ville.ui.typography.Text(
+        "DateField value: 2026-12-09"
+      );
+      const dateField = new ville.ui.form.DateField("2026-12-09");
+      dateField.addListener("changeValue", (e) => {
+        dateFieldReadout.setText(`DateField value: ${e.getData() || "(empty)"}`);
+      });
+      dateFieldCol.add(
+        new ville.ui.typography.Text("DateField (click calendar icon or press ↓)"),
+        dateField,
+        dateFieldReadout
+      );
+
+      const standaloneCol = new ville.ui.layout.VStack({ gap: "xs" });
+      const chooserReadout = new ville.ui.typography.Text(
+        "Standalone DateChooser: 2026-12-09"
+      );
+      const dateChooser = new ville.ui.control.DateChooser("2026-12-09");
+      dateChooser.addListener("changeValue", (e) => {
+        const dt = e.getData();
+        const formatted = dt instanceof Date ? dateField.formatIsoDate(dt) : "(none)";
+        chooserReadout.setText(`Standalone DateChooser: ${formatted}`);
+      });
+      standaloneCol.add(dateChooser, chooserReadout);
+
+      calRow.add(dateFieldCol, standaloneCol);
+      calendarCard.add(calRow);
 
       // Card 2: SelectBox, ComboBox & CheckedSelectBox
       const pickersCard = this._createSectionCard(
@@ -400,7 +437,7 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
 
       togglesCard.add(radioGroup, togglesRow, sliderLabel, slider, spinner);
 
-      stack.add(textCard, pickersCard, togglesCard);
+      stack.add(textCard, calendarCard, pickersCard, togglesCard);
       page.add(stack);
       return page;
     },
