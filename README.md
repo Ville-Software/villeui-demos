@@ -11,8 +11,8 @@ Clean, zero-`cssuc`, pure ES2025 `.js` + JSDoc showcase repository for **Ville U
 2. **[Texas 6-Man Football Stats & Analytics](https://ville-software.github.io/villeui-demos/sixman/index.html)** (`dist/sixman/` — `villeuiapp.ApplicationSixMan`):
    - 5-year relational dataset (`2022–2026`: `games`, `teams`, `rankings`, `team_aliases`).
    - Live DuckDB-WASM SQL query runner & virtual Apache Parquet VFS (`ville.data.DuckDBService`) with compact preset queries + hover tooltips, 1-click `.CSV` and binary `.Parquet` export, interactive Team Profile drill-down `Modal`, and 3 theme-reactive `Plotly.js` charts.
-3. **Widget Browser** (`dist/widgetbrowser/` — `villeuiapp.ApplicationWidgetBrowser` — *In Progress*):
-   - Shown on the launcher as *In Progress* (disabled for the current drop) and slated for the next iteration.
+3. **[7-Theme Widget Browser](https://ville-software.github.io/villeui-demos/widgetbrowser/index.html)** (`dist/widgetbrowser/` — `villeuiapp.ApplicationWidgetBrowser`):
+   - Live hot-swapping across all 7 themes (`ville`, `fluent`, `carbon`, `mui`, `mantine`, `obsidian`, `shadcn`) and Light / Dark color schemes across 7 widget category tabs.
 
 ## Commands
 
