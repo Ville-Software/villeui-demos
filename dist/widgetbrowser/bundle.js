@@ -1,4 +1,4 @@
-/* @villesoftware/villeui-demos v1.0.0 — 7-Theme Chameleon Widget Browser — Ville UI v1.0.0 (villeuiapp.ApplicationWidgetBrowser) */
+/* @villesoftware/villeui-demos v1.0.0 — Ville UI - Widget Browser (villeuiapp.ApplicationWidgetBrowser) */
 
 (function () {
 
@@ -26,7 +26,7 @@
 
 })();
 
-/* @villeui/core v1.0.0 — 237 Pure Path B Classes (0 qx.* files, Side-Effect-Safe ESM/CJS) */
+/* @villeui/core v1.0.0 — 236 Pure Path B Classes (0 qx.* files, Side-Effect-Safe ESM/CJS) */
 
 /* @villeui/core/kernel v1.0.0 — Zero-qx.* ES2025 OOP & Reactive-Property Kernel */
 (function () {
@@ -45,7 +45,7 @@
 /**
  * @villeui/core — Path B Vanilla ES2025 Runtime Kernel (`ville.core.*` with `qx.*` Aliases)
  *
- * Replaces all 88 legacy `@qooxdoo/framework` runtime boot files with a single,
+ * Consolidates the classic `@qooxdoo/framework` runtime boot stack with a single,
  * self-contained ES2025 kernel (~15 KB minified) implementing the core primitives
  * Ville UI uses:
  *  1. `ville.Class`, `ville.Mixin`, `ville.Interface`, `ville.Theme`
@@ -2695,7 +2695,7 @@
      * Direct `BaseInit`-style application startup (`STRAT-BUILD-07`), inspired by
      * `loader-node.tmpl.js`: executes pending `defer()` blocks, instantiates the
      * configured `qx.application` class, and runs `app.main()` and `app.finalize()`
-     * without pulling in legacy `qx.event.handler.Application` or `Window`.
+     * without requiring `qx.event.handler.Application` or `Window`.
      */
     ready() {
       if (this.__application) {
@@ -3204,7 +3204,7 @@ qx.Class.define("ville.core.Router", {
      * URL routing mode:
      * - `"path"` (default): Uses clean pathname URLs (`/welcome`, `/dashboard`,
      *   `/ranges/chisos-mountains`) automatically prefixed with `basePath`.
-     * - `"hash"`: Legacy hash fragment routing (`#/path`).
+     * - `"hash"`: Classic hash fragment routing (`#/path`).
      */
     mode: {
       check: ["path", "hash"],
@@ -6462,7 +6462,7 @@ qx.Class.define("ville.data.DuckDBService", {
 /**
  * ES2025 `Proxy`-backed reactive JSON marshaler (`ville.data.marshal.Json` — `STRAT-CORE-09` #2).
  *
- * Replaces Qooxdoo's legacy `qx.data.marshal.Json` (which recursively traversed every
+ * Standards-first counterpart to classic `qx.data.marshal.Json` (which recursively traversed every
  * JSON payload twice and dynamically executed `qx.Class.define("qx.data.model." + hash)`
  * at runtime for every distinct JSON object shape).
  *
@@ -6550,7 +6550,7 @@ qx.Class.define("ville.data.marshal.Json", {
     __delegate: null,
 
     /**
-     * No-op compatibility method for legacy `qx.data.store.Json` callers that invoke
+     * No-op compatibility method for existing `qx.data.store.Json` callers that invoke
      * `marshaler.toClass(data, includeBubbleEvents)` prior to `toModel()`.
      *
      * @param {*} data Input JSON data.
@@ -7660,7 +7660,7 @@ qx.Class.define("ville.data.store.Fetch", {
  * Mode 3 virtual DOM base node (`ville.html.Node`) wrapping a browser DOM `Node`
  * (`HTMLElement`, `SVGElement`, or `Text`).
  *
- * Replaces `qx.html.Node` with a zero-legacy-dependency implementation that
+ * Replaces `qx.html.Node` with a standalone ES2025 implementation that
  * completely omits `qx.event.Registration`, `qx.event.Manager`, `qx.html.Factory`,
  * `qx.html.Serializer`, `qx.html.Iframe`, `qx.html.Input`, and `qx.bom.element.Attribute`.
  */
@@ -11749,7 +11749,17 @@ qx.Theme.define("ville.theme.ville.Appearance", {
         };
       }
     },
-    datefield: "textfield",
+    datefield: {
+      style() {
+        return {
+          cssUtilityClass: "ville-datefield"
+        };
+      }
+    },
+    "datefield/textfield": "textfield",
+    "datefield/button": "actionicon",
+    "datefield/popup": "popup",
+    "datefield/list": "datechooser",
     datechooser: {
       style() {
         return {
@@ -12921,7 +12931,17 @@ qx.Theme.define("ville.theme.carbon.Appearance", {
         };
       }
     },
-    datefield: "textfield",
+    datefield: {
+      style() {
+        return {
+          cssUtilityClass: "ville-datefield"
+        };
+      }
+    },
+    "datefield/textfield": "textfield",
+    "datefield/button": "actionicon",
+    "datefield/popup": "popup",
+    "datefield/list": "datechooser",
     datechooser: {
       style() {
         return {
@@ -13934,7 +13954,17 @@ qx.Theme.define("ville.theme.fluent.Appearance", {
         };
       }
     },
-    datefield: "textfield",
+    datefield: {
+      style() {
+        return {
+          cssUtilityClass: "ville-datefield"
+        };
+      }
+    },
+    "datefield/textfield": "textfield",
+    "datefield/button": "actionicon",
+    "datefield/popup": "popup",
+    "datefield/list": "datechooser",
     datechooser: {
       style() {
         return {
@@ -15175,7 +15205,13 @@ qx.Theme.define("ville.theme.mantine.Appearance", {
     ---------------------------------------------------------------------------
     */
 
-    datefield: "textfield",
+    datefield: {
+      style() {
+        return {
+          cssUtilityClass: "ville-datefield"
+        };
+      }
+    },
 
     "datefield/button": "combobox/button",
 
@@ -16027,7 +16063,17 @@ qx.Theme.define("ville.theme.mantine.Appearance", {
         };
       }
     },
-    datefield: "textfield",
+    datefield: {
+      style() {
+        return {
+          cssUtilityClass: "ville-datefield"
+        };
+      }
+    },
+    "datefield/textfield": "textfield",
+    "datefield/button": "actionicon",
+    "datefield/popup": "popup",
+    "datefield/list": "datechooser",
     datechooser: {
       style() {
         return {
@@ -16090,10 +16136,13 @@ qx.Theme.define("ville.theme.mantine.Appearance", {
     "tabview-page": "widget",
     "tabview-page/button": {
       include: "button",
-      style(states) {
+      style(states, base) {
+        const baseCls = (base && base.cssUtilityClass) || "";
         return {
+          cssUtilityClass: baseCls
+            ? `${baseCls} ville-tabview-button`
+            : "ville-tabview-button",
           cssStates: {
-            "set-classes": ["ville-tabview-button"],
             "set-attributes": {
               "data-active": states.checked ? "true" : null,
               "data-variant": states.checked ? "light" : "subtle"
@@ -17111,7 +17160,17 @@ qx.Theme.define("ville.theme.mui.Appearance", {
         };
       }
     },
-    datefield: "textfield",
+    datefield: {
+      style() {
+        return {
+          cssUtilityClass: "ville-datefield"
+        };
+      }
+    },
+    "datefield/textfield": "textfield",
+    "datefield/button": "actionicon",
+    "datefield/popup": "popup",
+    "datefield/list": "datechooser",
     datechooser: {
       style() {
         return {
@@ -17836,7 +17895,17 @@ qx.Theme.define("ville.theme.obsidian.Appearance", {
         };
       }
     },
-    datefield: "textfield",
+    datefield: {
+      style() {
+        return {
+          cssUtilityClass: "ville-datefield"
+        };
+      }
+    },
+    "datefield/textfield": "textfield",
+    "datefield/button": "actionicon",
+    "datefield/popup": "popup",
+    "datefield/list": "datechooser",
     datechooser: {
       style() {
         return {
@@ -18751,7 +18820,17 @@ qx.Theme.define("ville.theme.shadcn.Appearance", {
         };
       }
     },
-    datefield: "textfield",
+    datefield: {
+      style() {
+        return {
+          cssUtilityClass: "ville-datefield"
+        };
+      }
+    },
+    "datefield/textfield": "textfield",
+    "datefield/button": "actionicon",
+    "datefield/popup": "popup",
+    "datefield/list": "datechooser",
     datechooser: {
       style() {
         return {
@@ -19451,7 +19530,7 @@ qx.Class.define("ville.ui.theme.manager.Meta", {
  *
  * Preserves 100% backward compatibility with Qooxdoo's `this.tr()`, `this.trn()`,
  * `this.trc()`, `this.trnc()`, and `this.marktr()` APIs while adding `this.formatDate()`,
- * `this.formatNumber()`, and zero-legacy dynamic locale change listeners.
+ * `this.formatNumber()`, and native dynamic locale change listeners.
  *
  * @ignore(Intl, Intl.*)
  */
@@ -21202,9 +21281,16 @@ qx.Class.define("ville.ui.core.Widget", {
       const oldSetClasses = prev["set-classes"];
 
       if (oldSetClasses) {
+        const currentUtility = this.getCssUtilityClass();
+        const utilityList = currentUtility
+          ? currentUtility.trim().split(/\s+/)
+          : null;
         for (let i = 0, l = oldSetClasses.length; i < l; i++) {
           const cls = oldSetClasses[i];
-          if (!setClasses || !setClasses.includes(cls)) {
+          if (
+            (!setClasses || !setClasses.includes(cls)) &&
+            (!utilityList || !utilityList.includes(cls))
+          ) {
             el.removeClass(cls);
           }
         }
@@ -22189,14 +22275,14 @@ qx.Class.define("ville.ui.core.Widget", {
  * action widgets such as `ville.ui.core.AbstractButton`, `ville.ui.form.Button`,
  * and `ville.ui.menu.Button`.
  *
- * Architectural differences from legacy `qx.ui.core.MExecutable`:
+ * Architectural differences from classic `qx.ui.core.MExecutable`:
  * - Binds `command` to `ville.ui.command.Command` instead of `qx.ui.command.Command`,
  *   eliminating the transitive `qx.ui.menu.Menu` -> `qx.ui.core.Widget` dependency leak.
  * - Implements the Mode 3 two-tier hybrid event dispatch inside `execute()`:
  *   1. Fires the Qooxdoo `"execute"` event (`qx.core.MEvent`) for controller/binding compatibility.
  *   2. Dispatches a bubbling native `CustomEvent("ville:execute", { detail: { command } })`
  *      via `_dispatchNativeEvent()` when mixed into a `ville.ui.core.Widget`.
- * - Replaces legacy `this.$$resyncNeeded = true` and `qx.util.PropertyUtil.getThemeValue`
+ * - Replaces `this.$$resyncNeeded = true` and `qx.util.PropertyUtil.getThemeValue`
  *   with `ville.ui.core.Widget#syncAppearance()`.
  */
 qx.Mixin.define("ville.ui.core.MExecutable", {
@@ -25809,7 +25895,7 @@ qx.Mixin.define("ville.ui.core.MResizable", {
 /**
  * Hero UI-inspired `ScrollShadow` Mixin (`ville.ui.core.MScrollShadow`).
  *
- * Adds zero-wrapper-bloat CSS `mask-image: linear-gradient(...)` scroll edge fade
+ * Adds zero-wrapper CSS `mask-image: linear-gradient(...)` scroll edge fade
  * indicators (`data-scroll-shadow="none|left|right|both|top|bottom|both-v"`) to any
  * scrollable widget or child control whenever its content overflows:
  *  - Avoids extra overlay `<div>` elements or hardcoded background-color gradients by
@@ -27362,7 +27448,7 @@ qx.Class.define("ville.locale.Manager", {
 /* === ville.ui.application.AbstractGui (Standalone Transpiled) === */
 /**
  * Mode 3 abstract base class for GUI applications (`ville.ui.application.AbstractGui`),
- * decoupled from `qx.ui.core.queue.Manager`, `qx.bom.webfonts.*`, and legacy Qooxdoo
+ * decoupled from `qx.ui.core.queue.Manager`, `qx.bom.webfonts.*`, and classic Qooxdoo
  * layout engines (`STRAT-BUILD-07`, `STRAT-CSS-04`).
  *
  * @ignore(FontFace)
@@ -27548,7 +27634,7 @@ qx.Class.define("ville.ui.application.AbstractGui", {
  *
  * Sets `ville.cssLayout` to `true` and mounts a pure DOM root widget
  * (`ville.ui.root.Application`) inside `<div id="ville-app">` without loading
- * Qooxdoo's legacy layout engine or DOM event handlers.
+ * Qooxdoo v7's JS layout engine or DOM event handlers.
  *
  * @example
  * qx.Class.define("myapp.Application", {
@@ -28506,7 +28592,7 @@ qx.Class.define("ville.ui.command.Command", {
 
   statics: {
     /**
-     * Legacy alias map translating common shorthand key names to standard W3C
+     * Compatibility alias map translating common shorthand key names to standard W3C
      * `KeyboardEvent.key` values (lowercase lookup keys).
      *
      * @type {Object<string, string>}
@@ -29285,7 +29371,7 @@ qx.Class.define("ville.ui.command.GroupManager", {
 /**
  * Qooxdoo-compatible generic layout container (`ville.ui.container.Composite` — `STRAT-LAYOUT-01`).
  *
- * Extends `ville.ui.core.Box` (`MChildrenHandling` + `MLayoutHandling`) so legacy
+ * Extends `ville.ui.core.Box` (`MChildrenHandling` + `MLayoutHandling`) so existing
  * Qooxdoo code and new Ville UI views can instantiate `new Composite(new Grid(12, 8))`
  * or `new Composite(new HBox(10))` and call `comp.add(child, options)` with 0ms
  * JS layout-queue overhead.
@@ -29326,7 +29412,7 @@ qx.Class.define("ville.ui.container.Resizer", {
 /**
  * Native CSS overflow scroll container with Baseline 2025 `scrollend` support.
  *
- * Replaces the legacy synthetic `qx.ui.core.scroll.AbstractScrollArea` and its
+ * Standards-first counterpart to `qx.ui.core.scroll.AbstractScrollArea` and its
  * two-scrollbar child controls with hardware-accelerated native browser overflow
  * scrolling (`overflow-x` / `overflow-y`, `scroll-behavior`, `overscroll-behavior`).
  */
@@ -29563,7 +29649,7 @@ qx.Class.define("ville.ui.container.Scroll", {
  * forward/backward step buttons when content overflows the available space.
  *
  * Built on native overflow scrolling and the Baseline 2025 `scrollend` event
- * (zero legacy `qx.ui.core.scroll.ScrollPane`).
+ * (native CSS scroll without `qx.ui.core.scroll.ScrollPane`).
  *
  * @childControl button-forward {ville.ui.form.Button} Button to step forward
  * @childControl button-backward {ville.ui.form.Button} Button to step backward
@@ -29791,7 +29877,7 @@ qx.Class.define("ville.ui.container.SlideBar", {
  * The stack container shows only one of its child widgets at a time.
  * All other children are hidden using `visibility: "excluded"`.
  *
- * Uses `ville.ui.core.Box` + `ville.ui.core.ISingleSelection` (zero legacy `qx.ui.*`).
+ * Uses `ville.ui.core.Box` + `ville.ui.core.ISingleSelection` (standalone `@villeui/core` runtime).
  */
 qx.Class.define("ville.ui.container.Stack", {
   extend: ville.ui.core.Box,
@@ -29947,7 +30033,7 @@ qx.Class.define("ville.ui.container.Stack", {
 /**
  * Path B Top-Layer Popover Widget (`STRAT-EVENT-02` & `STRAT-CORE-09`).
  *
- * Replaces legacy `qx.ui.popup.Popup` + `qx.ui.popup.Manager` with the native
+ * Standards-first counterpart to `qx.ui.popup.Popup` + `qx.ui.popup.Manager` with the native
  * HTML5 Popover API (`popover="auto" | "manual" | "hint"`), `#top-layer`
  * rendering, native light-dismiss, and CSS Anchor Positioning via
  * `ville.ui.core.MPlacement`.
@@ -30007,7 +30093,7 @@ qx.Class.define("ville.ui.overlay.Popup", {
     },
 
     /**
-     * Legacy compatibility alias for `popoverMode: "auto"` vs `"manual"`.
+     * Qooxdoo compatibility alias for `popoverMode: "auto"` vs `"manual"`.
      */
     autoHide: {
       check: "Boolean",
@@ -30667,11 +30753,11 @@ qx.Class.define("ville.ui.layout.HGroup", {
 /**
  * Mode 3 / Path B ColorSelector & ColorPopup Controls (`ville.ui.control.ColorSelector` & `ColorPopup` — `STRAT-WIDGET-06`).
  *
- * Replaces the 39 KB legacy `qx.ui.control.ColorSelector` with a standards-first
+ * Standards-first counterpart to classic `qx.ui.control.ColorSelector` with a standards-first
  * native `<input type="color">` picker (`ville.ui.form.core.Input`) plus an optional
  * delegated preset swatch strip and hex readout (`getValue()` / `setValue()` returning
  * `"#rrggbb"` strings as well as `red`, `green`, `blue` integer properties for
- * legacy Qooxdoo compatibility).
+ * classic Qooxdoo compatibility).
  */
 qx.Class.define("ville.ui.control.ColorSelector", {
   extend: ville.ui.layout.HGroup,
@@ -30866,11 +30952,12 @@ qx.Interface.define("ville.ui.form.IDateForm", {
 
 /* === ville.ui.control.DateChooser (Standalone Transpiled) === */
 /**
- * Mode 3 / Path B Inline Calendar DateChooser Control (`ville.ui.control.DateChooser` — `STRAT-WIDGET-06`).
+ * Mode 3 / Path B Standalone & Popover Calendar Control (`ville.ui.control.DateChooser` — `STRAT-WIDGET-06`).
  *
- * Replaces the 23 KB legacy `qx.ui.control.DateChooser` with a lightweight,
- * `Intl.DateTimeFormat`-powered calendar grid using a single delegated click
- * handler for day cells and zero child `Widget` instances per day cell.
+ * Standards-first counterpart to classic `qx.ui.control.DateChooser` powered by
+ * `Intl.DateTimeFormat`, a single delegated click/keyboard handler, and zero child
+ * `Widget` instances per day cell. Usable both standalone and inside `ville.ui.form.DateField`'s
+ * top-layer popover.
  */
 qx.Class.define("ville.ui.control.DateChooser", {
   extend: ville.ui.core.Box,
@@ -30882,28 +30969,41 @@ qx.Class.define("ville.ui.control.DateChooser", {
   ],
 
   /**
-   * @param {Date|null} [date] Optional initial selected date.
+   * @param {Date|string|null} [date] Optional initial selected date (`Date` or `"YYYY-MM-DD"`).
    */
   construct(date) {
     // @ts-ignore
     ville.ui.core.Box.call(this);
 
-    const initial = date instanceof Date ? date : new Date();
+    const parsedInit = this._coerceDate(date);
+    const initial = parsedInit || new Date();
     this.__shownYear = initial.getFullYear();
     this.__shownMonth = initial.getMonth();
+    this.__focusedDate = new Date(
+      initial.getFullYear(),
+      initial.getMonth(),
+      initial.getDate()
+    );
+
+    this.addClass("ville-datechooser");
+    this.setAttribute("role", "application");
+    this.setAttribute("aria-label", "Calendar");
 
     this._createChildControl("navigation-bar");
     this._createChildControl("date-pane");
+    this._createChildControl("footer-bar");
 
-    if (date instanceof Date) {
-      this.setValue(date);
+    if (parsedInit) {
+      this.setValue(parsedInit);
     } else {
+      this.setShownYear(this.__shownYear);
+      this.setShownMonth(this.__shownMonth);
       this._renderCalendarGrid();
     }
   },
 
   events: {
-    /** Fired when a date cell is activated/selected. */
+    /** Fired when a date cell is activated/selected by user interaction. */
     execute: "qx.event.type.Event"
   },
 
@@ -30936,6 +31036,34 @@ qx.Class.define("ville.ui.control.DateChooser", {
       nullable: true,
       init: null,
       event: "changeShownMonth"
+    },
+
+    /** Optional minimum selectable date (`"YYYY-MM-DD"` string or `Date`). */
+    minDate: {
+      nullable: true,
+      init: null,
+      apply: "_applyBounds"
+    },
+
+    /** Optional maximum selectable date (`"YYYY-MM-DD"` string or `Date`). */
+    maxDate: {
+      nullable: true,
+      init: null,
+      apply: "_applyBounds"
+    },
+
+    /** First day of week (`0` = Sunday, `1` = Monday, ... `6` = Saturday). */
+    firstDayOfWeek: {
+      check: "Integer",
+      init: 0,
+      apply: "_applyBounds"
+    },
+
+    /** Whether to display the footer bar with quick "Today" and "Clear" actions. */
+    showTodayButton: {
+      check: "Boolean",
+      init: true,
+      apply: "_applyShowTodayButton"
     }
   },
 
@@ -30945,6 +31073,82 @@ qx.Class.define("ville.ui.control.DateChooser", {
 
     /** @type {number} @private */
     __shownMonth: 0,
+
+    /** @type {Date|null} @private */
+    __focusedDate: null,
+
+    /**
+     * Converts a `Date` or `"YYYY-MM-DD"` string into a local midnight `Date`, or `null`.
+     *
+     * @param {Date|string|null|undefined} input
+     * @returns {Date|null}
+     * @protected
+     */
+    _coerceDate(input) {
+      if (input instanceof Date && !Number.isNaN(input.getTime())) {
+        return new Date(input.getFullYear(), input.getMonth(), input.getDate());
+      }
+      if (typeof input === "string" && input.trim()) {
+        const isoMatch = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(input.trim());
+        if (isoMatch) {
+          const y = Number(isoMatch[1]);
+          const m = Number(isoMatch[2]) - 1;
+          const d = Number(isoMatch[3]);
+          const dt = new Date(y, m, d);
+          if (
+            dt.getFullYear() === y &&
+            dt.getMonth() === m &&
+            dt.getDate() === d
+          ) {
+            return dt;
+          }
+          return null;
+        }
+        const fallback = new Date(input.trim());
+        if (!Number.isNaN(fallback.getTime())) {
+          return new Date(
+            fallback.getFullYear(),
+            fallback.getMonth(),
+            fallback.getDate()
+          );
+        }
+      }
+      return null;
+    },
+
+    /**
+     * Formats a local `Date` as `"YYYY-MM-DD"`.
+     *
+     * @param {Date} dt
+     * @returns {string}
+     * @protected
+     */
+    _toIsoKey(dt) {
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, "0");
+      const d = String(dt.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    },
+
+    /**
+     * Returns `true` if `dt` falls outside `[minDate, maxDate]`.
+     *
+     * @param {Date} dt
+     * @returns {boolean}
+     * @protected
+     */
+    _isDateDisabled(dt) {
+      const min = this._coerceDate(this.getMinDate());
+      const max = this._coerceDate(this.getMaxDate());
+      const t = dt.getTime();
+      if (min && t < min.getTime()) {
+        return true;
+      }
+      if (max && t > max.getTime()) {
+        return true;
+      }
+      return false;
+    },
 
     /**
      * @override
@@ -30958,43 +31162,116 @@ qx.Class.define("ville.ui.control.DateChooser", {
 
       switch (id) {
         case "navigation-bar": {
-          control = new ville.ui.layout.HGroup("space-between");
-          const prevBtn = this._createChildControl("last-month-button");
+          control = new ville.ui.core.Box("div");
+          control.addClass("ville-datechooser-nav");
+
+          const prevGroup = new ville.ui.core.Box("div");
+          prevGroup.addClass("ville-datechooser-nav-group");
+          prevGroup.add(
+            this._createChildControl("last-year-button"),
+            this._createChildControl("last-month-button")
+          );
+
           const monthLabel = this._createChildControl("month-year-label");
-          const nextBtn = this._createChildControl("next-month-button");
-          control.add(prevBtn);
-          control.add(monthLabel);
-          control.add(nextBtn);
+
+          const nextGroup = new ville.ui.core.Box("div");
+          nextGroup.addClass("ville-datechooser-nav-group");
+          nextGroup.add(
+            this._createChildControl("next-month-button"),
+            this._createChildControl("next-year-button")
+          );
+
+          control.add(prevGroup, monthLabel, nextGroup);
           this._add(control);
           break;
         }
 
+        case "last-year-button":
+          control = new ville.ui.form.Button("«", null, "subtle");
+          control.addClass("ville-datechooser-nav-btn");
+          control.setSize("xs");
+          control.setAttribute("aria-label", "Previous year");
+          control.addListener("execute", () =>
+            this.showMonth(this.__shownMonth, this.__shownYear - 1)
+          );
+          break;
+
         case "last-month-button":
           control = new ville.ui.form.ActionIcon("CHEVRON_LEFT", "subtle");
+          control.addClass("ville-datechooser-nav-btn");
           control.setAriaLabel("Previous month");
-          control.addListener("execute", () => this.showMonth(this.__shownMonth - 1, this.__shownYear));
+          control.addListener("execute", () =>
+            this.showMonth(this.__shownMonth - 1, this.__shownYear)
+          );
           break;
 
         case "next-month-button":
           control = new ville.ui.form.ActionIcon("CHEVRON_RIGHT", "subtle");
+          control.addClass("ville-datechooser-nav-btn");
           control.setAriaLabel("Next month");
-          control.addListener("execute", () => this.showMonth(this.__shownMonth + 1, this.__shownYear));
+          control.addListener("execute", () =>
+            this.showMonth(this.__shownMonth + 1, this.__shownYear)
+          );
+          break;
+
+        case "next-year-button":
+          control = new ville.ui.form.Button("»", null, "subtle");
+          control.addClass("ville-datechooser-nav-btn");
+          control.setSize("xs");
+          control.setAttribute("aria-label", "Next year");
+          control.addListener("execute", () =>
+            this.showMonth(this.__shownMonth, this.__shownYear + 1)
+          );
           break;
 
         case "month-year-label":
           control = new ville.ui.basic.Label("");
+          control.addClass("ville-datechooser-title");
+          control.setAttribute("aria-live", "polite");
           break;
 
         case "date-pane": {
           control = new ville.ui.core.Box("div");
+          control.addClass("ville-datechooser-grid");
           const paneEl = control.getContentElement();
-          paneEl.setStyles({
-            display: "grid",
-            gridTemplateColumns: "repeat(7, minmax(2rem, 1fr))",
-            gap: "2px",
-            textAlign: "center"
-          });
+          paneEl.setAttributes({ role: "grid" });
           paneEl.addListener("click", this._onDatePaneClick, this);
+          paneEl.addListener("keydown", this._onDatePaneKeyDown, this);
+          this._add(control);
+          break;
+        }
+
+        case "footer-bar": {
+          control = new ville.ui.core.Box("div");
+          control.addClass("ville-datechooser-footer");
+
+          const todayBtn = new ville.ui.form.Button("Today", null, "subtle");
+          todayBtn.setSize("xs");
+          todayBtn.addClass("ville-datechooser-footer-btn");
+          todayBtn.addListener("execute", () => {
+            const now = new Date();
+            const today = new Date(
+              now.getFullYear(),
+              now.getMonth(),
+              now.getDate()
+            );
+            if (!this._isDateDisabled(today)) {
+              this.setValue(today);
+              this.fireEvent("execute");
+            } else {
+              this.showMonth(today.getMonth(), today.getFullYear());
+            }
+          });
+
+          const clearBtn = new ville.ui.form.Button("Clear", null, "subtle");
+          clearBtn.setSize("xs");
+          clearBtn.addClass("ville-datechooser-footer-btn");
+          clearBtn.addListener("execute", () => {
+            this.setValue(null);
+            this.fireEvent("execute");
+          });
+
+          control.add(todayBtn, clearBtn);
           this._add(control);
           break;
         }
@@ -31023,16 +31300,21 @@ qx.Class.define("ville.ui.control.DateChooser", {
     },
 
     /**
-     * Renders weekday headers and day buttons inside `date-pane` using native `Intl.DateTimeFormat`.
+     * Renders localized weekday headers and a fixed 6-week (42-cell) day grid
+     * inside `date-pane` using native `Intl.DateTimeFormat`.
      *
      * @protected
      */
     _renderCalendarGrid() {
+      const locale =
+        typeof this.getLocale === "function" && this.getLocale()
+          ? this.getLocale()
+          : undefined;
       const monthLabel = this.getChildControl("month-year-label", true);
       const viewDate = new Date(this.__shownYear, this.__shownMonth, 1);
 
       if (monthLabel) {
-        const titleStr = new Intl.DateTimeFormat(this.getLocale(), {
+        const titleStr = new Intl.DateTimeFormat(locale, {
           month: "long",
           year: "numeric"
         }).format(viewDate);
@@ -31044,41 +31326,74 @@ qx.Class.define("ville.ui.control.DateChooser", {
         return;
       }
 
-      const firstDayOfWeek = viewDate.getDay();
-      const daysInMonth = new Date(
-        this.__shownYear,
-        this.__shownMonth + 1,
-        0
-      ).getDate();
-      const selected = this.getValue();
-      const selY = selected instanceof Date ? selected.getFullYear() : -1;
-      const selM = selected instanceof Date ? selected.getMonth() : -1;
-      const selD = selected instanceof Date ? selected.getDate() : -1;
+      const startDow = ((this.getFirstDayOfWeek() || 0) % 7 + 7) % 7;
+      const weekdayFmt = new Intl.DateTimeFormat(locale, { weekday: "short" });
+      const fullDateFmt = new Intl.DateTimeFormat(locale, {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+      });
 
-      const weekdays = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
       const htmlParts = [];
 
-      for (const wd of weekdays) {
+      // 2024-01-07 is a Sunday; offset by startDow for localized weekday labels
+      for (let i = 0; i < 7; i++) {
+        const refDay = new Date(2024, 0, 7 + ((startDow + i) % 7));
+        const wdLabel = weekdayFmt.format(refDay).slice(0, 2);
         htmlParts.push(
-          `<span class="ville-datechooser-weekday" style="font-size:0.75rem;opacity:0.65;padding:4px 0;">${wd}</span>`
+          `<span class="ville-datechooser-weekday" role="columnheader">${wdLabel}</span>`
         );
       }
 
-      for (let blank = 0; blank < firstDayOfWeek; blank++) {
-        htmlParts.push(`<span aria-hidden="true"></span>`);
-      }
+      const firstDow = viewDate.getDay();
+      const leadingDays = (firstDow - startDow + 7) % 7;
+      const gridStart = new Date(
+        this.__shownYear,
+        this.__shownMonth,
+        1 - leadingDays
+      );
 
-      for (let d = 1; d <= daysInMonth; d++) {
-        const isSelected =
-          selY === this.__shownYear &&
-          selM === this.__shownMonth &&
-          selD === d;
-        const selAttr = isSelected
-          ? ' data-selected="true" aria-pressed="true" style="font-weight:600;border-radius:6px;padding:4px;cursor:pointer;"'
-          : ' aria-pressed="false" style="border-radius:6px;padding:4px;cursor:pointer;"';
-        htmlParts.push(
-          `<button type="button" class="ville-datechooser-day" data-ville-day="${d}"${selAttr}>${d}</button>`
+      const selected = this.getValue();
+      const selectedKey = selected instanceof Date ? this._toIsoKey(selected) : "";
+      const now = new Date();
+      const todayKey = this._toIsoKey(now);
+
+      for (let cell = 0; cell < 42; cell++) {
+        const cellDate = new Date(
+          gridStart.getFullYear(),
+          gridStart.getMonth(),
+          gridStart.getDate() + cell
         );
+        const iso = this._toIsoKey(cellDate);
+        const isOutside = cellDate.getMonth() !== this.__shownMonth;
+        const isSelected = iso === selectedKey;
+        const isToday = iso === todayKey;
+        const isDisabled = this._isDateDisabled(cellDate);
+
+        const attrs = [
+          'type="button"',
+          'class="ville-datechooser-day"',
+          `data-ville-date="${iso}"`,
+          `data-ville-day="${cellDate.getDate()}"`,
+          `aria-label="${fullDateFmt.format(cellDate)}"`,
+          `aria-pressed="${isSelected ? "true" : "false"}"`,
+          `aria-selected="${isSelected ? "true" : "false"}"`
+        ];
+        if (isOutside) {
+          attrs.push('data-outside="true"');
+        }
+        if (isToday) {
+          attrs.push('data-today="true"', 'aria-current="date"');
+        }
+        if (isSelected) {
+          attrs.push('data-selected="true"');
+        }
+        if (isDisabled) {
+          attrs.push("disabled", 'aria-disabled="true"');
+        }
+
+        htmlParts.push(`<button ${attrs.join(" ")}>${cellDate.getDate()}</button>`);
       }
 
       pane.getContentElement().setAttribute("html", htmlParts.join(""));
@@ -31086,7 +31401,7 @@ qx.Class.define("ville.ui.control.DateChooser", {
     },
 
     /**
-     * Delegated click listener on `date-pane` (`[data-ville-day]`).
+     * Delegated click listener on `date-pane` (`[data-ville-date]`).
      *
      * @param {Object} e
      * @protected
@@ -31100,26 +31415,116 @@ qx.Class.define("ville.ui.control.DateChooser", {
       if (!target || typeof target.closest !== "function") {
         return;
       }
-      const dayBtn = target.closest("[data-ville-day]");
-      if (!dayBtn) {
+      const dayBtn = target.closest("[data-ville-date]");
+      if (!dayBtn || dayBtn.hasAttribute("disabled")) {
         return;
       }
-      const day = Number(dayBtn.getAttribute("data-ville-day"));
-      if (day > 0) {
-        const picked = new Date(this.__shownYear, this.__shownMonth, day);
+      const iso = dayBtn.getAttribute("data-ville-date");
+      const picked = this._coerceDate(iso);
+      if (picked && !this._isDateDisabled(picked)) {
+        this.__focusedDate = picked;
         this.setValue(picked);
         this.fireEvent("execute");
       }
+    },
+
+    /**
+     * Keyboard grid navigation (`Arrow*`, `PageUp`/`PageDown`, `Home`/`End`, `Enter`/`Space`).
+     *
+     * @param {Object} e
+     * @protected
+     */
+    _onDatePaneKeyDown(e) {
+      if (!this.isEnabled()) {
+        return;
+      }
+      const nativeEvt = e?.getNativeEvent ? e.getNativeEvent() : e;
+      const key = typeof e.getKey === "function" ? e.getKey() : nativeEvt?.key;
+      const shift = Boolean(nativeEvt?.shiftKey);
+      const target = /** @type {HTMLElement|null} */ (nativeEvt?.target);
+      const activeIso = target?.getAttribute?.("data-ville-date");
+      const base =
+        this._coerceDate(activeIso) ||
+        this.__focusedDate ||
+        this.getValue() ||
+        new Date(this.__shownYear, this.__shownMonth, 1);
+
+      let next = null;
+      if (key === "ArrowLeft") {
+        next = new Date(base.getFullYear(), base.getMonth(), base.getDate() - 1);
+      } else if (key === "ArrowRight") {
+        next = new Date(base.getFullYear(), base.getMonth(), base.getDate() + 1);
+      } else if (key === "ArrowUp") {
+        next = new Date(base.getFullYear(), base.getMonth(), base.getDate() - 7);
+      } else if (key === "ArrowDown") {
+        next = new Date(base.getFullYear(), base.getMonth(), base.getDate() + 7);
+      } else if (key === "PageUp") {
+        next = new Date(
+          base.getFullYear() - (shift ? 1 : 0),
+          base.getMonth() - (shift ? 0 : 1),
+          base.getDate()
+        );
+      } else if (key === "PageDown") {
+        next = new Date(
+          base.getFullYear() + (shift ? 1 : 0),
+          base.getMonth() + (shift ? 0 : 1),
+          base.getDate()
+        );
+      } else if (key === "Home") {
+        next = new Date(base.getFullYear(), base.getMonth(), 1);
+      } else if (key === "End") {
+        next = new Date(base.getFullYear(), base.getMonth() + 1, 0);
+      } else {
+        return;
+      }
+
+      if (typeof e.preventDefault === "function") {
+        e.preventDefault();
+      } else if (nativeEvt?.preventDefault) {
+        nativeEvt.preventDefault();
+      }
+
+      this.__focusedDate = next;
+      if (
+        next.getFullYear() !== this.__shownYear ||
+        next.getMonth() !== this.__shownMonth
+      ) {
+        this.showMonth(next.getMonth(), next.getFullYear());
+      }
+      const nextIso = this._toIsoKey(next);
+      queueMicrotask(() => {
+        const dom = this._ensureDomElement?.();
+        const btn = dom?.querySelector?.(`[data-ville-date="${nextIso}"]`);
+        if (btn && typeof btn.focus === "function") {
+          btn.focus();
+        }
+      });
     },
 
     _applyValue(value) {
       if (value instanceof Date && !Number.isNaN(value.getTime())) {
         this.__shownYear = value.getFullYear();
         this.__shownMonth = value.getMonth();
+        this.__focusedDate = new Date(
+          value.getFullYear(),
+          value.getMonth(),
+          value.getDate()
+        );
         this.setShownYear(this.__shownYear);
         this.setShownMonth(this.__shownMonth);
       }
       this._renderCalendarGrid();
+    },
+
+    _applyBounds() {
+      this._renderCalendarGrid();
+    },
+
+    _applyShowTodayButton(value) {
+      const footer = this.getChildControl("footer-bar", true);
+      if (footer) {
+        value ? footer.show() : footer.exclude();
+      }
     }
   }
 });
@@ -31857,7 +32262,7 @@ qx.Interface.define("ville.ui.form.IModel", {
 /**
  * Path B Semantic Checkbox Widget (`STRAT-STATE-02` & `STRAT-WIDGET-03`).
  *
- * Replaces legacy `qx.ui.form.CheckBox` + child `Atom` / `Icon` widgets with
+ * Standards-first counterpart to `qx.ui.form.CheckBox` + child `Atom` / `Icon` widgets with
  * semantic HTML (`<label>` root containing `<input type="checkbox">`, an inline
  * check/indeterminate SVG indicator from `ville.ui.icon.Default`, and a raw
  * `ville.html.Text` label node) with zero child `Widget` instance overhead.
@@ -33071,7 +33476,7 @@ qx.Class.define("ville.ui.form.CheckedList", {
 /**
  * Mode 3 / Path B Multi-Select CheckedSelectBox (`ville.ui.form.CheckedSelectBox` — `STRAT-WIDGET-08`, `STRAT-CORE-09`).
  *
- * Replaces Qooxdoo v7.9's `qx.ui.form.CheckedSelectBox` (which depended on legacy
+ * Replaces Qooxdoo v7.9's `qx.ui.form.CheckedSelectBox` (which depended on classic
  * `AbstractSelectBox`, `qx.ui.popup.Popup`, `qx.ui.basic.Atom`, and per-row `CheckBox` widgets)
  * with a zero-leak Path B multi-select dropdown:
  *  - **Trigger Tag Bar**: Displays removable `ville.ui.form.Tag` chips for checked options
@@ -35170,14 +35575,19 @@ qx.Class.define("ville.ui.form.core.Input", {
 
 /* === ville.ui.form.DateField (Standalone Transpiled) === */
 /**
- * Mode 3 / Path B Native Date Input Widget (`ville.ui.form.DateField` — `STRAT-WIDGET-06`, `STRAT-CORE-06`).
+ * Mode 3 / Path B Popover-Backed DateField Widget (`ville.ui.form.DateField` — `STRAT-WIDGET-06`).
  *
- * Wraps a semantic `<input type="date">` via `ville.ui.form.core.Input` with
- * bidirectional ISO date string (`"YYYY-MM-DD"`) and `Date` object support
- * (`getDateValue()` / `setDateValue()`).
+ * Standards-first counterpart to `qx.ui.form.DateField` combining:
+ *  - Editable text input (`textfield` child control) supporting ISO (`"YYYY-MM-DD"`)
+ *    and locale-friendly typed dates (`"MM/DD/YYYY"`, etc.).
+ *  - Calendar toggle button (`button` child control with `CALENDAR` icon) placed via
+ *    `buttonPosition` (`"inside-end"` default, `"inside-start"`, `"inline-end"`, `"inline-start"`).
+ *  - Top-Layer Popover (`popup` child control via `ville.ui.overlay.Popup` + `MPlacement`)
+ *    hosting a live themed `ville.ui.control.DateChooser` (`list` child control) that
+ *    adapts automatically across all 7 Chameleon themes and Light/Dark color schemes.
  */
 qx.Class.define("ville.ui.form.DateField", {
-  extend: ville.ui.form.core.Input,
+  extend: ville.ui.core.Widget,
   include: [ville.ui.form.MForm],
   implement: [
     ville.ui.form.IField,
@@ -35191,11 +35601,23 @@ qx.Class.define("ville.ui.form.DateField", {
    */
   construct(value) {
     // @ts-ignore
-    ville.ui.form.core.Input.call(this, "date");
+    ville.ui.core.Widget.call(this);
+
+    this.addClass("ville-datefield");
+    this.initVariant();
+    this.initSize();
+    this.initRadius();
+
+    this._createChildControl("textfield");
+    this._createChildControl("button");
+    this._createChildControl("popup");
+
+    this.initButtonPosition();
+    this.initPlaceholder();
 
     if (value instanceof Date) {
       this.setDateValue(value);
-    } else if (typeof value === "string") {
+    } else if (typeof value === "string" && value.trim()) {
       this.setValue(value);
     }
   },
@@ -35204,6 +35626,71 @@ qx.Class.define("ville.ui.form.DateField", {
     appearance: {
       refine: true,
       init: "datefield"
+    },
+
+    /** Visual variant (`"default"`, `"filled"`, `"unstyled"`). */
+    variant: {
+      init: "default",
+      check: ["default", "filled", "unstyled"],
+      nullable: true,
+      themeable: true,
+      apply: "_applyVariant",
+      event: "changeVariant"
+    },
+
+    /** Size scale (`"xs"`, `"sm"`, `"md"`, `"lg"`, `"xl"`). */
+    size: {
+      init: "sm",
+      check: ["xs", "sm", "md", "lg", "xl"],
+      nullable: true,
+      themeable: true,
+      apply: "_applySize",
+      event: "changeSize"
+    },
+
+    /** Border radius scale (`"xs"`, `"sm"`, `"md"`, `"lg"`, `"xl"`). */
+    radius: {
+      init: "md",
+      check: ["xs", "sm", "md", "lg", "xl"],
+      nullable: true,
+      themeable: true,
+      apply: "_applyRadius",
+      event: "changeRadius"
+    },
+
+    /** Placement of the calendar icon trigger relative to the text input. */
+    buttonPosition: {
+      init: "inside-end",
+      check: ["inside-end", "inside-start", "inline-end", "inline-start"],
+      themeable: true,
+      apply: "_applyButtonPosition",
+      event: "changeButtonPosition"
+    },
+
+    /** Current value as an ISO `"YYYY-MM-DD"` string (or `""` when empty). */
+    value: {
+      check: "String",
+      nullable: true,
+      init: "",
+      transform: "_transformValue",
+      apply: "_applyValue",
+      event: "changeValue"
+    },
+
+    /** Native form field `name` forwarded to the inner `<input>`. */
+    name: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applyName"
+    },
+
+    /** Placeholder text forwarded to the inner `<input>`. */
+    placeholder: {
+      check: "String",
+      nullable: true,
+      init: "YYYY-MM-DD",
+      apply: "_applyPlaceholder"
     },
 
     /** Minimum allowed ISO date (`"YYYY-MM-DD"`). */
@@ -35220,10 +35707,153 @@ qx.Class.define("ville.ui.form.DateField", {
       nullable: true,
       init: null,
       apply: "_applyMaxDate"
+    },
+
+    /** First day of week forwarded to the `DateChooser` (`0` = Sunday, `1` = Monday). */
+    firstDayOfWeek: {
+      check: "Integer",
+      init: 0,
+      apply: "_applyFirstDayOfWeek"
+    },
+
+    /** Whether the calendar popover is currently open in `#top-layer`. */
+    opened: {
+      check: "Boolean",
+      init: false,
+      apply: "_applyOpened",
+      event: "changeOpened"
     }
   },
 
   members: {
+    /** @type {boolean} @private */
+    __syncingValue: false,
+
+    /**
+     * @override
+     * @param {string} id
+     * @param {*} [hash]
+     * @returns {ville.ui.core.Widget|null}
+     * @protected
+     */
+    _createChildControlImpl(id, hash) {
+      let control;
+
+      switch (id) {
+        case "textfield": {
+          control = new ville.ui.form.TextField();
+          const tfEl = control.getContentElement();
+          const popupId = `ville-datefield-popup-${this.toHashCode()}`;
+          tfEl.setAttributes({
+            role: "combobox",
+            "aria-haspopup": "dialog",
+            "aria-expanded": "false",
+            "aria-controls": popupId,
+            inputmode: "numeric",
+            autocomplete: "off"
+          });
+
+          control.addListener("changeValue", (e) => {
+            if (this.__syncingValue) {
+              return;
+            }
+            const raw = (e.getData() || "").trim();
+            if (!raw) {
+              this.__syncingValue = true;
+              try {
+                this.setValue("");
+              } finally {
+                this.__syncingValue = false;
+              }
+              return;
+            }
+            const parsed = this.parseDate(raw);
+            if (parsed) {
+              const iso = this.formatIsoDate(parsed);
+              this.__syncingValue = true;
+              try {
+                this.setValue(iso);
+              } finally {
+                this.__syncingValue = false;
+              }
+            }
+          });
+
+          tfEl.addListener("keydown", (e) => {
+            const key = typeof e.getKey === "function" ? e.getKey() : e.key;
+            if (key === "ArrowDown" || key === "F4") {
+              e.preventDefault();
+              this.open();
+            } else if (key === "Escape" && this.getOpened()) {
+              e.preventDefault();
+              this.close();
+            }
+          });
+
+          this._add(control);
+          break;
+        }
+
+        case "button": {
+          control = new ville.ui.form.ActionIcon("CALENDAR", "subtle");
+          control.setTabIndex(-1);
+          control.setAriaLabel("Open calendar");
+          control.addListener("execute", () => {
+            if (this.isEnabled()) {
+              this.toggle();
+            }
+          });
+          this._add(control);
+          break;
+        }
+
+        case "list": {
+          control = new ville.ui.control.DateChooser(this.getDateValue());
+          control.addListener("execute", () => {
+            const picked = control.getValue();
+            this.setDateValue(picked);
+            this.close();
+            const tf = this.getChildControl("textfield", true);
+            if (tf && typeof tf.focus === "function") {
+              tf.focus();
+            }
+          });
+          break;
+        }
+
+        case "popup": {
+          control = new ville.ui.overlay.Popup();
+          control.addClass("ville-datefield-popup");
+          control.setPopoverMode("auto");
+          control.setPosition("bottom-left");
+          control.placeToWidget(this);
+
+          const popEl = control.getContentElement();
+          const popupId = `ville-datefield-popup-${this.toHashCode()}`;
+          popEl.setAttributes({
+            id: popupId,
+            role: "dialog",
+            "aria-label": "Choose date"
+          });
+
+          const chooser = this._createChildControl("list");
+          control.add(chooser);
+
+          // Keep `opened` in sync when native light-dismiss (outside click / Escape) closes the popover
+          popEl.addListener("toggle", (e) => {
+            const nativeEvt = e?.getNativeEvent ? e.getNativeEvent() : e;
+            const isOpenNow = nativeEvt?.newState === "open";
+            if (this.getOpened() !== isOpenNow) {
+              this.setOpened(isOpenNow);
+            }
+          });
+          break;
+        }
+      }
+
+      return control || ville.ui.core.Widget.prototype._createChildControlImpl.call(this, id, hash);
+    },
+
     /**
      * Formats a JavaScript `Date` instance as an ISO `"YYYY-MM-DD"` string.
      *
@@ -35241,20 +35871,63 @@ qx.Class.define("ville.ui.form.DateField", {
     },
 
     /**
+     * Parses `"YYYY-MM-DD"`, `"MM/DD/YYYY"`, or standard date strings into a local `Date`.
+     *
+     * @param {string|Date|null} input
+     * @returns {Date|null}
+     */
+    parseDate(input) {
+      if (input instanceof Date && !Number.isNaN(input.getTime())) {
+        return new Date(input.getFullYear(), input.getMonth(), input.getDate());
+      }
+      if (typeof input !== "string" || !input.trim()) {
+        return null;
+      }
+      const str = input.trim();
+      const iso = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(str);
+      if (iso) {
+        const y = Number(iso[1]);
+        const m = Number(iso[2]) - 1;
+        const d = Number(iso[3]);
+        const dt = new Date(y, m, d);
+        return dt.getFullYear() === y &&
+          dt.getMonth() === m &&
+          dt.getDate() === d
+          ? dt
+          : null;
+      }
+      const us = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(str);
+      if (us) {
+        const m = Number(us[1]) - 1;
+        const d = Number(us[2]);
+        const y = Number(us[3]);
+        const dt = new Date(y, m, d);
+        return dt.getFullYear() === y &&
+          dt.getMonth() === m &&
+          dt.getDate() === d
+          ? dt
+          : null;
+      }
+      return null;
+    },
+
+    /**
+     * Returns `true` when the date field has no selected value.
+     *
+     * @returns {boolean}
+     */
+    isEmpty() {
+      const v = this.getValue();
+      return !v || String(v).trim() === "";
+    },
+
+    /**
      * Returns the current value as a JavaScript `Date` object, or `null` if empty.
      *
      * @returns {Date|null}
      */
     getDateValue() {
-      const val = this.getValue();
-      if (!val) {
-        return null;
-      }
-      if (val instanceof Date) {
-        return val;
-      }
-      const parsed = new Date(`${val}T00:00:00`);
-      return Number.isNaN(parsed.getTime()) ? null : parsed;
+      return this.parseDate(this.getValue());
     },
 
     /**
@@ -35264,44 +35937,163 @@ qx.Class.define("ville.ui.form.DateField", {
      */
     setDateValue(dateOrIso) {
       if (dateOrIso instanceof Date) {
-        ville.ui.form.core.Input.prototype.setValue.call(this, this.formatIsoDate(dateOrIso));
+        this.setValue(this.formatIsoDate(dateOrIso));
+      } else if (typeof dateOrIso === "string" && dateOrIso.trim()) {
+        const parsed = this.parseDate(dateOrIso);
+        this.setValue(parsed ? this.formatIsoDate(parsed) : dateOrIso.trim());
       } else {
-        ville.ui.form.core.Input.prototype.setValue.call(this, dateOrIso ? String(dateOrIso) : "");
+        this.setValue("");
       }
     },
 
     /**
-     * Overridden `setValue` to accept both `Date` instances and ISO `"YYYY-MM-DD"` strings.
+     * Normalizes `Date` instances and strings into ISO `"YYYY-MM-DD"` strings.
      *
-     * @param {Date|string|null} value
+     * @param {Date|string|null|undefined} value
+     * @returns {string}
+     * @protected
      */
-    setValue(value) {
+    _transformValue(value) {
       if (value instanceof Date) {
-        return ville.ui.form.core.Input.prototype.setValue.call(this, this.formatIsoDate(value));
+        return this.formatIsoDate(value);
       }
-      return ville.ui.form.core.Input.prototype.setValue.call(this, value != null ? String(value) : "");
+      return value != null ? String(value) : "";
     },
 
-    /**
-     * Opens the browser's native date picker (`HTMLInputElement.prototype.showPicker()`).
-     */
+    /** Opens the top-layer `DateChooser` calendar popover. */
+    open() {
+      if (this.isEnabled()) {
+        this.setOpened(true);
+      }
+    },
+
+    /** Closes the top-layer `DateChooser` calendar popover. */
+    close() {
+      this.setOpened(false);
+    },
+
+    /** Toggles the top-layer `DateChooser` calendar popover. */
+    toggle() {
+      if (this.isEnabled()) {
+        this.setOpened(!this.getOpened());
+      }
+    },
+
+    /** Alias for `open()` matching HTMLInputElement's `showPicker()` convention. */
     showPicker() {
-      const domEl = /** @type {HTMLInputElement|null} */ (
-        this._ensureDomElement()
-      );
-      if (domEl && typeof domEl.showPicker === "function") {
+      this.open();
+    },
+
+    /*
+    ---------------------------------------------------------------------------
+      PROPERTY APPLIERS
+    ---------------------------------------------------------------------------
+    */
+
+    _applyVariant(value, old) {
+      this._syncModifierState("variant", value, old);
+      const tf = this.getChildControl("textfield", true);
+      if (tf && value) {
+        tf.setVariant(value);
+      }
+    },
+
+    _applySize(value, old) {
+      this._syncModifierState("size", value, old);
+      const tf = this.getChildControl("textfield", true);
+      if (tf) {
+        tf.setSize(value);
+      }
+    },
+
+    _applyRadius(value, old) {
+      this._syncModifierState("radius", value, old);
+      const tf = this.getChildControl("textfield", true);
+      if (tf) {
+        tf.setRadius(value);
+      }
+    },
+
+    _applyButtonPosition(value, old) {
+      this._syncModifierState("buttonPosition", value, old);
+      this.setAttribute("data-button-position", value || "inside-end");
+    },
+
+    _applyValue(value) {
+      const str = value !== null && value !== undefined ? String(value) : "";
+      if (!this.__syncingValue) {
+        this.__syncingValue = true;
         try {
-          domEl.showPicker();
-        } catch (_) {}
+          const tf = this.getChildControl("textfield", true);
+          if (tf) {
+            tf.setValue(str);
+          }
+        } finally {
+          this.__syncingValue = false;
+        }
+      }
+      const chooser = this.getChildControl("list", true);
+      if (chooser) {
+        chooser.setValue(this.parseDate(str));
+      }
+    },
+
+    _applyName(value) {
+      const tf = this.getChildControl("textfield", true);
+      if (tf) {
+        tf.setName(value);
+      }
+    },
+
+    _applyPlaceholder(value) {
+      const tf = this.getChildControl("textfield", true);
+      if (tf) {
+        tf.setPlaceholder(value);
       }
     },
 
     _applyMinDate(value) {
-      this._setAttribute("min", value || null);
+      const chooser = this.getChildControl("list", true);
+      if (chooser) {
+        chooser.setMinDate(value);
+      }
     },
 
     _applyMaxDate(value) {
-      this._setAttribute("max", value || null);
+      const chooser = this.getChildControl("list", true);
+      if (chooser) {
+        chooser.setMaxDate(value);
+      }
+    },
+
+    _applyFirstDayOfWeek(value) {
+      const chooser = this.getChildControl("list", true);
+      if (chooser) {
+        chooser.setFirstDayOfWeek(value);
+      }
+    },
+
+    _applyOpened(value) {
+      value ? this.addState("opened") : this.removeState("opened");
+      this.setAttribute("data-opened", value ? "true" : null);
+      const tf = this.getChildControl("textfield", true);
+      if (tf) {
+        tf.getContentElement().setAttribute(
+          "aria-expanded",
+          value ? "true" : "false"
+        );
+      }
+      const chooser = this.getChildControl("list", true);
+      if (value && chooser) {
+        const current = this.getDateValue();
+        if (current) {
+          chooser.setValue(current);
+        }
+      }
+      const popup = this.getChildControl("popup", true);
+      if (popup) {
+        popup.setOpened(value);
+      }
     }
   }
 });
@@ -37690,7 +38482,7 @@ qx.Class.define("ville.ui.form.List", {
  * Lightweight, non-DOM option/item descriptor for Ville UI data views
  * (`SelectBox`, `ComboBox`, `List`, `CheckedList` — `STRAT-WIDGET-08`).
  *
- * Unlike legacy `qx.ui.form.ListItem` (which allocated a full `Widget` + `Atom` +
+ * Unlike classic `qx.ui.form.ListItem` (which allocated a full `Widget` + `Atom` +
  * `Image` + `Label` layout hierarchy per option), `ville.ui.form.ListItem` is a
  * pure reactive data descriptor (`ville.core.Object`) whose rows are materialized
  * in C++ via `ville.ui.core.MDataView`'s pre-compiled `<template>` cloner.
@@ -38316,7 +39108,7 @@ qx.Class.define("ville.ui.form.PasswordField", {
 /**
  * Segmented OTP / TOTP PIN Input Widget (`ville.ui.form.PinInput`).
  *
- * A modern form control not present in legacy Qooxdoo, designed for Two-Factor
+ * A modern form control beyond classic Qooxdoo v7, designed for Two-Factor
  * Authentication (2FA / TOTP), one-time passcodes, and verification PINs:
  *  - Renders `length` (default `6`) single-character `<input>` cells inside a semantic
  *    `role="group"` container (`.ville-pin-input`).
@@ -38713,7 +39505,7 @@ qx.Class.define("ville.ui.form.RadioButton", {
 /**
  * Path B Semantic Radio Button Group (`STRAT-FORM-04` & `STRAT-CORE-09`).
  *
- * Replaces legacy `qx.ui.form.RadioButtonGroup` + `qx.ui.form.RadioGroup`
+ * Standards-first counterpart to `qx.ui.form.RadioButtonGroup` + `qx.ui.form.RadioGroup`
  * manager with a standards-backed `<div role="radiogroup">` container that:
  * 1. Assigns a shared `name` attribute to every child `ville.ui.form.RadioButton`
  *    so the browser natively handles mutual exclusion and arrow-key roving focus.
@@ -39589,94 +40381,6 @@ qx.Class.define("ville.ui.form.renderer.AbstractVStackRenderer", {
 });
 
 
-/* === ville.ui.form.renderer.TestRenderer (Standalone Transpiled) === */
-/**
- * Mode 3 Test Form Renderer (`ville.ui.form.renderer.TestRenderer`).
- *
- * Renders the collected `ville.ui.form.Form` items and buttons into the target
- * semantic HTML structure:
- * ```html
- * <form>
- *   <section>
- *     <h2>Welcome</h2>
- *     <fieldset>
- *       <legend>Mock Login</legend>
- *       <label>Username <input type="text" /></label>
- *       <label>Password <input type="password" /></label>
- *     </fieldset>
- *   </section>
- *   <section>
- *     <button />
- *   </section>
- * </form>
- * ```
- */
-qx.Class.define("ville.ui.form.renderer.TestRenderer", {
-  extend: ville.ui.form.renderer.AbstractVStackRenderer,
-
-  /**
-   * @param {ville.ui.form.Form} form The form to render.
-   */
-  construct(form) {
-    // @ts-ignore - @qooxdoo/compiler transforms ville.ui.form.renderer.AbstractVStackRenderer.call(this) inside qx.Class.define
-    ville.ui.form.renderer.AbstractVStackRenderer.call(this, form);
-  },
-
-  members: {
-    // overridden
-    _onFormChange() {
-      ville.ui.form.renderer.AbstractVStackRenderer.prototype._onFormChange.call(this);
-    },
-
-    /**
-     * Add a group of form items with the corresponding names. The names are
-     * displayed as labels inside a `<section>` and `<fieldset>`.
-     *
-     * @param {ville.ui.core.Widget[]} items An array of form items to render.
-     * @param {string[]} names An array of names for the form items.
-     * @param {string|null} [title] Optional title of the group you are adding.
-     * @param {Array<Object>|null} [itemsOptions] Optional item options array.
-     * @param {Object|null} [headerOptions] Optional group header options.
-     */
-    addItems(items, names, title, itemsOptions, headerOptions) {
-      const itemsSection = new ville.ui.core.Box("section");
-      if (title != null) {
-        const isectionHeader = new ville.ui.typography.Title(2, title);
-        itemsSection.add(isectionHeader);
-      }
-
-      const legendText =
-        (headerOptions && headerOptions.legend) || "Field Set 1";
-      const fieldset = new ville.ui.form.FieldSet(legendText);
-      itemsSection.add(fieldset);
-
-      for (let i = 0; i < items.length; i++) {
-        const item = items[i];
-        const itemId =
-          item && typeof item.getDomId === "function" ? item.getDomId() : null;
-        const label = new ville.ui.form.Label(names[i], itemId);
-        this._labels.push(label);
-        label.add(item);
-        fieldset.add(label);
-      }
-      this._add(itemsSection);
-    },
-
-    /**
-     * Adds a button to the form renderer inside a `<section>`.
-     *
-     * @param {ville.ui.form.Button} button The button to add.
-     * @param {Object|null} [options] Optional button options.
-     */
-    addButton(button, options) {
-      const btnSection = new ville.ui.core.Box("section");
-      btnSection.add(button);
-      this._add(btnSection);
-    }
-  }
-});
-
-
 /* === ville.ui.form.RepeatButton (Standalone Transpiled) === */
 /**
  * A RepeatButton fires the `"execute"` event repeatedly while the pointer
@@ -40434,7 +41138,7 @@ qx.Class.define("ville.ui.form.SelectBox", {
 /**
  * Mode 3 / Path B Range Slider Widget (`ville.ui.form.Slider` — `STRAT-WIDGET-06`, `STRAT-CORE-06`).
  *
- * Replaces the 30 KB legacy `qx.ui.form.Slider` (which manually computed pixel knob offsets
+ * Standards-first counterpart to classic `qx.ui.form.Slider` (which manually computed pixel knob offsets
  * in JS) with a single semantic `<input type="range">` element via `ville.ui.form.core.Input`.
  */
 qx.Class.define("ville.ui.form.Slider", {
@@ -40899,7 +41603,7 @@ qx.Class.define("ville.ui.form.Switch", {
 /**
  * Path B Semantic Pill/Chip Tag Widget (`ville.ui.form.Tag` — `STRAT-CORE-09`).
  *
- * Replaces the legacy `qx.ui.basic.Atom`-backed `qx.ui.form.Tag` with a lightweight
+ * Standards-first counterpart to the `qx.ui.basic.Atom`-backed `qx.ui.form.Tag` with a lightweight
  * semantic `<span>` chip used inside `ville.ui.form.CheckedSelectBox` (and standalone
  * filter/status tag bars) with optional icon and removable `×` button.
  */
@@ -41070,7 +41774,7 @@ qx.Class.define("ville.ui.form.Tag", {
 /**
  * Path B Semantic `<textarea>` Widget (`STRAT-FORM-01` & `STRAT-WIDGET-03`).
  *
- * Replaces legacy `qx.ui.form.TextArea` (`qx.ui.form.AbstractField`) by extending
+ * Standards-first counterpart to `qx.ui.form.TextArea` (`qx.ui.form.AbstractField`) by extending
  * `ville.ui.form.core.Input` directly with a `<textarea>` root tag, supporting
  * `rows`, `wrap`, and CSS `field-sizing: content` (`autoSize`).
  */
@@ -42074,6 +42778,15 @@ qx.Class.define("ville.ui.icon.Default", {
         stroke: "none",
         markup:
           '<path d="M8.78 8.29 8.1 2.81a1.16 1.16 0 0 1 1-1.3h.08l.17-.01c.6 0 1.13.35 1.37.9l2.51 5.74 2.75-.09c1.03-.03 1.9.73 2 1.74l.02.15V10c0 1.08-.87 1.95-1.96 1.95l-2.8-.1-2.52 5.75c-.24.55-.78.9-1.37.9h-.1a1.16 1.16 0 0 1-1.15-1.3l.68-5.5-2.14-.06-.96 1.67c-.24.43-.7.69-1.18.69a1 1 0 0 1-1-1v-1.47h-.16a1.53 1.53 0 0 1 0-3.05l.16-.01V7a1 1 0 0 1 1-1c.49 0 .94.26 1.18.69l.96 1.67 2.14-.07Zm.57-5.79h-.12a.16.16 0 0 0-.14.18l.82 6.57-3.84.13-1.26-2.2A.36.36 0 0 0 4.5 7v2.43l-.98.04a.53.53 0 0 0 0 1.06l.98.04V13h.08c.1-.03.18-.1.23-.18l1.26-2.2 3.84.13-.82 6.59c0 .09.07.16.16.16h.1a.5.5 0 0 0 .45-.3l2.79-6.36 3.46.11c.52 0 .95-.42.95-.95v-.03a.95.95 0 0 0-.98-.92l-3.43.11L9.8 2.8a.5.5 0 0 0-.45-.3Z"/>'
+      },
+
+      MORE_HORIZONTAL: {
+        id: "ville-icon-more-horizontal",
+        viewBox: "0 0 20 20",
+        fill: "currentColor",
+        stroke: "none",
+        markup:
+          '<circle cx="4.5" cy="10" r="1.5" fill="currentColor"/><circle cx="10" cy="10" r="1.5" fill="currentColor"/><circle cx="15.5" cy="10" r="1.5" fill="currentColor"/>'
       }
     },
 
@@ -42398,7 +43111,7 @@ qx.Class.define("ville.ui.indicator.Meter", {
 /**
  * Mode 3 / Path B Semantic HTML5 `<progress>` Widget (`ville.ui.indicator.ProgressBar` — `STRAT-CORE-06`).
  *
- * Replaces legacy `qx.ui.indicator.ProgressBar` (which nested `Composite` + `Canvas`
+ * Standards-first counterpart to `qx.ui.indicator.ProgressBar` (which nested `Composite` + `Canvas`
  * divs and calculated percentages in JS) with a single native `<progress>` element.
  * When `value` is `null`, the `<progress>` element automatically enters the native
  * browser `:indeterminate` animation state.
@@ -44603,6 +45316,7 @@ qx.Class.define("ville.ui.menu.Button", {
         old.removeListener("changeOpen", this._onMenuOpenChange, this);
         old.resetOpener();
         old.removeState("submenu");
+        old.getContentElement().removeAttribute("data-submenu");
       }
 
       const contentEl = this.getContentElement();
@@ -44610,11 +45324,13 @@ qx.Class.define("ville.ui.menu.Button", {
       if (value) {
         this.__ensureArrowElement();
         value.addState("submenu");
+        value.getContentElement().setAttribute("data-submenu", "true");
         value.setOpener(this);
         value.addListener("changeOpen", this._onMenuOpenChange, this);
 
         const menuId = value.getContentElement().getAttribute("id");
         contentEl.setAttribute("popovertarget", menuId);
+        contentEl.setAttribute("popovertargetaction", "show");
         contentEl.setAttribute("aria-haspopup", "menu");
         contentEl.setAttribute("aria-controls", menuId);
         contentEl.setAttribute("aria-expanded", String(value.getOpen()));
@@ -44623,6 +45339,7 @@ qx.Class.define("ville.ui.menu.Button", {
           contentEl.remove(this.__arrowElement);
         }
         contentEl.removeAttribute("popovertarget");
+        contentEl.removeAttribute("popovertargetaction");
         contentEl.removeAttribute("aria-haspopup");
         contentEl.removeAttribute("aria-controls");
         contentEl.removeAttribute("aria-expanded");
@@ -44673,19 +45390,29 @@ qx.Class.define("ville.ui.menu.Button", {
         return;
       }
 
-      if (this.getMenu()) {
-        // Submenu trigger: native `popovertarget` handles toggling the submenu popover
+      const subMenu = this.getMenu();
+      if (subMenu) {
+        // Submenu trigger: coordinate opening via parent menu so hover-open + click never flickers
+        const parentMenu = this.getParent();
+        if (parentMenu instanceof ville.ui.menu.Menu) {
+          parentMenu._cancelHoverTimers();
+          if (parentMenu.getOpenedButton() !== this) {
+            parentMenu.setOpenedButton(this);
+          }
+        } else if (!subMenu.getOpen()) {
+          subMenu.open();
+        }
         return;
       }
 
       this.execute();
 
-      // Close enclosing root menu (which closes any nested submenus in the top layer)
-      let parent = this.getParent();
-      while (parent instanceof ville.ui.menu.Menu) {
-        const nextParent = parent.getParent();
-        parent.close();
-        parent = nextParent;
+      // Close the entire enclosing menu stack (walking getParentMenu() across nested submenus)
+      let menu = this.getParent();
+      while (menu instanceof ville.ui.menu.Menu) {
+        const nextParent = menu.getParentMenu();
+        menu.close();
+        menu = nextParent;
       }
     },
 
@@ -44786,7 +45513,7 @@ qx.Class.define("ville.ui.menu.Button", {
  *
  * Extends `ville.ui.menu.Button` (`<button role="menuitemcheckbox">`) with a reactive
  * boolean `value` property, `aria-checked` state, and `<svg><use>` `CHECK` sprite icon
- * when checked—eliminating legacy `qx.ui.menu.AbstractButton` and `ButtonLayout`.
+ * when checked—using semantic HTML instead of `qx.ui.menu.AbstractButton` and `ButtonLayout`.
  */
 qx.Class.define("ville.ui.menu.CheckBox", {
   extend: ville.ui.menu.Button,
@@ -44853,8 +45580,9 @@ qx.Class.define("ville.ui.menu.CheckBox", {
  * (`popover="auto"`).
  *
  * Eliminates `qx.ui.menu.Manager`, `MPlacement`, `Blocker`, and `MenuSlideBar` in favor
- * of top-layer popover promotion, native light-dismiss, CSS `:hover` / `:focus`, and
- * CSS overflow scrolling.
+ * of top-layer popover promotion, native light-dismiss, CSS `:hover` / `:focus`,
+ * nested submenu coordination (hover-intent + `ArrowRight`/`ArrowLeft` keyboard nav),
+ * and CSS overflow scrolling.
  *
  * @external(ville/ville-menu.css)
  */
@@ -44879,6 +45607,7 @@ qx.Class.define("ville.ui.menu.Menu", {
 
     contentEl.addListener("toggle", this._onPopoverToggle, this);
     contentEl.addListener("pointerover", this._onPointerOver, this);
+    contentEl.addListener("keydown", this._onKeyDown, this);
   },
 
   events: {
@@ -44940,6 +45669,12 @@ qx.Class.define("ville.ui.menu.Menu", {
   },
 
   members: {
+    /** @type {number|null} @private */
+    __hoverOpenTimer: null,
+
+    /** @type {number|null} @private */
+    __hoverCloseTimer: null,
+
     /*
     ---------------------------------------------------------------------------
       PUBLIC API
@@ -45043,6 +45778,39 @@ qx.Class.define("ville.ui.menu.Menu", {
       return /** @type {ville.ui.menu.Menu|null} */ (widget);
     },
 
+    /**
+     * Cancels any pending hover-intent open/close timers on this menu
+     * (and propagates upward so moving diagonally into a submenu keeps parents open).
+     *
+     * @protected
+     */
+    _cancelHoverTimers() {
+      if (this.__hoverOpenTimer !== null) {
+        clearTimeout(this.__hoverOpenTimer);
+        this.__hoverOpenTimer = null;
+      }
+      if (this.__hoverCloseTimer !== null) {
+        clearTimeout(this.__hoverCloseTimer);
+        this.__hoverCloseTimer = null;
+      }
+    },
+
+    /**
+     * Focuses the first selectable item in this menu (used on keyboard submenu open).
+     *
+     * @protected
+     */
+    focusFirstItem() {
+      const items = this.getSelectables();
+      if (items.length > 0) {
+        this.setSelectedButton(items[0]);
+        const dom = items[0]._ensureDomElement?.();
+        if (dom && typeof dom.focus === "function") {
+          dom.focus();
+        }
+      }
+    },
+
     /*
     ---------------------------------------------------------------------------
       POPOVER SYNCHRONIZATION & PROPERTY APPLIERS
@@ -45058,7 +45826,9 @@ qx.Class.define("ville.ui.menu.Menu", {
      * @protected
      */
     _onPopoverToggle(e) {
-      const nativeEvent = /** @type {ToggleEvent} */ (e.getNativeEvent());
+      const nativeEvent = /** @type {ToggleEvent} */ (
+        e && typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e
+      );
       const newState = nativeEvent.newState;
       const oldState = nativeEvent.oldState;
       const isOpen = newState === "open";
@@ -45070,9 +45840,13 @@ qx.Class.define("ville.ui.menu.Menu", {
       const parentMenu = this.getParentMenu();
       if (isOpen) {
         if (parentMenu) {
-          parentMenu.setOpenedButton(this.getOpener());
+          parentMenu._cancelHoverTimers();
+          if (parentMenu.getOpenedButton() !== this.getOpener()) {
+            parentMenu.setOpenedButton(this.getOpener());
+          }
         }
       } else {
+        this._cancelHoverTimers();
         if (parentMenu && parentMenu.getOpenedButton() === this.getOpener()) {
           parentMenu.resetOpenedButton();
         }
@@ -45088,7 +45862,52 @@ qx.Class.define("ville.ui.menu.Menu", {
     },
 
     /**
-     * Property apply handler for `open`. Calls `showPopover()` / `hidePopover()`
+     * Ensures nested submenu popovers are DOM descendants of their parent menu
+     * popover so native `popover="auto"` ancestry never light-dismisses the parent,
+     * and applies a viewport-clamped fallback position if CSS Anchor Positioning
+     * is unavailable.
+     *
+     * @param {HTMLElement} domEl
+     * @private
+     */
+    __prepareSubmenuDom(domEl) {
+      const parentMenu = this.getParentMenu();
+      if (!parentMenu) {
+        return;
+      }
+
+      const parentDom = parentMenu._ensureDomElement?.();
+      if (parentDom && parentDom.isConnected && domEl.parentNode !== parentDom) {
+        parentDom.appendChild(domEl);
+      }
+
+      // Viewport fallback when CSS Anchor Positioning (`position-area`) is not supported
+      const supportsAnchor =
+        typeof CSS !== "undefined" &&
+        typeof CSS.supports === "function" &&
+        CSS.supports("position-area", "inline-end span-block-end");
+
+      if (!supportsAnchor) {
+        const opener = this.getOpener();
+        const openerDom = opener?._ensureDomElement?.();
+        if (openerDom && typeof openerDom.getBoundingClientRect === "function") {
+          const rect = openerDom.getBoundingClientRect();
+          const vw = typeof window !== "undefined" ? window.innerWidth : 1280;
+          const vh = typeof window !== "undefined" ? window.innerHeight : 800;
+          const estWidth = 210;
+          const left =
+            rect.right + 4 + estWidth <= vw
+              ? rect.right + 4
+              : Math.max(8, rect.left - estWidth - 4);
+          const top = Math.min(Math.max(8, rect.top), Math.max(8, vh - 240));
+          domEl.style.left = `${Math.round(left)}px`;
+          domEl.style.top = `${Math.round(top)}px`;
+        }
+      }
+    },
+
+    /**
+     * Property apply handler for `open`. Calls `showPopover({ source })` / `hidePopover()`
      * only when out of sync with `:popover-open`.
      *
      * @this {ville.ui.menu.Menu}
@@ -45100,6 +45919,7 @@ qx.Class.define("ville.ui.menu.Menu", {
         this.addState("open");
       } else {
         this.removeState("open");
+        this._cancelHoverTimers();
       }
 
       const domEl = this._ensureDomElement();
@@ -45109,7 +45929,18 @@ qx.Class.define("ville.ui.menu.Menu", {
 
       const isCurrentlyOpen = domEl.matches(":popover-open");
       if (value && !isCurrentlyOpen) {
-        domEl.showPopover();
+        this.__prepareSubmenuDom(domEl);
+        const opener = this.getOpener();
+        const openerDom = opener?._ensureDomElement?.();
+        if (openerDom && openerDom.isConnected) {
+          try {
+            domEl.showPopover({ source: openerDom });
+          } catch (_) {
+            domEl.showPopover();
+          }
+        } else {
+          domEl.showPopover();
+        }
       } else if (!value && isCurrentlyOpen) {
         domEl.hidePopover();
       }
@@ -45126,9 +45957,11 @@ qx.Class.define("ville.ui.menu.Menu", {
     _applySelectedButton(value, old) {
       if (old) {
         old.removeState("selected");
+        old.setAttribute("data-selected", null);
       }
       if (value) {
         value.addState("selected");
+        value.setAttribute("data-selected", "true");
       }
 
       const opener = this.__getRootOpener();
@@ -45157,11 +45990,19 @@ qx.Class.define("ville.ui.menu.Menu", {
      * @protected
      */
     _applyOpenedButton(value, old) {
-      if (old && typeof old.getMenu === "function" && old.getMenu()) {
-        old.getMenu().close();
+      if (old) {
+        old.removeState("open");
+        old.setAttribute("data-open", null);
+        if (typeof old.getMenu === "function" && old.getMenu()) {
+          old.getMenu().close();
+        }
       }
-      if (value && typeof value.getMenu === "function" && value.getMenu()) {
-        value.getMenu().open();
+      if (value) {
+        value.addState("open");
+        value.setAttribute("data-open", "true");
+        if (typeof value.getMenu === "function" && value.getMenu()) {
+          value.getMenu().open();
+        }
       }
     },
 
@@ -45201,30 +46042,203 @@ qx.Class.define("ville.ui.menu.Menu", {
 
     /*
     ---------------------------------------------------------------------------
-      SUBMENU COORDINATION (HOVER VISUALS HANDLED NATIVELY BY CSS :hover)
+      SUBMENU COORDINATION & KEYBOARD NAVIGATION
     ---------------------------------------------------------------------------
     */
 
     /**
-     * Coordinates opening/closing nested submenus when hovering over menu items.
-     * Visual hover highlighting is controlled purely by CSS `:hover` without DOM attribute churn.
+     * Resolves a direct child `AbstractButton` widget from a native DOM event target.
+     *
+     * @param {EventTarget|null} domTarget
+     * @returns {ville.ui.core.AbstractButton|null}
+     * @private
+     */
+    __resolveMenuItem(domTarget) {
+      if (!domTarget || typeof /** @type {HTMLElement} */ (domTarget).closest !== "function") {
+        return null;
+      }
+      const selfDom = this._ensureDomElement?.();
+      const closestMenu = /** @type {HTMLElement} */ (domTarget).closest("[role='menu']");
+      if (selfDom && closestMenu && closestMenu !== selfDom) {
+        return null;
+      }
+
+      const itemEl = /** @type {HTMLElement} */ (domTarget).closest(
+        "[role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradio']"
+      );
+      if (!itemEl) {
+        return null;
+      }
+
+      const itemId = itemEl.getAttribute("id");
+      const children = this.getChildren();
+      for (let i = 0; i < children.length; i++) {
+        const child = children[i];
+        if (!(child instanceof ville.ui.core.AbstractButton)) {
+          continue;
+        }
+        const childDom = child._ensureDomElement?.();
+        if (
+          childDom === itemEl ||
+          (itemId && child.getContentElement()?.getAttribute("id") === itemId)
+        ) {
+          return child;
+        }
+      }
+      return null;
+    },
+
+    /**
+     * Coordinates opening/closing nested submenus when hovering over menu items,
+     * with brief hover-intent delays so diagonal pointer movement into a submenu
+     * feels smooth and never flickers.
      *
      * @this {ville.ui.menu.Menu}
      * @param {Object} e Pointerover event wrapper.
      * @protected
      */
     _onPointerOver(e) {
-      const target = e.getTarget();
-      if (
-        target instanceof ville.ui.core.AbstractButton &&
-        target.isEnabled()
-      ) {
+      // Entering a submenu cancels any pending close timer on its ancestor chain
+      let ancestor = this.getParentMenu();
+      while (ancestor) {
+        ancestor._cancelHoverTimers();
+        ancestor = ancestor.getParentMenu();
+      }
+
+      const nativeEvt = e && typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
+      const domTarget = nativeEvt?.target || (typeof e?.getTarget === "function" ? e.getTarget() : null);
+
+      let target =
+        domTarget instanceof ville.ui.core.AbstractButton
+          ? domTarget
+          : this.__resolveMenuItem(domTarget);
+
+      if (!target || !target.isEnabled()) {
+        return;
+      }
+
+      const subMenu =
+        typeof target.getMenu === "function" ? target.getMenu() : null;
+
+      if (subMenu) {
+        this._cancelHoverTimers();
+        if (this.getOpenedButton() !== target) {
+          const delay = this.getOpenedButton() ? 60 : 85;
+          this.__hoverOpenTimer = setTimeout(() => {
+            this.__hoverOpenTimer = null;
+            if (!this.isDisposed() && this.getOpen()) {
+              this.setOpenedButton(target);
+            }
+          }, delay);
+        }
+      } else if (this.getOpenedButton()) {
+        if (this.__hoverOpenTimer !== null) {
+          clearTimeout(this.__hoverOpenTimer);
+          this.__hoverOpenTimer = null;
+        }
+        if (this.__hoverCloseTimer === null) {
+          this.__hoverCloseTimer = setTimeout(() => {
+            this.__hoverCloseTimer = null;
+            if (!this.isDisposed() && this.getOpen()) {
+              this.resetOpenedButton();
+            }
+          }, 140);
+        }
+      }
+    },
+
+    /**
+     * WAI-ARIA keyboard navigation (`ArrowDown`, `ArrowUp`, `Home`, `End`,
+     * `ArrowRight` to open submenu, `ArrowLeft` / `Escape` to close submenu).
+     *
+     * @this {ville.ui.menu.Menu}
+     * @param {Object} e Keydown event wrapper.
+     * @protected
+     */
+    _onKeyDown(e) {
+      const nativeEvt = e && typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
+      const selfDom = this._ensureDomElement?.();
+      const domTarget = nativeEvt?.target;
+      const closestMenu =
+        domTarget && typeof domTarget.closest === "function"
+          ? domTarget.closest("[role='menu']")
+          : null;
+      if (selfDom && closestMenu && closestMenu !== selfDom) {
+        return;
+      }
+
+      const key = typeof e.getKey === "function" ? e.getKey() : nativeEvt?.key;
+      const items = this.getSelectables();
+      if (items.length === 0) {
+        return;
+      }
+
+      const currentItem =
+        this.__resolveMenuItem(domTarget) || this.getSelectedButton();
+      const curIdx = currentItem ? items.indexOf(currentItem) : -1;
+
+      const prevent = () => {
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        else if (nativeEvt?.preventDefault) nativeEvt.preventDefault();
+        if (typeof e.stopPropagation === "function") e.stopPropagation();
+        else if (nativeEvt?.stopPropagation) nativeEvt.stopPropagation();
+      };
+
+      const focusItem = (item) => {
+        if (!item) return;
+        this.setSelectedButton(item);
+        const dom = item._ensureDomElement?.();
+        if (dom && typeof dom.focus === "function") {
+          dom.focus();
+        }
+      };
+
+      if (key === "ArrowDown") {
+        prevent();
+        focusItem(items[(curIdx + 1) % items.length]);
+      } else if (key === "ArrowUp") {
+        prevent();
+        focusItem(items[(curIdx - 1 + items.length) % items.length]);
+      } else if (key === "Home") {
+        prevent();
+        focusItem(items[0]);
+      } else if (key === "End") {
+        prevent();
+        focusItem(items[items.length - 1]);
+      } else if (key === "ArrowRight") {
         const subMenu =
-          typeof target.getMenu === "function" ? target.getMenu() : null;
+          currentItem && typeof currentItem.getMenu === "function"
+            ? currentItem.getMenu()
+            : null;
         if (subMenu) {
-          this.setOpenedButton(target);
-        } else if (this.getOpenedButton()) {
-          this.resetOpenedButton();
+          prevent();
+          this._cancelHoverTimers();
+          this.setOpenedButton(currentItem);
+          queueMicrotask(() => subMenu.focusFirstItem());
+        }
+      } else if (key === "ArrowLeft") {
+        const parentMenu = this.getParentMenu();
+        if (parentMenu) {
+          prevent();
+          const opener = this.getOpener();
+          parentMenu.resetOpenedButton();
+          const openerDom = opener?._ensureDomElement?.();
+          if (openerDom && typeof openerDom.focus === "function") {
+            openerDom.focus();
+          }
+        }
+      } else if (key === "Escape") {
+        prevent();
+        const opener = this.getOpener();
+        const parentMenu = this.getParentMenu();
+        if (parentMenu) {
+          parentMenu.resetOpenedButton();
+        } else {
+          this.close();
+        }
+        const openerDom = opener?._ensureDomElement?.();
+        if (openerDom && typeof openerDom.focus === "function") {
+          openerDom.focus();
         }
       }
     },
@@ -45251,10 +46265,12 @@ qx.Class.define("ville.ui.menu.Menu", {
   },
 
   destruct() {
+    this._cancelHoverTimers();
     const contentEl = this.getContentElement();
     if (contentEl) {
       contentEl.removeListener("toggle", this._onPopoverToggle, this);
       contentEl.removeListener("pointerover", this._onPointerOver, this);
+      contentEl.removeListener("keydown", this._onKeyDown, this);
     }
   }
 });
@@ -45266,7 +46282,7 @@ qx.Class.define("ville.ui.menu.Menu", {
  *
  * Extends `ville.ui.menu.Button` (`<button role="menuitemradio">`) managed by
  * `ville.ui.form.RadioGroup`, syncing `aria-checked` and `CHECK` sprite indicator
- * with zero legacy `qx.ui.menu.AbstractButton` overhead.
+ * without `qx.ui.menu.AbstractButton` wrapper overhead.
  */
 qx.Class.define("ville.ui.menu.RadioButton", {
   extend: ville.ui.menu.Button,
@@ -46139,7 +47155,7 @@ qx.Class.define("ville.ui.overlay.Affix", {
 /**
  * Path B Top-Layer Semantic `<dialog>` Modal Widget (`STRAT-EVENT-02` & `STRAT-CORE-09`).
  *
- * Replaces legacy `qx.ui.window.Window` + `qx.ui.window.Manager` with the native
+ * Standards-first counterpart to `qx.ui.window.Window` + `qx.ui.window.Manager` with the native
  * HTML5 `<dialog class="ville-modal">` element (`showModal()`, `close()`,
  * `::backdrop`, top-layer promotion, native focus trapping, `Escape` cancel,
  * and W3C Invoker Commands `command="show-modal"` / `command="close"`).
@@ -48291,7 +49307,7 @@ qx.Class.define("ville.ui.overlay.Window", {
  * Extends `ville.ui.core.Widget` directly and includes `ville.ui.core.MChildrenHandling`
  * to expose the public container API (`add`, `addAt`, `addBefore`, `addAfter`,
  * `remove`, `removeAt`, `removeAll`, `getChildren`, `hasChildren`, `indexOf`)
- * for mounting top-level widgets without legacy layout or focus-handler queues.
+ * for mounting top-level widgets without JS layout or focus-handler queues.
  */
 qx.Class.define("ville.ui.root.Abstract", {
   type: "abstract",
@@ -48431,7 +49447,7 @@ qx.Class.define("ville.ui.root.Application", {
  * Baseline 2025 Architecture:
  * - Built on native CSS Flexbox (`HBox` for `"horizontal"`, `VBox` for `"vertical"`) and
  *   W3C Pointer Events with `Element.setPointerCapture(e.pointerId)` on the splitter bar.
- * - Eliminates the legacy `SplitPaneLayout` pixel-calculation engine and the `blocker` overlay div:
+ * - Replaces the JS `SplitPaneLayout` pixel-calculation engine and `blocker` overlay div with CSS Flexbox:
  *   pointer capture routes all `pointermove` / `pointerup` events directly to the splitter even
  *   over iframes or outside the window.
  *
@@ -49332,7 +50348,7 @@ qx.Class.define("ville.ui.table.cellrenderer.Abstract", {
  * Boolean Table Data Cell Renderer (`ville.ui.table.cellrenderer.Boolean` / `qx.ui.table.cellrenderer.Boolean`).
  *
  * Renders boolean values as a centered semantic `<input type="checkbox" disabled>` indicator
- * inside `<td>` with zero legacy image sprites required.
+ * inside `<td>` with no image sprites required.
  */
 qx.Class.define("ville.ui.table.cellrenderer.Boolean", {
   extend: ville.ui.table.cellrenderer.Abstract,
@@ -50482,7 +51498,7 @@ qx.Class.define("ville.ui.table.headerrenderer.Icon", {
  * Table Model Interface (`ville.ui.table.ITableModel` — `STRAT-CORE-09`, `STRAT-WIDGET-08`).
  *
  * Preserves Qooxdoo's timeless `qx.ui.table.ITableModel` contract while decoupling
- * from legacy `TableScroller` / `TableClipper` DOM internals.
+ * from classic `TableScroller` / `TableClipper` DOM internals.
  */
 qx.Interface.define("ville.ui.table.ITableModel", {
   events: {
@@ -51093,7 +52109,7 @@ qx.Class.define("ville.ui.table.model.Simple", {
  *
  * Since `ville.ui.table.model.Simple` natively includes `filter()`, `setSearchQuery()`,
  * and `resetFilter()`, `Filtered` extends `Simple` directly and adds `addNumericFilter()`
- * and `addBetweenFilter()` helpers for legacy Qooxdoo applications.
+ * and `addBetweenFilter()` helpers for existing Qooxdoo applications.
  */
 qx.Class.define("ville.ui.table.model.Filtered", {
   extend: ville.ui.table.model.Simple,
@@ -52993,7 +54009,7 @@ qx.Class.define("ville.ui.table.SimpleTable", {
  *
  * Layers Qooxdoo's high-level `qx.ui.table.Table` developer ergonomics directly onto
  * Ville UI's pure semantic HTML5 `<table>` foundation (`SimpleTable`):
- *  - **Zero `TableScroller` / `TableClipper` / `TablePane` Bloat**: Renders a real semantic
+ *  - **Direct Semantic `<table>` Architecture**: Renders a real semantic
  *    `<table>` (`<thead>`, `<tbody>`, `<tfoot>`, `<tr>`, `<th scope="col">`, `<td>`) inside a
  *    native overflow scroll container (`scrollend`) with sticky `<thead>` (`position: sticky`).
  *  - **100% `ITableModel` / `ville.ui.table.model.Simple` Contract**:
@@ -55258,7 +56274,9 @@ qx.Class.define("ville.ui.tabview.TabView", {
     }
 
     this.initAnimateSelection();
+    this.initOverflowMode();
     this._setupResponsiveMediaQuery();
+    this._setupVendorThemeListener();
 
     this.addListener("keydown", this._onKeyDown, this);
     this.addListener("appear", () => {
@@ -55322,6 +56340,20 @@ qx.Class.define("ville.ui.tabview.TabView", {
     },
 
     /**
+     * Overflow strategy when tab buttons exceed the available tab bar size:
+     * - `"auto"` (default): Uses `"menu"` (Fluent 2 `...` overflow menu with active-tab priority)
+     *   when the active vendor theme is `"fluent"`, and `"scroll"` (ScrollShadow + `<`/`>` scroll
+     *   buttons) for `ville`, `mantine`, `carbon`, `mui`, `obsidian`, and `shadcn`.
+     * - `"scroll"`: Always use scrollable tab bar with ScrollShadow masks and prev/next buttons.
+     * - `"menu"`: Always collapse overflowing tabs into a `...` overflow popover menu.
+     */
+    overflowMode: {
+      check: ["auto", "scroll", "menu"],
+      init: "auto",
+      apply: "_applyOverflowMode"
+    },
+
+    /**
      * Whether tab switches should wrap in `document.startViewTransition()` when available.
      */
     useViewTransition: {
@@ -55337,10 +56369,14 @@ qx.Class.define("ville.ui.tabview.TabView", {
     __barShell: null,
     __btnScrollPrev: null,
     __btnScrollNext: null,
+    __btnOverflowMenu: null,
+    __overflowMenu: null,
+    __overflowPages: null,
     __resizeObserver: null,
     __narrowMediaQuery: null,
     __onNarrowMediaChange: null,
     __isNarrowViewport: false,
+    __vendorThemeListenerId: null,
 
     /**
      * Adds a Page to the TabView.
@@ -55477,9 +56513,24 @@ qx.Class.define("ville.ui.tabview.TabView", {
             this._scrollBarBy(140);
           });
 
+          this.__overflowPages = [];
+          this.__btnOverflowMenu = new ville.ui.form.Button();
+          this.__btnOverflowMenu.setVariant("subtle");
+          this.__btnOverflowMenu.addClass("ville-tabview-overflow-btn");
+          this.__btnOverflowMenu.setAttribute("type", "button");
+          this.__btnOverflowMenu.setAttribute("aria-label", "More tabs");
+          this.__btnOverflowMenu.setAttribute("aria-haspopup", "menu");
+          this.__btnOverflowMenu.setAttribute("aria-expanded", "false");
+          this.__btnOverflowMenu.exclude();
+          this._renderOverflowButtonIcon();
+          this.__btnOverflowMenu.addListener("execute", () => {
+            this._toggleOverflowMenu();
+          });
+
           this.__barShell.add(
             this.__btnScrollPrev,
             control,
+            this.__btnOverflowMenu,
             this.__btnScrollNext
           );
           this._addAt(this.__barShell, 0);
@@ -55593,6 +56644,268 @@ qx.Class.define("ville.ui.tabview.TabView", {
       return pos;
     },
 
+    _renderOverflowButtonIcon() {
+      if (!this.__btnOverflowMenu) return;
+      this.__btnOverflowMenu.setIcon("MORE_HORIZONTAL");
+    },
+
+    _setupVendorThemeListener() {
+      const meta =
+        ville.ui && ville.ui.theme && ville.ui.theme.manager && ville.ui.theme.manager.Meta
+          ? ville.ui.theme.manager.Meta.getInstance()
+          : null;
+      if (!meta || typeof meta.addListener !== "function") {
+        return;
+      }
+      this.__vendorThemeListenerId = meta.addListener(
+        "changeVendorTheme",
+        this._onVendorThemeChange,
+        this
+      );
+    },
+
+    _onVendorThemeChange() {
+      if (this.__overflowMenu && this.__overflowMenu.getOpen()) {
+        this.__overflowMenu.close();
+      }
+      queueMicrotask(() => this._updateOverflowState());
+      if (typeof setTimeout === "function") {
+        setTimeout(() => {
+          if (!this.isDisposed()) {
+            this._updateOverflowState();
+          }
+        }, 80);
+      }
+    },
+
+    _applyOverflowMode() {
+      queueMicrotask(() => this._updateOverflowState());
+    },
+
+    _getEffectiveOverflowMode() {
+      const mode = this.getOverflowMode();
+      if (mode !== "auto") {
+        return mode;
+      }
+      const meta =
+        ville.ui && ville.ui.theme && ville.ui.theme.manager && ville.ui.theme.manager.Meta
+          ? ville.ui.theme.manager.Meta.getInstance()
+          : null;
+      const vendor =
+        (meta && typeof meta.getVendorTheme === "function" && meta.getVendorTheme()) ||
+        (typeof document !== "undefined" &&
+          document.documentElement &&
+          document.documentElement.getAttribute("data-ville-theme")) ||
+        "ville";
+      return vendor === "fluent" ? "menu" : "scroll";
+    },
+
+    _ensureOverflowMenu() {
+      if (this.__overflowMenu) {
+        return this.__overflowMenu;
+      }
+      const menu = new ville.ui.menu.Menu();
+      menu.setOpener(this.__btnOverflowMenu);
+      menu.addListener("toggle", (e) => {
+        const data = e && typeof e.getData === "function" ? e.getData() : null;
+        const isOpen = Boolean(data && data.open);
+        if (this.__btnOverflowMenu) {
+          this.__btnOverflowMenu.setAttribute(
+            "aria-expanded",
+            isOpen ? "true" : "false"
+          );
+          this.__btnOverflowMenu.setAttribute(
+            "data-open",
+            isOpen ? "true" : null
+          );
+        }
+      });
+      this.__overflowMenu = menu;
+      return menu;
+    },
+
+    _toggleOverflowMenu() {
+      if (!this.__overflowPages || this.__overflowPages.length === 0) {
+        return;
+      }
+      const menu = this._ensureOverflowMenu();
+      if (menu.getOpen()) {
+        menu.close();
+        return;
+      }
+
+      const prevItems = menu.removeAll();
+      for (let i = 0; i < prevItems.length; i++) {
+        if (prevItems[i] && typeof prevItems[i].dispose === "function") {
+          prevItems[i].dispose();
+        }
+      }
+
+      for (let i = 0; i < this.__overflowPages.length; i++) {
+        const page = this.__overflowPages[i];
+        const label = typeof page.getLabel === "function" ? page.getLabel() : "";
+        const icon = typeof page.getIcon === "function" ? page.getIcon() : null;
+        const item = new ville.ui.menu.Button(label, icon);
+        if (typeof page.getEnabled === "function" && page.getEnabled() === false) {
+          item.setEnabled(false);
+        }
+        item.addListener("execute", () => {
+          menu.close();
+          this.setSelection([page]);
+          queueMicrotask(() => {
+            const btn = page.getButton();
+            if (btn && typeof btn.focus === "function") {
+              btn.focus();
+            }
+          });
+        });
+        menu.add(item);
+      }
+
+      menu.open();
+    },
+
+    _clearOverflowMenuArtifacts() {
+      const pages = this.getChildren();
+      for (let i = 0; i < pages.length; i++) {
+        const btn = pages[i].getButton();
+        if (btn) {
+          btn.setAttribute("data-overflow-hidden", null);
+        }
+      }
+      this.__overflowPages = [];
+      if (this.__btnOverflowMenu) {
+        this.__btnOverflowMenu.exclude();
+      }
+      if (this.__overflowMenu && this.__overflowMenu.getOpen()) {
+        this.__overflowMenu.close();
+      }
+    },
+
+    _updateMenuOverflowState(horizontal) {
+      const bar = this.getChildControl("bar");
+      const barDom = bar ? bar.getContentElement().getDomElement() : null;
+      const hostDom = this.getContentElement().getDomElement();
+      const shellDom = this.__barShell
+        ? this.__barShell.getContentElement().getDomElement()
+        : null;
+      if (!barDom || !this.__barShell) return;
+
+      // Clear any stale scroll offset carried over from scroll-mode themes
+      barDom.scrollLeft = 0;
+      barDom.scrollTop = 0;
+      bar.setAttribute("data-scroll-shadow", "none");
+      this.__btnScrollPrev.exclude();
+      this.__btnScrollNext.exclude();
+
+      const pages = this.getChildren();
+      if (pages.length === 0) {
+        this._clearOverflowMenuArtifacts();
+        this.__barShell.setAttribute("data-overflow", "false");
+        return;
+      }
+
+      // Reveal all buttons synchronously before measuring natural dimensions (no paint occurs mid-tick)
+      for (let i = 0; i < pages.length; i++) {
+        const btn = pages[i].getButton();
+        const btnDom = btn ? btn.getContentElement().getDomElement() : null;
+        if (btn) btn.setAttribute("data-overflow-hidden", null);
+        if (btnDom) btnDom.removeAttribute("data-overflow-hidden");
+      }
+
+      let gap = 2;
+      if (typeof window !== "undefined" && typeof window.getComputedStyle === "function") {
+        const cs = window.getComputedStyle(barDom);
+        const parsed = parseFloat(horizontal ? cs.columnGap || cs.gap : cs.rowGap || cs.gap);
+        if (!Number.isNaN(parsed) && parsed >= 0) {
+          gap = parsed;
+        }
+      }
+      const sizes = [];
+      let totalSize = 0;
+      for (let i = 0; i < pages.length; i++) {
+        const btnDom = pages[i].getButton().getContentElement().getDomElement();
+        const rect = btnDom ? btnDom.getBoundingClientRect() : null;
+        const sz = rect ? (horizontal ? rect.width : rect.height) : 0;
+        sizes.push(sz);
+        totalSize += sz + (i > 0 ? gap : 0);
+      }
+
+      let available = 0;
+      if (horizontal) {
+        available = hostDom && hostDom.clientWidth > 0 ? hostDom.clientWidth : barDom.clientWidth;
+      } else {
+        // Vertical overflow only triggers when the vertical bar or shell has a constrained height
+        if (barDom.clientHeight > 0 && barDom.scrollHeight > barDom.clientHeight + 2) {
+          available = barDom.clientHeight;
+        } else if (shellDom && shellDom.clientHeight > 0 && shellDom.scrollHeight > shellDom.clientHeight + 2) {
+          available = shellDom.clientHeight;
+        } else {
+          available = totalSize;
+        }
+      }
+
+      if (available <= 0 || totalSize <= available + 1) {
+        this.__overflowPages = [];
+        this.__barShell.setAttribute("data-overflow", "false");
+        if (this.__btnOverflowMenu) this.__btnOverflowMenu.exclude();
+        if (this.__overflowMenu && this.__overflowMenu.getOpen()) {
+          this.__overflowMenu.close();
+        }
+        return;
+      }
+
+      // Fluent 2 priority: selected tab always stays visible (priority = 2),
+      // remaining tabs fill available budget in natural order, rest go into `...` menu.
+      const triggerReserve = horizontal ? 44 : 36;
+      let budget = Math.max(0, available - triggerReserve);
+      const visibleSet = new Set();
+      const selectedIdx = this.__selectedPage ? pages.indexOf(this.__selectedPage) : -1;
+
+      if (selectedIdx !== -1) {
+        visibleSet.add(pages[selectedIdx]);
+        budget -= sizes[selectedIdx];
+      }
+
+      for (let i = 0; i < pages.length; i++) {
+        if (visibleSet.has(pages[i])) continue;
+        const needed = sizes[i] + (visibleSet.size > 0 ? gap : 0);
+        if (needed <= budget) {
+          visibleSet.add(pages[i]);
+          budget -= needed;
+        }
+      }
+
+      this.__overflowPages = [];
+      for (let i = 0; i < pages.length; i++) {
+        const page = pages[i];
+        const btn = page.getButton();
+        const btnDom = btn ? btn.getContentElement().getDomElement() : null;
+        if (visibleSet.has(page)) {
+          if (btn) btn.setAttribute("data-overflow-hidden", null);
+          if (btnDom) btnDom.removeAttribute("data-overflow-hidden");
+        } else {
+          if (btn) btn.setAttribute("data-overflow-hidden", "true");
+          if (btnDom) btnDom.setAttribute("data-overflow-hidden", "true");
+          this.__overflowPages.push(page);
+        }
+      }
+
+      if (this.__overflowPages.length > 0) {
+        this.__barShell.setAttribute("data-overflow", "true");
+        if (this.__btnOverflowMenu) {
+          this.__btnOverflowMenu.setAttribute(
+            "aria-label",
+            `${this.__overflowPages.length} more tabs`
+          );
+          this.__btnOverflowMenu.show();
+        }
+      } else {
+        this.__barShell.setAttribute("data-overflow", "false");
+        if (this.__btnOverflowMenu) this.__btnOverflowMenu.exclude();
+      }
+    },
+
     _setupOverflowObserver() {
       if (this.__resizeObserver || typeof ResizeObserver === "undefined") {
         return;
@@ -55600,17 +56913,21 @@ qx.Class.define("ville.ui.tabview.TabView", {
       const barDom = this.getChildControl("bar")
         .getContentElement()
         .getDomElement();
+      const hostDom = this.getContentElement().getDomElement();
       if (!barDom) return;
       this.__resizeObserver = new ResizeObserver(() => {
         this._updateOverflowState();
       });
       this.__resizeObserver.observe(barDom);
+      if (hostDom && hostDom !== barDom) {
+        this.__resizeObserver.observe(hostDom);
+      }
     },
 
     /**
-     * Evaluates tab bar overflow dimensions and updates Hero UI `ScrollShadow`
-     * (`data-scroll-shadow="none|left|right|both|top|bottom"`) and the `<` / `>`
-     * overflow scroll buttons.
+     * Evaluates tab bar overflow dimensions and updates either:
+     * - Fluent 2 `...` overflow menu mode (`overflowMode="menu"` or `fluent` theme)
+     * - ScrollShadow + `<` / `>` prev/next scroll buttons mode (all other themes)
      *
      * @protected
      */
@@ -55621,6 +56938,15 @@ qx.Class.define("ville.ui.tabview.TabView", {
 
       const effPos = this._getEffectiveBarPosition();
       const horizontal = effPos === "top" || effPos === "bottom";
+      const mode = this._getEffectiveOverflowMode();
+      this.__barShell.setAttribute("data-overflow-mode", mode);
+
+      if (mode === "menu") {
+        this._updateMenuOverflowState(horizontal);
+        return;
+      }
+
+      this._clearOverflowMenuArtifacts();
 
       if (horizontal) {
         const maxScroll = barDom.scrollWidth - barDom.clientWidth;
@@ -55833,8 +57159,8 @@ qx.Class.define("ville.ui.tabview.TabView", {
 
       this._animateTabIndicatorTransition(oldButton, button);
 
-      // Ensure newly selected button scrolls smoothly into view if bar is overflowing
-      if (button) {
+      // Ensure newly selected button scrolls smoothly into view in scroll overflow mode
+      if (button && this._getEffectiveOverflowMode() !== "menu") {
         const btnDom = button.getContentElement().getDomElement();
         if (btnDom && typeof btnDom.scrollIntoView === "function") {
           btnDom.scrollIntoView({
@@ -55975,13 +57301,28 @@ qx.Class.define("ville.ui.tabview.TabView", {
   },
 
   destruct() {
+    if (this.__vendorThemeListenerId) {
+      const meta =
+        ville.ui && ville.ui.theme && ville.ui.theme.manager && ville.ui.theme.manager.Meta
+          ? ville.ui.theme.manager.Meta.getInstance()
+          : null;
+      if (meta && typeof meta.removeListenerById === "function") {
+        meta.removeListenerById(this.__vendorThemeListenerId);
+      }
+      this.__vendorThemeListenerId = null;
+    }
     if (this.__resizeObserver) {
       this.__resizeObserver.disconnect();
       this.__resizeObserver = null;
     }
+    if (this.__overflowMenu) {
+      this.__overflowMenu.dispose();
+      this.__overflowMenu = null;
+    }
     this._disposeObjects("__radioGroup");
     this.__barPositionToState = null;
     this.__selectedPage = null;
+    this.__overflowPages = null;
   }
 });
 
@@ -58031,6 +59372,8 @@ const CheckedList = globalThis.ville?.ui?.form?.CheckedList;
 const ComboBox = globalThis.ville?.ui?.form?.ComboBox;
 
 const DateField = globalThis.ville?.ui?.form?.DateField;
+
+const DateChooser = globalThis.ville?.ui?.control?.DateChooser;
 
 const FileUpload = globalThis.ville?.ui?.form?.FileUpload;
 
@@ -61746,7 +63089,7 @@ qx.Class.define("villeuiapp.pages.app.AdminView", {
           wtSupported ? "Supported" : "Fallback"
         }) / WebSocket (${
           wsSupported ? "Supported" : "Unavailable"
-        }) · Legacy qx.* files in bundle: 0.`
+        }) · Standalone @villeui/core runtime (qx.* aliases enabled).`
       );
     }
   }
@@ -64936,7 +66279,7 @@ qx.Class.define("villeuiapp.pages.settings.Security", {
       this.__tfaModal.setSize("md");
 
       const stack = new ville.ui.core.Box("div");
-      stack.addClass("wtx-delete-dialog-stack");
+      stack.addClass("wtx-tfa-modal-stack");
 
       const intro = new ville.ui.typography.Text(
         "Scan the TOTP key below in your authenticator app (or enter a masked recovery phone number), then type any 6-digit verification PIN (e.g. 123456) to activate 2FA."
@@ -64944,11 +66287,12 @@ qx.Class.define("villeuiapp.pages.settings.Security", {
       intro.setStyles({
         fontSize: "0.84rem",
         color: "var(--wtx-text-secondary)",
-        lineHeight: "1.5"
+        lineHeight: "1.5",
+        margin: "0"
       });
 
       const secretCard = new ville.ui.core.Box("div");
-      secretCard.addClass("wtx-progress-box");
+      secretCard.addClass("wtx-tfa-secret-box");
       const secretTitle = new ville.ui.basic.Label(
         "TOTP Setup Key: VILLE-WTX30-2FA9-2026"
       );
@@ -64969,7 +66313,7 @@ qx.Class.define("villeuiapp.pages.settings.Security", {
 
       // Masked Phone Number Field (`ville.ui.form.MInputMask` — `"phone-us"`)
       const phoneGroup = new ville.ui.core.Box("div");
-      phoneGroup.addClass("wtx-field-group");
+      phoneGroup.addClass("wtx-tfa-control-group");
       const phoneLbl = new ville.ui.basic.Label(
         "Backup SMS Phone Number (ville.ui.form.MInputMask · 'phone-us')"
       );
@@ -64980,11 +66324,16 @@ qx.Class.define("villeuiapp.pages.settings.Security", {
       );
       this.__phoneInput.setPlaceholder("(432) 555-0199");
       this.__phoneInput.setMask("phone-us");
+      this.__phoneInput.setStyles({
+        width: "100%",
+        maxWidth: "20rem",
+        textAlign: "center"
+      });
       phoneGroup.add(phoneLbl, this.__phoneInput);
 
       // 6-Digit `ville.ui.form.PinInput`
       const pinGroup = new ville.ui.core.Box("div");
-      pinGroup.addClass("wtx-field-group");
+      pinGroup.addClass("wtx-tfa-control-group");
       const pinLbl = new ville.ui.basic.Label(
         "6-Digit Authenticator Verification PIN (ville.ui.form.PinInput)"
       );
@@ -65005,7 +66354,8 @@ qx.Class.define("villeuiapp.pages.settings.Security", {
       pinGroup.add(pinLbl, this.__pinInput, this.__tfaErrorLabel);
 
       const btnRow = new ville.ui.layout.HGroup("flex-end");
-      btnRow.setGap("xs");
+      btnRow.setGap("sm");
+      btnRow.setStyles({ width: "100%" });
 
       const btnCancel = new ville.ui.form.Button("Cancel", "CLOSE");
       btnCancel.setVariant("default");
@@ -67179,18 +68529,25 @@ qx.Class.define("villeuiapp.ApplicationSixMan", {
 /**
  * Demo App 3 — 7-Theme Chameleon Widget Browser (`villeuiapp.ApplicationWidgetBrowser`)
  *
- * Showcases all 26 semantic widget namespaces in `@villeui/core` v1.0.0 (`Guadalupe`)
- * with live hot-swapping across all 7 Chameleon themes (`ville`, `fluent`, `carbon`,
- * `mui`, `mantine`, `obsidian`, `shadcn`) and `light`/`dark` color schemes via
- * `ville.ui.theme.manager.Meta.getInstance()`.
+ * Classic Qooxdoo-style interactive Widget Browser showcasing `@villeui/core` v1.0.0
+ * (`Guadalupe`) widgets across 7 category tabs with live hot-swapping across all
+ * 7 Chameleon themes (`ville`, `fluent`, `carbon`, `mui`, `mantine`, `obsidian`,
+ * `shadcn`) and `light`/`dark` color schemes via `ville.ui.theme.manager.Meta`.
  */
 qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
   extend: ville.ui.application.Standalone,
 
   statics: {
+    THEME_STORAGE_KEY: "ville_wb_vendor_theme",
+    SCHEME_STORAGE_KEY: "ville_wb_color_scheme",
     THEMES: [
-      { label: "Ville (Default)", value: "ville" },
-      { label: "Microsoft Fluent 2", value: "fluent" }
+      { label: "Ville (Flagship Green)", value: "ville" },
+      { label: "Microsoft Fluent 2", value: "fluent" },
+      { label: "IBM Carbon v11", value: "carbon" },
+      { label: "Material UI", value: "mui" },
+      { label: "Mantine", value: "mantine" },
+      { label: "Obsidian", value: "obsidian" },
+      { label: "shadcn/ui", value: "shadcn" }
     ]
   },
 
@@ -67200,67 +68557,153 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
     __themeSelect: null,
     __darkToggle: null,
     __themeStatusBadge: null,
+    __mobileThemeBtn: null,
+    __themeModal: null,
+    __modalThemeSelect: null,
+    __modalLightBtn: null,
+    __modalDarkBtn: null,
     __sampleModal: null,
+    __sampleDrawer: null,
+    __sampleWindow: null,
+
+    _readSavedTheme() {
+      try {
+        if (typeof window !== "undefined" && window.localStorage) {
+          const saved = window.localStorage.getItem(
+            villeuiapp.ApplicationWidgetBrowser.THEME_STORAGE_KEY
+          );
+          if (
+            saved &&
+            villeuiapp.ApplicationWidgetBrowser.THEMES.some((t) => t.value === saved)
+          ) {
+            return saved;
+          }
+        }
+      } catch (_) {}
+      return "ville";
+    },
+
+    _readSavedScheme() {
+      try {
+        if (typeof window !== "undefined" && window.localStorage) {
+          const saved = window.localStorage.getItem(
+            villeuiapp.ApplicationWidgetBrowser.SCHEME_STORAGE_KEY
+          );
+          if (saved === "dark" || saved === "light") {
+            return saved;
+          }
+        }
+      } catch (_) {}
+      return "light";
+    },
 
     main() {
       ville.ui.application.Standalone.prototype.main.call(this);
 
       const metaMgr = ville.ui.theme.manager.Meta.getInstance();
       ville.core.Environment.set("ville.css.bundleAllThemes", true);
-      metaMgr.setVendorTheme("ville");
-      metaMgr.setColorScheme("light");
 
-      this.__appShell = new ville.ui.layout.AppShell();
+      if (typeof document !== "undefined" && document.documentElement) {
+        document.documentElement.setAttribute("data-wb-signature-colors", "true");
+        document.documentElement.setAttribute("data-fluent-brand", "blue");
+      }
+
+      const initialTheme = this._readSavedTheme();
+      const initialScheme = this._readSavedScheme();
+      metaMgr.setVendorTheme(initialTheme);
+      metaMgr.setColorScheme(initialScheme);
+
+      this.__appShell = new ville.ui.layout.AppShell({
+        mode: "static",
+        withBorder: false
+      });
       this.__appShell.addClass("ville-wb-shell");
 
-      // 1. Top Header with 7-Theme Chameleon Switcher & Light/Dark Toggle
-      const toolbar = new ville.ui.toolbar.ToolBar();
-      toolbar.setStyles({
-        display: "flex",
-        "align-items": "center",
-        "justify-content": "space-between",
-        padding: "0 1.25rem",
-        height: "56px",
-        "border-bottom": "1px solid var(--ville-border-color, #e4e4e7)"
-      });
+      // 1. Top Header with Responsive Theme Switcher & Light/Dark Toggle
+      const header = this.__appShell.getHeader();
+      header.addClass("ville-wb-header");
 
-      const brandRow = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
-      const title = new ville.ui.typography.Title(3, "Ville UI 7-Theme Widget Browser");
-      this.__themeStatusBadge = new ville.ui.form.Tag("Theme: ville · light");
+      const brandRow = new ville.ui.core.Box("div");
+      brandRow.addClass("ville-wb-brand");
+      const title = new ville.ui.typography.Title(3, "Ville UI - Widget Browser");
+      title.addClass("ville-wb-title");
+      this.__themeStatusBadge = new ville.ui.form.Tag(
+        `Theme: ${initialTheme} · ${initialScheme}`
+      );
+      this.__themeStatusBadge.addClass("ville-wb-status-badge");
       brandRow.add(title, this.__themeStatusBadge);
 
-      const controlsRow = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
+      const controlsRow = new ville.ui.core.Box("div");
+      controlsRow.addClass("ville-wb-controls");
+
+      const desktopControls = new ville.ui.core.Box("div");
+      desktopControls.addClass("ville-wb-controls-desktop");
+
       this.__themeSelect = new ville.ui.form.NativeSelect();
+      this.__themeSelect.addClass("ville-wb-theme-select");
       this.__themeSelect.setItems(villeuiapp.ApplicationWidgetBrowser.THEMES);
-      this.__themeSelect.setValue("ville");
+      this.__themeSelect.setValue(initialTheme);
       this.__themeSelect.addListener("changeValue", (e) => {
         const vendor = e.getData() || "ville";
         this.switchTheme(vendor);
       });
 
-      this.__darkToggle = new ville.ui.form.ToggleButton("Dark Mode", null, false);
+      const isDark = initialScheme === "dark";
+      this.__darkToggle = new ville.ui.form.ToggleButton(
+        isDark ? "Dark" : "Light",
+        isDark ? "MOON" : "SUN",
+        isDark
+      );
       this.__darkToggle.set({ variant: "default", size: "xs" });
       this.__darkToggle.addListener("changeValue", (e) => {
-        const scheme = e.getData() ? "dark" : "light";
-        this.switchColorScheme(scheme);
+        const darkNow = Boolean(e.getData());
+        this.switchColorScheme(darkNow ? "dark" : "light");
       });
 
-      controlsRow.add(this.__themeSelect, this.__darkToggle);
-      toolbar.add(brandRow, controlsRow);
-      this.__appShell.getHeader().add(toolbar);
+      desktopControls.add(this.__themeSelect, this.__darkToggle);
 
-      // 2. Main Category TabView (6 canonical widget categories)
+      // Mobile-only (<= 768px) single button that opens the Theme & Appearance Modal
+      this.__themeModal = this._buildThemeModal(initialTheme, initialScheme);
+      this.__mobileThemeBtn = new ville.ui.form.Button(
+        "Theme",
+        isDark ? "MOON" : "SUN",
+        "default"
+      );
+      this.__mobileThemeBtn.setSize("xs");
+      this.__mobileThemeBtn.addClass("ville-wb-mobile-theme-btn");
+      this.__mobileThemeBtn.setAttribute("aria-label", "Theme and appearance settings");
+      this.__mobileThemeBtn.addListener("execute", () => {
+        this._syncThemeControls();
+        this.__themeModal.open();
+      });
+
+      controlsRow.add(desktopControls, this.__mobileThemeBtn);
+      header.add(brandRow, controlsRow);
+
+      // 2. Main Category TabView (7 canonical Qooxdoo-style widget categories)
+      const mainRegion = this.__appShell.getMain();
+      mainRegion.addClass("ville-wb-main");
+
       this.__tabView = new ville.ui.tabview.TabView();
       this.__tabView.setVariant("primary");
+      this.__tabView.setStyles({
+        "max-width": "1200px",
+        margin: "0 auto",
+        width: "100%",
+        "box-sizing": "border-box"
+      });
 
-      this.__tabView.add(
+      for (const tabPage of [
+        this._buildButtonsAndControlsTab(),
         this._buildFormsAndPickersTab(),
         this._buildTableAndDataViewsTab(),
         this._buildTabsMenusAndNavTab(),
         this._buildOverlaysAndIndicatorsTab(),
         this._buildLayoutsAndFieldSetsTab(),
         this._buildTypographyAndLocaleTab()
-      );
+      ]) {
+        this.__tabView.add(tabPage);
+      }
 
       this.__appShell.getMain().add(this.__tabView);
 
@@ -67270,216 +68713,844 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
       }
     },
 
+    _buildThemeModal(initialTheme, initialScheme) {
+      const modal = new ville.ui.overlay.Modal("Theme & Appearance");
+      const stack = new ville.ui.core.Box("div");
+      stack.addClass("ville-wb-theme-modal-stack");
+
+      const intro = new ville.ui.typography.Text(
+        "Preview any of the 7 Chameleon themes and Light/Dark mode live, then close when done."
+      );
+      intro.setStyles({ opacity: "0.78", "font-size": "0.86rem" });
+
+      const themeField = new ville.ui.core.Box("div");
+      themeField.addClass("ville-wb-theme-modal-field");
+      const themeLabel = new ville.ui.typography.Text("Design System Theme");
+      themeLabel.setStyles({ "font-weight": "600", "font-size": "0.86rem" });
+
+      this.__modalThemeSelect = new ville.ui.form.NativeSelect();
+      this.__modalThemeSelect.setItems(villeuiapp.ApplicationWidgetBrowser.THEMES);
+      this.__modalThemeSelect.setValue(initialTheme);
+      this.__modalThemeSelect.addListener("changeValue", (e) => {
+        const vendor = e.getData() || "ville";
+        this.switchTheme(vendor);
+      });
+      themeField.add(themeLabel, this.__modalThemeSelect);
+
+      const schemeField = new ville.ui.core.Box("div");
+      schemeField.addClass("ville-wb-theme-modal-field");
+      const schemeLabel = new ville.ui.typography.Text("Color Scheme");
+      schemeLabel.setStyles({ "font-weight": "600", "font-size": "0.86rem" });
+
+      const schemeRow = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
+      this.__modalLightBtn = new ville.ui.form.Button(
+        "Light",
+        "SUN",
+        initialScheme === "light" ? "filled" : "default"
+      );
+      this.__modalLightBtn.setStyles({ flex: "1 1 0%" });
+      this.__modalLightBtn.addListener("execute", () => {
+        this.switchColorScheme("light");
+      });
+
+      this.__modalDarkBtn = new ville.ui.form.Button(
+        "Dark",
+        "MOON",
+        initialScheme === "dark" ? "filled" : "default"
+      );
+      this.__modalDarkBtn.setStyles({ flex: "1 1 0%" });
+      this.__modalDarkBtn.addListener("execute", () => {
+        this.switchColorScheme("dark");
+      });
+
+      schemeRow.add(this.__modalLightBtn, this.__modalDarkBtn);
+      schemeField.add(schemeLabel, schemeRow);
+
+      const footerRow = new ville.ui.layout.HGroup({
+        gap: "sm",
+        align: "center",
+        justify: "flex-end"
+      });
+      footerRow.setStyles({ "padding-top": "0.25rem" });
+      const doneBtn = new ville.ui.form.Button("Done", null, "filled");
+      doneBtn.addListener("execute", () => modal.close());
+      footerRow.add(doneBtn);
+
+      stack.add(intro, themeField, schemeField, footerRow);
+      modal.add(stack);
+      return modal;
+    },
+
     switchTheme(vendor) {
       const metaMgr = ville.ui.theme.manager.Meta.getInstance();
       metaMgr.setVendorTheme(vendor);
-      this._syncStatusBadge();
+      try {
+        if (typeof window !== "undefined" && window.localStorage) {
+          window.localStorage.setItem(
+            villeuiapp.ApplicationWidgetBrowser.THEME_STORAGE_KEY,
+            vendor
+          );
+        }
+      } catch (_) {}
+      this._syncThemeControls();
     },
 
     switchColorScheme(scheme) {
       const metaMgr = ville.ui.theme.manager.Meta.getInstance();
       metaMgr.setColorScheme(scheme);
-      this._syncStatusBadge();
+      try {
+        if (typeof window !== "undefined" && window.localStorage) {
+          window.localStorage.setItem(
+            villeuiapp.ApplicationWidgetBrowser.SCHEME_STORAGE_KEY,
+            scheme
+          );
+        }
+      } catch (_) {}
+      this._syncThemeControls();
     },
 
-    _syncStatusBadge() {
+    _syncThemeControls() {
       const metaMgr = ville.ui.theme.manager.Meta.getInstance();
+      const vendor = metaMgr.getVendorTheme();
+      const scheme = metaMgr.getColorScheme();
+      const isDark = scheme === "dark";
+
       if (this.__themeStatusBadge) {
-        this.__themeStatusBadge.setLabel(
-          `Theme: ${metaMgr.getVendorTheme()} · ${metaMgr.getColorScheme()}`
-        );
+        this.__themeStatusBadge.setLabel(`Theme: ${vendor} · ${scheme}`);
+      }
+      if (this.__themeSelect && this.__themeSelect.getValue() !== vendor) {
+        this.__themeSelect.setValue(vendor);
+      }
+      if (this.__modalThemeSelect && this.__modalThemeSelect.getValue() !== vendor) {
+        this.__modalThemeSelect.setValue(vendor);
+      }
+      if (this.__darkToggle) {
+        if (Boolean(this.__darkToggle.getValue()) !== isDark) {
+          this.__darkToggle.setValue(isDark);
+        }
+        this.__darkToggle.setLabel(isDark ? "Dark" : "Light");
+        this.__darkToggle.setIcon(isDark ? "MOON" : "SUN");
+      }
+      if (this.__mobileThemeBtn) {
+        this.__mobileThemeBtn.setIcon(isDark ? "MOON" : "SUN");
+      }
+      if (this.__modalLightBtn) {
+        this.__modalLightBtn.setVariant(isDark ? "default" : "filled");
+      }
+      if (this.__modalDarkBtn) {
+        this.__modalDarkBtn.setVariant(isDark ? "filled" : "default");
       }
     },
 
-    _buildFormsAndPickersTab() {
-      const page = new ville.ui.tabview.Page("1. Forms & Pickers");
-      const stack = new ville.ui.layout.VStack({ gap: "md", padding: 16 });
+    _createSectionCard(heading, subtitle) {
+      const card = new ville.ui.core.Paper();
+      card.setStyles({
+        padding: "1.25rem 1.35rem",
+        display: "flex",
+        "flex-direction": "column",
+        gap: "0.85rem"
+      });
+      card.add(new ville.ui.typography.Title(4, heading));
+      if (subtitle) {
+        const sub = new ville.ui.typography.Text(subtitle);
+        sub.setStyles({ opacity: "0.78", "font-size": "0.88rem" });
+        card.add(sub);
+      }
+      return card;
+    },
 
-      const btnRow = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
-      btnRow.add(
-        new ville.ui.form.Button("Filled Button", { variant: "filled" }),
-        new ville.ui.form.Button("Default Button", { variant: "default" }),
-        new ville.ui.form.Button("Subtle Button", { variant: "subtle" }),
-        new ville.ui.form.ToggleButton("Toggle Button", null, true)
+    // =========================================================================
+    // TAB 1: Buttons, Menus & Controls
+    // =========================================================================
+    _buildButtonsAndControlsTab() {
+      const page = new ville.ui.tabview.Page("1. Buttons & Menus");
+      const stack = new ville.ui.layout.VStack({ gap: "md", padding: 12 });
+
+      const statusText = new ville.ui.typography.Text("Last action: Ready");
+
+      // Card 1: Button Variants
+      const variantsCard = this._createSectionCard(
+        "Semantic <button> Variants",
+        "Native HTML5 buttons styled purely via CSS custom properties across all 7 themes."
       );
+      const btnRow = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
+      btnRow.setStyles({ "flex-wrap": "wrap" });
 
+      const filledBtn = new ville.ui.form.Button("Filled", null, "filled");
+      filledBtn.addListener("execute", () => statusText.setText("Last action: Clicked Filled Button"));
+
+      const defaultBtn = new ville.ui.form.Button("Default", null, "default");
+      defaultBtn.addListener("execute", () => statusText.setText("Last action: Clicked Default Button"));
+
+      const subtleBtn = new ville.ui.form.Button("Subtle", null, "subtle");
+      subtleBtn.addListener("execute", () => statusText.setText("Last action: Clicked Subtle Button"));
+
+      const outlineBtn = new ville.ui.form.Button("Outline", null, "outline");
+      outlineBtn.addListener("execute", () => statusText.setText("Last action: Clicked Outline Button"));
+
+      const disabledBtn = new ville.ui.form.Button("Disabled", null, "default");
+      disabledBtn.setEnabled(false);
+
+      btnRow.add(filledBtn, defaultBtn, subtleBtn, outlineBtn, disabledBtn);
+      variantsCard.add(btnRow, statusText);
+
+      // Card 2: Toggle, Repeat & Popover MenuButton (with Multi-Level Submenus)
+      const interactiveCard = this._createSectionCard(
+        "ToggleButton, RepeatButton & Popover MenuButton (with Submenus)",
+        "MenuButton opens a native #top-layer Popover Menu with nested submenus (hover or press → / ←)."
+      );
+      const ctrlRow = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
+      ctrlRow.setStyles({ "flex-wrap": "wrap" });
+
+      const toggleBtn = new ville.ui.form.ToggleButton("Toggle: ON", null, true);
+      toggleBtn.addListener("changeValue", (e) => {
+        const on = Boolean(e.getData());
+        toggleBtn.setLabel(on ? "Toggle: ON" : "Toggle: OFF");
+        statusText.setText(`Last action: ToggleButton is ${on ? "ON" : "OFF"}`);
+      });
+
+      let repeatCount = 0;
+      const repeatBtn = new ville.ui.form.RepeatButton("Hold / Click (0)");
+      repeatBtn.addListener("execute", () => {
+        repeatCount += 1;
+        repeatBtn.setLabel(`Hold / Click (${repeatCount})`);
+      });
+
+      const menu = new ville.ui.menu.Menu();
+      const miNew = new ville.ui.menu.Button("New Workspace");
+      miNew.addListener("execute", () => statusText.setText("Last action: Menu -> New Workspace"));
+
+      // Level 3 Submenu: Parquet Compression
+      const parquetSubMenu = new ville.ui.menu.Menu();
+      const miSnappy = new ville.ui.menu.Button("Snappy (Fast)");
+      miSnappy.addListener("execute", () =>
+        statusText.setText("Last action: Menu -> Export As -> Parquet -> Snappy")
+      );
+      const miZstd = new ville.ui.menu.Button("Zstd (Compact)");
+      miZstd.addListener("execute", () =>
+        statusText.setText("Last action: Menu -> Export As -> Parquet -> Zstd")
+      );
+      parquetSubMenu.add(miSnappy, miZstd);
+
+      // Level 2 Submenu: Export As
+      const exportSubMenu = new ville.ui.menu.Menu();
+      const miJson = new ville.ui.menu.Button("JSON (.json)");
+      miJson.addListener("execute", () =>
+        statusText.setText("Last action: Menu -> Export As -> JSON")
+      );
+      const miCsv = new ville.ui.menu.Button("CSV (.csv)");
+      miCsv.addListener("execute", () =>
+        statusText.setText("Last action: Menu -> Export As -> CSV")
+      );
+      const miParquet = new ville.ui.menu.Button("Parquet (.parquet)", null, null, parquetSubMenu);
+      exportSubMenu.add(miJson, miCsv, new ville.ui.menu.Separator(), miParquet);
+      const miExport = new ville.ui.menu.Button("Export As", null, null, exportSubMenu);
+
+      // Level 2 Submenu: Quick Theme Switch
+      const themeSubMenu = new ville.ui.menu.Menu();
+      for (const [label, vendor] of [
+        ["Ville Green", "ville"],
+        ["Fluent 2", "fluent"],
+        ["Carbon v11", "carbon"],
+        ["shadcn/ui", "shadcn"]
+      ]) {
+        const miTheme = new ville.ui.menu.Button(label);
+        miTheme.addListener("execute", () => {
+          this.switchTheme(vendor);
+          if (this.__themeSelect) this.__themeSelect.setValue(vendor);
+          statusText.setText(`Last action: Menu -> Switch Theme -> ${label}`);
+        });
+        themeSubMenu.add(miTheme);
+      }
+      const miThemes = new ville.ui.menu.Button("Switch Theme", null, null, themeSubMenu);
+
+      const miCheck = new ville.ui.menu.CheckBox("Auto-Save Changes");
+      miCheck.setValue(true);
+      miCheck.addListener("changeValue", (e) =>
+        statusText.setText(`Last action: Auto-Save = ${Boolean(e.getData())}`)
+      );
+      menu.add(miNew, miExport, miThemes, new ville.ui.menu.Separator(), miCheck);
+
+      const menuBtn = new ville.ui.form.MenuButton("Actions Menu", null, menu);
+
+      ctrlRow.add(toggleBtn, repeatBtn, menuBtn, menu);
+      interactiveCard.add(ctrlRow);
+
+      // Card 3: Tags
+      const tagsCard = this._createSectionCard("Tags & Status Pills");
+      const tagRow = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
+      tagRow.setStyles({ "flex-wrap": "wrap" });
+      tagRow.add(
+        new ville.ui.form.Tag("Guadalupe v1.0"),
+        new ville.ui.form.Tag("ES2025 Pure JS"),
+        new ville.ui.form.Tag("Popover API"),
+        new ville.ui.form.Tag("7 Themes")
+      );
+      tagsCard.add(tagRow);
+
+      stack.add(variantsCard, interactiveCard, tagsCard);
+      page.add(stack);
+      return page;
+    },
+
+    // =========================================================================
+    // TAB 2: Forms & Pickers
+    // =========================================================================
+    _buildFormsAndPickersTab() {
+      const page = new ville.ui.tabview.Page("2. Forms & Pickers");
+      const stack = new ville.ui.layout.VStack({ gap: "md", padding: 12 });
+
+      // Card 1: Text & Secret Inputs
+      const textCard = this._createSectionCard(
+        "TextField, PasswordField, TextArea & PinInput"
+      );
       const txtField = new ville.ui.form.TextField("Guadalupe Mountains");
+      txtField.setPlaceholder("Enter mountain range...");
+
       const passField = new ville.ui.form.PasswordField("secret-8751");
       const passGroup = new ville.ui.form.InputGroup(passField, {
         variant: "primary",
         showPasswordToggle: true
       });
+
+      const textArea = new ville.ui.form.TextArea(
+        "Trans-Pecos highlands above 7,500 ft elevation in West Texas."
+      );
       const pinInput = new ville.ui.form.PinInput(6);
       pinInput.setValue("875100");
 
+      textCard.add(txtField, passGroup, textArea, pinInput);
+
+      // Card 1B: Popover DateField & Standalone DateChooser Calendar
+      const calendarCard = this._createSectionCard(
+        "DateField (Popover Calendar) & Standalone DateChooser",
+        "Themed Intl-powered calendar widget used both in DateField's #top-layer popover and standalone."
+      );
+      const calRow = new ville.ui.core.Box("div");
+      calRow.addClass("ville-wb-calendar-grid");
+
+      const dateFieldCol = new ville.ui.layout.VStack({ gap: "xs" });
+      dateFieldCol.addClass("ville-wb-calendar-field-col");
+      const dateFieldReadout = new ville.ui.typography.Text(
+        "DateField value: 2026-12-09"
+      );
+      const dateField = new ville.ui.form.DateField("2026-12-09");
+      dateField.addListener("changeValue", (e) => {
+        dateFieldReadout.setText(`DateField value: ${e.getData() || "(empty)"}`);
+      });
+      dateFieldCol.add(
+        new ville.ui.typography.Text("DateField (click calendar icon or press ↓)"),
+        dateField,
+        dateFieldReadout
+      );
+
+      const standaloneCol = new ville.ui.layout.VStack({ gap: "xs" });
+      standaloneCol.addClass("ville-wb-calendar-standalone-col");
+      const chooserReadout = new ville.ui.typography.Text(
+        "Standalone DateChooser: 2026-12-09"
+      );
+      const dateChooser = new ville.ui.control.DateChooser("2026-12-09");
+      dateChooser.addListener("changeValue", (e) => {
+        const dt = e.getData();
+        const formatted = dt instanceof Date ? dateField.formatIsoDate(dt) : "(none)";
+        chooserReadout.setText(`Standalone DateChooser: ${formatted}`);
+      });
+      standaloneCol.add(dateChooser, chooserReadout);
+
+      calRow.add(dateFieldCol, standaloneCol);
+      calendarCard.add(calRow);
+
+      // Card 2: SelectBox, ComboBox & CheckedSelectBox
+      const pickersCard = this._createSectionCard(
+        "SelectBox, ComboBox & CheckedSelectBox",
+        "Popover-anchored dropdowns with keyboard navigation and clean semantic HTML."
+      );
+      const pickerReadout = new ville.ui.typography.Text("Selected Peak: Guadalupe Peak");
+
+      const selectBox = new ville.ui.form.SelectBox(
+        [
+          { label: "Guadalupe Peak (8,751 ft)", value: "guadalupe" },
+          { label: "Mount Livermore (8,378 ft)", value: "livermore" },
+          { label: "Emory Peak (7,825 ft)", value: "emory" },
+          { label: "Chinati Peak (7,728 ft)", value: "chinati" },
+          { label: "Eagle Peak (7,484 ft)", value: "eagle" }
+        ],
+        "guadalupe"
+      );
+      selectBox.addListener("changeValue", (e) => {
+        pickerReadout.setText(`Selected Peak: ${e.getData() || "none"}`);
+      });
+
+      const comboBox = new ville.ui.form.ComboBox(
+        ["Alpine", "Marfa", "Fort Davis", "Van Horn", "Terlingua", "El Paso"],
+        "Fort Davis"
+      );
+      comboBox.setPlaceholder("Type or pick a West Texas town...");
+
+      const checkedSelect = new ville.ui.form.CheckedSelectBox();
+      if (typeof checkedSelect.setItems === "function") {
+        checkedSelect.setItems([
+          { label: "Hiking", value: "hiking" },
+          { label: "Dark Skies", value: "dark-skies" },
+          { label: "Backcountry Camping", value: "camping" },
+          { label: "Geology", value: "geology" }
+        ]);
+      }
+
+      pickersCard.add(selectBox, comboBox, checkedSelect, pickerReadout);
+
+      // Card 3: RadioButtonGroup, CheckBox, Switch, Slider & Spinner
+      const togglesCard = this._createSectionCard(
+        "RadioButtonGroup, CheckBox, Switch, Slider & Spinner"
+      );
+
+      const radioGroup = new ville.ui.form.RadioButtonGroup(
+        new ville.ui.layout.HBox(16)
+      );
+      const r1 = new ville.ui.form.RadioButton("Day Hike");
+      r1.setValue(true);
+      const r2 = new ville.ui.form.RadioButton("Overnight");
+      const r3 = new ville.ui.form.RadioButton("Multi-Day");
+      radioGroup.add(r1, r2, r3);
+
       const togglesRow = new ville.ui.layout.HGroup({ gap: "md", align: "center" });
+      togglesRow.setStyles({ "flex-wrap": "wrap" });
       togglesRow.add(
         new ville.ui.form.CheckBox("Sky Island (> 7,500 ft)"),
         new ville.ui.form.Switch("Public Park Access")
       );
 
+      const sliderLabel = new ville.ui.typography.Text("Elevation Filter: 75%");
       const slider = new ville.ui.form.Slider();
       slider.set({ minimum: 0, maximum: 100, value: 75 });
+      slider.addListener("changeValue", (e) => {
+        sliderLabel.setText(`Elevation Filter: ${e.getData()}%`);
+      });
+
       const spinner = new ville.ui.form.Spinner(0, 50, 100);
 
-      const checkedSelect = new ville.ui.form.CheckedSelectBox();
-      const tag = new ville.ui.form.Tag("Guadalupe v1.0 LTS");
+      togglesCard.add(radioGroup, togglesRow, sliderLabel, slider, spinner);
 
-      stack.add(
-        new ville.ui.typography.Title(3, "Buttons, Inputs, PinInput, Toggles & Pickers"),
-        btnRow,
-        txtField,
-        passGroup,
-        pinInput,
-        togglesRow,
-        slider,
-        spinner,
-        checkedSelect,
-        tag
-      );
+      stack.add(textCard, calendarCard, pickersCard, togglesCard);
       page.add(stack);
       return page;
     },
 
+    // =========================================================================
+    // TAB 3: Table, Tree & Data Views
+    // =========================================================================
     _buildTableAndDataViewsTab() {
-      const page = new ville.ui.tabview.Page("2. Table, Tree & List");
-      const stack = new ville.ui.layout.VStack({ gap: "md", padding: 16 });
+      const page = new ville.ui.tabview.Page("3. Table & Tree");
+      const stack = new ville.ui.layout.VStack({ gap: "md", padding: 12 });
+
+      // Card 1: Extensible Table
+      const tableCard = this._createSectionCard(
+        "Extensible Data Table (ICellRenderer & Sortable Columns)",
+        "Click column headers to sort; boolean column renders with cellrenderer.Boolean."
+      );
 
       const model = new ville.ui.table.model.Simple();
-      model.setColumns(["Range", "Peak", "Elevation (ft)", "Public Park"], ["range", "peak", "elev", "public"]);
+      model.setColumns(
+        ["Range", "Highest Peak", "Elevation (ft)", "County", "Public Park"],
+        ["range", "peak", "elev", "county", "public"]
+      );
       model.setData([
-        ["Guadalupe Mountains", "Guadalupe Peak", 8751, true],
-        ["Davis Mountains", "Mount Livermore", 8378, true],
-        ["Chisos Mountains", "Emory Peak", 7825, true],
-        ["Chinati Mountains", "Chinati Peak", 7728, false]
+        ["Guadalupe Mountains", "Guadalupe Peak", 8751, "Culberson", true],
+        ["Davis Mountains", "Mount Livermore", 8378, "Jeff Davis", true],
+        ["Chisos Mountains", "Emory Peak", 7825, "Brewster", true],
+        ["Chinati Mountains", "Chinati Peak", 7728, "Presidio", false],
+        ["Eagle Mountains", "Eagle Peak", 7484, "Hudspeth", false],
+        ["Franklin Mountains", "North Franklin Peak", 7192, "El Paso", true]
       ]);
 
       const table = new ville.ui.table.Table(model);
       table.getTableColumnModel().setDataCellRenderer(
-        3,
+        4,
         new ville.ui.table.cellrenderer.Boolean()
       );
+      tableCard.add(table);
+
+      // Card 2: Hierarchical Tree with Expand/Collapse controls
+      const treeCard = this._createSectionCard(
+        "Hierarchical Tree (TreeFolder & TreeFile)",
+        "Native keyboard navigation with programmatic expandAll() and selection events."
+      );
+      const treeStatus = new ville.ui.typography.Text("Selected node: (none)");
 
       const tree = new ville.ui.tree.Tree();
-      const rootFolder = new ville.ui.tree.TreeFolder("Trans-Pecos Ranges (30)");
+      const rootFolder = new ville.ui.tree.TreeFolder("Trans-Pecos Ranges");
       rootFolder.setOpen(true);
-      rootFolder.add(
+
+      const skyIslands = new ville.ui.tree.TreeFolder("Sky Islands (> 7,500 ft)");
+      skyIslands.setOpen(true);
+      skyIslands.add(
         new ville.ui.tree.TreeFile("Guadalupe Mountains (8,751 ft)"),
         new ville.ui.tree.TreeFile("Davis Mountains (8,378 ft)"),
-        new ville.ui.tree.TreeFile("Chisos Mountains (7,825 ft)")
+        new ville.ui.tree.TreeFile("Chisos Mountains (7,825 ft)"),
+        new ville.ui.tree.TreeFile("Chinati Mountains (7,728 ft)")
       );
+
+      const desertRanges = new ville.ui.tree.TreeFolder("Desert Ranges");
+      desertRanges.setOpen(false);
+      desertRanges.add(
+        new ville.ui.tree.TreeFile("Eagle Mountains (7,484 ft)"),
+        new ville.ui.tree.TreeFile("Franklin Mountains (7,192 ft)"),
+        new ville.ui.tree.TreeFile("Hueco Mountains (6,767 ft)")
+      );
+
+      rootFolder.add(skyIslands, desertRanges);
       tree.setRoot(rootFolder);
 
-      stack.add(
-        new ville.ui.typography.Title(3, "Extensible Table (ICellRenderer) & Hierarchical Tree"),
-        table,
-        tree
-      );
+      tree.addListener("changeSelection", (e) => {
+        const sel = e.getData() || [];
+        const first = sel[0];
+        if (first && typeof first.getLabel === "function") {
+          treeStatus.setText(`Selected node: ${first.getLabel()}`);
+        }
+      });
+
+      const treeActions = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
+      const btnExpand = new ville.ui.form.Button("Expand All", null, "default");
+      btnExpand.setSize("xs");
+      btnExpand.addListener("execute", () => tree.expandAll());
+      const btnCollapse = new ville.ui.form.Button("Collapse Subfolders", null, "subtle");
+      btnCollapse.setSize("xs");
+      btnCollapse.addListener("execute", () => {
+        skyIslands.setOpen(false);
+        desertRanges.setOpen(false);
+      });
+      treeActions.add(btnExpand, btnCollapse);
+
+      treeCard.add(treeActions, tree, treeStatus);
+
+      stack.add(tableCard, treeCard);
       page.add(stack);
       return page;
     },
 
+    // =========================================================================
+    // TAB 4: Navigation & Disclosures
+    // =========================================================================
     _buildTabsMenusAndNavTab() {
-      const page = new ville.ui.tabview.Page("3. Navigation & Accordion");
-      const stack = new ville.ui.layout.VStack({ gap: "md", padding: 16 });
+      const page = new ville.ui.tabview.Page("4. Navigation & Accordion");
+      const stack = new ville.ui.layout.VStack({ gap: "md", padding: 12 });
 
+      // Card 1: Breadcrumbs, NavLink & Burger
+      const navCard = this._createSectionCard(
+        "Breadcrumbs, NavLink & Burger",
+        "Semantic <nav> and <a> navigation primitives."
+      );
       const crumbs = new ville.ui.navigation.Breadcrumbs([
         { label: "Ville UI", href: "#" },
         { label: "Widget Browser", href: "#wb" },
         { label: "Navigation & Disclosures", active: true }
       ]);
 
-      const accordion = new ville.ui.disclosure.Accordion({ multiple: false, variant: "splitted" });
-      const d1 = new ville.ui.disclosure.Disclosure("1. Zero-qx.* ~15 KB Kernel");
-      d1.add(new ville.ui.typography.Text("Supports strict-mode this.base(arguments), private __field isolation, and dual-syntax ES2025 classes."));
-      const d2 = new ville.ui.disclosure.Disclosure("2. 7-Theme Chameleon CSS Foundry");
-      d2.add(new ville.ui.typography.Text("Hot-swaps live across ville, fluent, carbon, mui, mantine, obsidian, and shadcn."));
-      accordion.add(d1, d2);
+      const navStatus = new ville.ui.typography.Text("Active NavLink: Overview");
+      const navStack = new ville.ui.layout.VStack({ gap: "xs" });
+      const nl1 = new ville.ui.navigation.NavLink("Overview", "#overview");
+      const nl2 = new ville.ui.navigation.NavLink("Components & Themes", "#components");
+      const nl3 = new ville.ui.navigation.NavLink("Qooxdoo v7 Migration", "#migration");
+      [nl1, nl2, nl3].forEach((nl) => {
+        nl.addListener("click", () => {
+          navStatus.setText(`Active NavLink: ${nl.getLabel()}`);
+        });
+      });
+      navStack.add(nl1, nl2, nl3);
 
-      stack.add(
-        new ville.ui.typography.Title(3, "Breadcrumbs & Native HTML5 <details> Accordion"),
-        crumbs,
-        accordion
+      const burgerRow = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
+      const burger = new ville.ui.navigation.Burger();
+      burgerRow.add(burger, new ville.ui.typography.Text("Interactive Burger menu icon"));
+
+      navCard.add(crumbs, navStack, navStatus, burgerRow);
+
+      // Card 2: Native <details> Accordion
+      const accCard = this._createSectionCard(
+        "Native HTML5 <details> Accordion",
+        "Built on native <details>/<summary> for zero-JS keyboard accessibility."
       );
+      const accordion = new ville.ui.disclosure.Accordion("splitted", false);
+      const d1 = new ville.ui.disclosure.Disclosure("1. Pure ES2025 Kernel (ville-kernel.js)");
+      d1.add(
+        new ville.ui.typography.Text(
+          "Supports strict-mode this.base(arguments), private __field isolation, single-value binding, and dual-syntax ES2025 classes."
+        )
+      );
+      const d2 = new ville.ui.disclosure.Disclosure("2. 7-Theme Chameleon CSS Foundry");
+      d2.add(
+        new ville.ui.typography.Text(
+          "Hot-swaps live across ville, fluent, carbon, mui, mantine, obsidian, and shadcn without recompiling."
+        )
+      );
+      const d3 = new ville.ui.disclosure.Disclosure("3. Native Popover API & <dialog> Top-Layer");
+      d3.add(
+        new ville.ui.typography.Text(
+          "Menus, Popups, ToolTips, Modals, Drawers, and Toasts render in the browser's #top-layer with zero z-index conflicts."
+        )
+      );
+      accordion.add(d1, d2, d3);
+      accCard.add(accordion);
+
+      stack.add(navCard, accCard);
       page.add(stack);
       return page;
     },
 
+    // =========================================================================
+    // TAB 5: Overlays, Dialogs, Toasts & Indicators
+    // =========================================================================
     _buildOverlaysAndIndicatorsTab() {
-      const page = new ville.ui.tabview.Page("4. Overlays & Indicators");
-      const stack = new ville.ui.layout.VStack({ gap: "md", padding: 16 });
+      const page = new ville.ui.tabview.Page("5. Overlays & Toasts");
+      const stack = new ville.ui.layout.VStack({ gap: "md", padding: 12 });
 
-      const progress = new ville.ui.indicator.ProgressBar();
-      progress.setValue(88);
-
-      const meter = new ville.ui.indicator.Meter();
-      meter.setValue(94);
+      // Card 1: Modal, Drawer & Window
+      const dialogCard = this._createSectionCard(
+        "Top-Layer <dialog> Modal, Slide-Out Drawer & Window",
+        "Native focus trapping, Escape dismissal, and ::backdrop styling."
+      );
 
       this.__sampleModal = new ville.ui.overlay.Modal("Native HTML5 <dialog> Modal");
       this.__sampleModal.add(
-        new ville.ui.typography.Text("Rendered in the browser's #top-layer with zero z-index collisions.")
+        new ville.ui.typography.Text(
+          "Rendered in the browser's #top-layer with zero z-index collisions. Press Escape or click outside to close."
+        )
       );
 
-      const openModalBtn = new ville.ui.form.Button("Open <dialog> Modal", { variant: "filled" });
+      this.__sampleDrawer = new ville.ui.overlay.Drawer("Slide-Out Inspector Drawer", "right");
+      this.__sampleDrawer.setSubtitle("Extends Modal with edge placement & sticky footer");
+      this.__sampleDrawer.add(
+        new ville.ui.typography.Text(
+          "Drawers slide smoothly from right, left, top, or bottom using native <dialog> and CSS @starting-style."
+        )
+      );
+      const closeDrawerBtn = new ville.ui.form.Button("Close Drawer", null, "filled");
+      closeDrawerBtn.addListener("execute", () => this.__sampleDrawer.close());
+      this.__sampleDrawer.addFooter(closeDrawerBtn);
+
+      this.__sampleWindow = new ville.ui.overlay.Window("Floating Tool Window");
+      this.__sampleWindow.addClass("ville-wb-window");
+      this.__sampleWindow.add(
+        new ville.ui.typography.Text("Classic Qooxdoo-style Window built on semantic HTML5.")
+      );
+
+      const overlayBtns = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
+      overlayBtns.setStyles({ "flex-wrap": "wrap" });
+
+      const openModalBtn = new ville.ui.form.Button("Open Modal", null, "filled");
       openModalBtn.addListener("execute", () => this.__sampleModal.open());
 
-      stack.add(
-        new ville.ui.typography.Title(3, "ProgressBar, Meter & #top-layer <dialog> Modal"),
-        progress,
-        meter,
-        openModalBtn,
-        this.__sampleModal
+      const openDrawerBtn = new ville.ui.form.Button("Open Right Drawer", null, "default");
+      openDrawerBtn.addListener("execute", () => this.__sampleDrawer.open());
+
+      const openWinBtn = new ville.ui.form.Button("Open Window", null, "outline");
+      openWinBtn.addListener("execute", () => {
+        this.__sampleWindow.open();
+        this.__sampleWindow.center();
+      });
+
+      overlayBtns.add(openModalBtn, openDrawerBtn, openWinBtn);
+      dialogCard.add(overlayBtns);
+
+      // Card 2: Top-Layer Toast Notifications
+      const toastCard = this._createSectionCard(
+        "Popover API Toast Notifications (ville.ui.overlay.Notification)",
+        "Stacked #top-layer toasts that fan out and pause countdowns on hover."
       );
+      const toastBtns = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
+      toastBtns.setStyles({ "flex-wrap": "wrap" });
+
+      const tSuccess = new ville.ui.form.Button("Success Toast", null, "filled");
+      tSuccess.addListener("execute", () => {
+        ville.ui.overlay.Notification.success("Saved Successfully", "All 7 themes are active.");
+      });
+      const tInfo = new ville.ui.form.Button("Info Toast", null, "default");
+      tInfo.addListener("execute", () => {
+        ville.ui.overlay.Notification.info("Guadalupe v1", "Hover any toast stack to expand.");
+      });
+      const tWarn = new ville.ui.form.Button("Warning Toast", null, "subtle");
+      tWarn.addListener("execute", () => {
+        ville.ui.overlay.Notification.warning("Weather Advisory", "High winds on Guadalupe Peak.");
+      });
+      const tDanger = new ville.ui.form.Button("Danger Toast", null, "outline");
+      tDanger.addListener("execute", () => {
+        ville.ui.overlay.Notification.danger("Connection Lost", "Retrying WebTransport channel...");
+      });
+
+      toastBtns.add(tSuccess, tInfo, tWarn, tDanger);
+      toastCard.add(toastBtns);
+
+      // Card 3: ProgressBar & Meter
+      const indCard = this._createSectionCard("ProgressBar & Semantic <meter>");
+      const progress = new ville.ui.indicator.ProgressBar();
+      progress.setValue(75);
+      const meter = new ville.ui.indicator.Meter();
+      meter.setValue(92);
+
+      const progBtns = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
+      const decBtn = new ville.ui.form.Button("-15%", null, "default");
+      decBtn.setSize("xs");
+      decBtn.addListener("execute", () => {
+        progress.setValue(Math.max(0, (progress.getValue() || 0) - 15));
+      });
+      const incBtn = new ville.ui.form.Button("+15%", null, "filled");
+      incBtn.setSize("xs");
+      incBtn.addListener("execute", () => {
+        progress.setValue(Math.min(100, (progress.getValue() || 0) + 15));
+      });
+      progBtns.add(decBtn, incBtn);
+
+      indCard.add(progress, progBtns, meter);
+
+      stack.add(dialogCard, toastCard, indCard);
       page.add(stack);
       return page;
     },
 
+    // =========================================================================
+    // TAB 6: Layouts, SplitPane & FieldSets
+    // =========================================================================
     _buildLayoutsAndFieldSetsTab() {
-      const page = new ville.ui.tabview.Page("5. Layouts & FieldSets");
-      const stack = new ville.ui.layout.VStack({ gap: "md", padding: 16 });
+      const page = new ville.ui.tabview.Page("6. Layouts & SplitPane");
+      const stack = new ville.ui.layout.VStack({ gap: "md", padding: 12 });
 
+      // Card 1: CheckGroupBox FieldSet
+      const fsCard = this._createSectionCard(
+        "Native <fieldset> CheckGroupBox",
+        "Unchecking the legend checkbox automatically disables child controls."
+      );
       const checkGroupBox = new ville.ui.form.FieldSet("Enable Telemetry Channels", "checkbox");
       checkGroupBox.setValue(true);
       checkGroupBox.add(
-        new ville.ui.typography.Text("CheckGroupBox legendMode controls child enabled state via native <fieldset>.")
+        new ville.ui.form.TextField("wss://telemetry.westtexas.example/stream"),
+        new ville.ui.form.CheckBox("Include Barometric Pressure")
       );
+      fsCard.add(checkGroupBox);
 
-      const grid = new ville.ui.layout.SimpleGrid({ cols: 3 });
-      grid.add(
-        new ville.ui.core.Paper(),
-        new ville.ui.core.Paper(),
-        new ville.ui.core.Paper()
+      // Card 2: Interactive Horizontal SplitPane
+      const splitCard = this._createSectionCard(
+        "Draggable SplitPane (ville.ui.splitpane.Pane)",
+        "Drag the center handle to resize panes dynamically."
       );
+      const splitPane = new ville.ui.splitpane.Pane("horizontal");
+      splitPane.setStyles({
+        height: "150px",
+        border: "1px solid var(--ville-border-color, #e4e4e7)",
+        "border-radius": "8px",
+        overflow: "hidden"
+      });
+      const leftPane = new ville.ui.core.Paper();
+      leftPane.setStyles({ padding: "1rem" });
+      leftPane.add(
+        new ville.ui.typography.Title(4, "Left Pane (Flex 1)"),
+        new ville.ui.typography.Text("Navigation or master list region.")
+      );
+      const rightPane = new ville.ui.core.Paper();
+      rightPane.setStyles({ padding: "1rem" });
+      rightPane.add(
+        new ville.ui.typography.Title(4, "Right Pane (Flex 2)"),
+        new ville.ui.typography.Text("Detail inspector or live workspace canvas.")
+      );
+      splitPane.add(leftPane, 1);
+      splitPane.add(rightPane, 2);
+      splitCard.add(splitPane);
 
-      stack.add(
-        new ville.ui.typography.Title(3, "CheckGroupBox FieldSet & Standards-Backed QxLayout Grid"),
-        checkGroupBox,
-        grid
+      // Card 3: Responsive SimpleGrid
+      const gridCard = this._createSectionCard(
+        "Responsive CSS SimpleGrid (3 Columns)"
       );
+      const grid = new ville.ui.layout.SimpleGrid();
+      grid.setStyles({
+        display: "grid",
+        "grid-template-columns": "repeat(auto-fit, minmax(220px, 1fr))",
+        gap: "1rem"
+      });
+      const cards = [
+        ["Hueco (v0.1)", "Core OOP Kernel & Semantic HTML5 Vessels"],
+        ["Chinati (v0.4)", "7-Theme Chameleon CSS Foundry"],
+        ["Guadalupe (v1.0)", "236 Classes, 33 Kernel Primitives & SSR"]
+      ];
+      for (const [heading, desc] of cards) {
+        const p = new ville.ui.core.Paper();
+        p.setStyles({ padding: "1rem" });
+        p.add(
+          new ville.ui.typography.Title(4, heading),
+          new ville.ui.typography.Text(desc)
+        );
+        grid.add(p);
+      }
+      gridCard.add(grid);
+
+      stack.add(fsCard, splitCard, gridCard);
       page.add(stack);
       return page;
     },
 
+    // =========================================================================
+    // TAB 7: Typography & Live Intl Localization
+    // =========================================================================
     _buildTypographyAndLocaleTab() {
-      const page = new ville.ui.tabview.Page("6. Typography & Intl Locale");
-      const stack = new ville.ui.layout.VStack({ gap: "md", padding: 16 });
+      const page = new ville.ui.tabview.Page("7. Typography & Locale");
+      const stack = new ville.ui.layout.VStack({ gap: "md", padding: 12 });
+
+      // Card 1: Live Intl Localization Manager
+      const locCard = this._createSectionCard(
+        "Zero-CLDR Intl Localization (ville.locale.Manager)",
+        "Click a locale button to live-translate formatted strings."
+      );
 
       const locMgr = ville.locale.Manager.getInstance();
       locMgr.addTranslation("de", {
-        "Summit Elevation: %1 ft": "Gipfelhöhe: %1 Fuß"
+        "Summit Elevation: %1 ft": "Gipfelhöhe: %1 Fuß",
+        "Welcome to the Widget Browser": "Willkommen im Widget-Browser"
       });
       locMgr.addTranslation("es", {
-        "Summit Elevation: %1 ft": "Elevación de la cumbre: %1 pies"
+        "Summit Elevation: %1 ft": "Elevación de la cumbre: %1 pies",
+        "Welcome to the Widget Browser": "Bienvenido al Explorador de Widgets"
       });
 
+      const headline = new ville.ui.typography.Title(
+        3,
+        locMgr.tr("Welcome to the Widget Browser")
+      );
       const translatedText = new ville.ui.typography.Text(
         locMgr.tr("Summit Elevation: %1 ft", "8,751")
       );
 
-      stack.add(
-        new ville.ui.typography.Title(2, "Guadalupe Peak — 8,751 ft"),
-        translatedText
+      const updateTranslations = () => {
+        headline.setText(locMgr.tr("Welcome to the Widget Browser"));
+        translatedText.setText(locMgr.tr("Summit Elevation: %1 ft", "8,751"));
+      };
+
+      const localeBtns = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
+      for (const [code, label] of [
+        ["en", "English (en)"],
+        ["es", "Español (es)"],
+        ["de", "Deutsch (de)"]
+      ]) {
+        const b = new ville.ui.form.Button(label, null, "default");
+        b.setSize("xs");
+        b.addListener("execute", () => {
+          locMgr.setLocale(code);
+          updateTranslations();
+        });
+        localeBtns.add(b);
+      }
+
+      locCard.add(localeBtns, headline, translatedText);
+
+      // Card 2: Heading Scale
+      const typeCard = this._createSectionCard("Semantic Heading & Text Scale");
+      typeCard.add(
+        new ville.ui.typography.Title(1, "Heading 1 — Guadalupe Peak"),
+        new ville.ui.typography.Title(2, "Heading 2 — Davis Mountains"),
+        new ville.ui.typography.Title(3, "Heading 3 — Chisos Basin"),
+        new ville.ui.typography.Title(4, "Heading 4 — Chinati Foothills"),
+        new ville.ui.typography.Text(
+          "Body text adapts automatically across all 7 themes and Light/Dark color schemes."
+        )
       );
+
+      stack.add(locCard, typeCard);
       page.add(stack);
       return page;
     },
