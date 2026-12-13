@@ -57,7 +57,7 @@ qx.Class.define("villeuiapp.pages.settings.Appearance", {
 
     segmentedBar.add(btnLight, btnDark, btnSystem);
 
-    // Theme Selector (Ville Default + Microsoft Fluent 2)
+    // Theme Selector (Ville Default, Microsoft Fluent 2, and Clean variants)
     const vendorTitle = new ville.ui.typography.Title(
       4,
       "Ville UI CSS Theme Engine"
@@ -68,7 +68,7 @@ qx.Class.define("villeuiapp.pages.settings.Appearance", {
       margin: "1rem 0 0"
     });
     const vendorSub = new ville.ui.typography.Text(
-      "Switch live between Ville Default and Microsoft Fluent 2 (saved to localStorage)"
+      "Switch live between Ville Default, Microsoft Fluent 2, and Clean (saved to localStorage)"
     );
     vendorSub.setStyles({
       color: "var(--wtx-text-secondary)",
@@ -86,12 +86,25 @@ qx.Class.define("villeuiapp.pages.settings.Appearance", {
           {
             label: "Microsoft Fluent 2",
             value: "fluent"
+          },
+          {
+            label: "Clean - Default (Semantic UI)",
+            value: "clean"
+          },
+          {
+            label: "Clean - Classic (Semantic UI)",
+            value: "clean-classic"
+          },
+          {
+            label: "Clean - Raised (Semantic UI)",
+            value: "clean-raised"
           }
         ]
       }
     ]);
+    const availableVendors = ["ville", "fluent", "clean", "clean-classic", "clean-raised"];
     const savedVendor = store.getVendorTheme();
-    vendorSelect.setValue(savedVendor === "fluent" ? "fluent" : "ville");
+    vendorSelect.setValue(availableVendors.includes(savedVendor) ? savedVendor : "ville");
     vendorSelect.addListener("changeValue", (e) => {
       const val = e.getData();
       if (val) {

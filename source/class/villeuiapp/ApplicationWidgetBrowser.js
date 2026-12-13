@@ -19,7 +19,10 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
       { label: "Material UI", value: "mui" },
       { label: "Mantine", value: "mantine" },
       { label: "Obsidian", value: "obsidian" },
-      { label: "shadcn/ui", value: "shadcn" }
+      { label: "shadcn/ui", value: "shadcn" },
+      { label: "Clean - Default", value: "clean" },
+      { label: "Clean - Raised", value: "clean-raised" },
+      { label: "Clean - Classic", value: "clean-classic" }
     ]
   },
 
@@ -191,7 +194,7 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
       stack.addClass("ville-wb-theme-modal-stack");
 
       const intro = new ville.ui.typography.Text(
-        "Preview any of the 7 Chameleon themes and Light/Dark mode live, then close when done."
+        "Preview any theme (including Clean Default, Raised, and Classic) and Light/Dark mode live, then close when done."
       );
       intro.setStyles({ opacity: "0.78", "font-size": "0.86rem" });
 
@@ -424,7 +427,10 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
         ["Ville Green", "ville"],
         ["Fluent 2", "fluent"],
         ["Carbon v11", "carbon"],
-        ["shadcn/ui", "shadcn"]
+        ["shadcn/ui", "shadcn"],
+        ["Clean - Default", "clean"],
+        ["Clean - Raised", "clean-raised"],
+        ["Clean - Classic", "clean-classic"]
       ]) {
         const miTheme = new ville.ui.menu.Button(label);
         miTheme.addListener("execute", () => {

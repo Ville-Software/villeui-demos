@@ -6,6 +6,9 @@
  * @require(ville.theme.obsidian.Theme)
  * @require(ville.theme.shadcn.Theme)
  * @require(ville.theme.fluent.Theme)
+ * @require(ville.theme.clean.Theme)
+ * @require(ville.theme.clean.Classic)
+ * @require(ville.theme.clean.Raised)
  */
 qx.Theme.define("villeuiapp.theme.Theme", {
   meta: {

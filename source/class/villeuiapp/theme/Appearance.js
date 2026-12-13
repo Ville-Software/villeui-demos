@@ -7,6 +7,7 @@
  *
  * @require(ville.theme.ville.Appearance)
  * @require(ville.theme.fluent.Appearance)
+ * @require(ville.theme.clean.Appearance)
  * @require(ville.theme.mantine.Appearance)
  * @require(ville.theme.obsidian.Appearance)
  * @require(ville.theme.shadcn.Appearance)

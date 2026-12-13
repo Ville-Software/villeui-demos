@@ -15,7 +15,7 @@ const path = require("path");
 const ROOT = path.resolve(__dirname, "..");
 const VILLE_REPO = path.resolve(ROOT, "../ville");
 const DIST_DIR = path.join(ROOT, "dist");
-const VENDORS = ["ville", "fluent", "carbon", "mui", "mantine", "obsidian", "shadcn"];
+const VENDORS = ["ville", "fluent", "carbon", "mui", "mantine", "obsidian", "shadcn", "clean"];
 
 function copyDirRecursive(srcDir, destDir, filterFn) {
   if (!fs.existsSync(srcDir)) return;
@@ -206,7 +206,7 @@ function buildDemos() {
     );
   }
   console.log(
-    "✅ [2/4] Built 7 Chameleon theme stylesheets (bundle.{ville,fluent,carbon,mui,mantine,obsidian,shadcn}.min.css) & seeded WTM + SixMan datasets."
+    "✅ [2/4] Built 8 Chameleon theme stylesheets (bundle.{ville,fluent,carbon,mui,mantine,obsidian,shadcn,clean}.min.css) & seeded WTM + SixMan datasets."
   );
 
   // 3. Topologically order and transpile all villeuiapp.* classes
@@ -293,7 +293,7 @@ function buildDemos() {
       slug: "widgetbrowser",
       appClass: "villeuiapp.ApplicationWidgetBrowser",
       title: "Ville UI - Widget Browser",
-      subtitle: "Live Hot-Swapping Across Ville, Fluent 2, IBM Carbon, Material UI, Mantine, Obsidian & shadcn/ui"
+      subtitle: "Live Hot-Swapping Across Ville, Fluent 2, IBM Carbon, Material UI, Mantine, Obsidian, shadcn/ui & Clean (Default / Raised / Classic)"
     }
   ];
 
@@ -378,7 +378,7 @@ function buildDemos() {
     const isWidgetBrowser = t.slug === "widgetbrowser";
     const themePills = isWidgetBrowser
       ? [
-          `          <span class="theme-pill theme-pill--ville"><span class="dot dot--ville"></span>All 7 Themes</span>`,
+          `          <span class="theme-pill theme-pill--ville"><span class="dot dot--ville"></span>All 8 Themes (+3 Clean)</span>`,
           `          <span class="theme-pill theme-pill--fluent"><span class="dot dot--fluent"></span>Light / Dark</span>`
         ]
       : [

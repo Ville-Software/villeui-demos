@@ -1375,7 +1375,7 @@ qx.Class.define("villeuiapp.data.LocalData", {
     },
 
     vendorTheme: {
-      check: ["ville", "fluent", "carbon", "mui", "mantine", "obsidian", "shadcn"],
+      check: ["ville", "fluent", "clean", "clean-classic", "clean-raised", "carbon", "mui", "mantine", "obsidian", "shadcn"],
       init: "ville",
       apply: "_applyVendorTheme",
       event: "changeVendorTheme"
@@ -1469,7 +1469,7 @@ qx.Class.define("villeuiapp.data.LocalData", {
         const savedVendor = window.localStorage.getItem(KEYS.VENDOR);
         if (
           savedVendor &&
-          ["ville", "fluent", "carbon", "mui", "mantine", "obsidian", "shadcn"].includes(
+          ["ville", "fluent", "clean", "clean-classic", "clean-raised", "carbon", "mui", "mantine", "obsidian", "shadcn"].includes(
             savedVendor
           )
         ) {

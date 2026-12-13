@@ -523,7 +523,10 @@ qx.Class.define("villeuiapp.ApplicationSixMan", {
       themeSelect.addClass("sixman-theme-select");
       themeSelect.setItems([
         { label: "Theme: Ville", value: "ville" },
-        { label: "Theme: Fluent 2", value: "fluent" }
+        { label: "Theme: Fluent 2", value: "fluent" },
+        { label: "Theme: Clean - Default", value: "clean" },
+        { label: "Theme: Clean - Classic", value: "clean-classic" },
+        { label: "Theme: Clean - Raised", value: "clean-raised" }
       ]);
       themeSelect.setValue("ville");
       themeSelect.addListener("changeValue", (e) => {
