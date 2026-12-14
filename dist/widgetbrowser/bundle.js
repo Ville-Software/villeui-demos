@@ -26,7 +26,7 @@
 
 })();
 
-/* @villeui/core v1.0.0 — 240 Pure Path B Classes (0 qx.* files, Side-Effect-Safe ESM/CJS) */
+/* @villeui/core v1.0.0 — 241 Pure Path B Classes (0 qx.* files, Side-Effect-Safe ESM/CJS) */
 
 /* @villeui/core/kernel v1.0.0 — Zero-qx.* ES2025 OOP & Reactive-Property Kernel */
 (function () {
@@ -6264,14 +6264,12 @@ qx.Class.define("ville.data.DuckDBService", {
               g.away_team === teamObj.school_name ||
               g.home_team === teamObj.school_name
           )
-          .slice()
-          .sort((a, b) => b.season - a.season || b.week - a.week);
+          .toSorted((a, b) => b.season - a.season || b.week - a.week);
         teamRankings = (ds.rankings || [])
           .filter(
             (r) => r.team === teamObj.school_name && r.week === "FINAL"
           )
-          .slice()
-          .sort((a, b) => a.season - b.season);
+          .toSorted((a, b) => a.season - b.season);
       }
 
       let wins = 0;
@@ -34264,7 +34262,7 @@ qx.Class.define("ville.ui.form.CheckedList", {
           rowEl.insertBefore(box, rowEl.firstChild);
         }
         box.setAttribute("data-checked", isChecked ? "true" : "false");
-        box.innerHTML = "";
+        box.replaceChildren();
         if (isChecked) {
           const svg = ville.ui.icon.Default.createDomElement("CHECK", {
             size: 12,
@@ -38781,6 +38779,19 @@ qx.Class.define("ville.ui.form.InputGroup", {
 
     this._rebuildSlots();
     this._bindInnerInputEvents();
+
+    if (
+      this.__input &&
+      typeof this.__input.getRequired === "function" &&
+      this.__input.getRequired()
+    ) {
+      this.setRequired(true);
+    }
+    this.addListener("changeRequired", (e) => {
+      if (this.__input && typeof this.__input.setRequired === "function") {
+        this.__input.setRequired(Boolean(e.getData()));
+      }
+    });
   },
 
   events: {
@@ -38847,6 +38858,22 @@ qx.Class.define("ville.ui.form.InputGroup", {
         return this.__input.getDomId();
       }
       return ville.ui.core.Box.prototype.getDomId.call(this);
+    },
+
+    /**
+     * Forwards explicit `domId` assignments to the inner `<input>` so the wrapper
+     * `<div>` never duplicates the control's `id`.
+     *
+     * @override
+     * @param {string|null} value New DOM `id`.
+     * @protected
+     */
+    _applyDomId(value) {
+      if (this.__input && typeof this.__input.setDomId === "function") {
+        this.__input.setDomId(value);
+        return;
+      }
+      ville.ui.core.Box.prototype._applyDomId.call(this, value);
     },
 
     _applyVariant(value, old) {
@@ -38985,7 +39012,11 @@ qx.Class.define("ville.ui.form.InputGroup", {
       });
 
       this.__input.addListener("input", (e) => {
-        this.fireDataEvent("input", e.getData());
+        const val =
+          e && typeof e.getData === "function"
+            ? e.getData()
+            : this.__input.getValue();
+        this.fireDataEvent("input", val);
       });
 
       if (typeof this.__input.addListener === "function") {
@@ -39001,6 +39032,44 @@ qx.Class.define("ville.ui.form.InputGroup", {
     },
 
     // --- IField / IForm / IStringForm Delegation ---
+
+    getInputElement() {
+      return this.__input && typeof this.__input.getInputElement === "function"
+        ? this.__input.getInputElement()
+        : null;
+    },
+
+    setName(name) {
+      if (this.__input && typeof this.__input.setName === "function") {
+        this.__input.setName(name);
+      }
+    },
+
+    getName() {
+      return this.__input && typeof this.__input.getName === "function"
+        ? this.__input.getName()
+        : null;
+    },
+
+    checkValidity() {
+      if (this.__input && typeof this.__input.checkValidity === "function") {
+        const valid = this.__input.checkValidity();
+        this.setValid(valid);
+        this.setAttribute("data-invalid", valid ? null : "true");
+        return valid;
+      }
+      return true;
+    },
+
+    reportValidity() {
+      if (this.__input && typeof this.__input.reportValidity === "function") {
+        const valid = this.__input.reportValidity();
+        this.setValid(valid);
+        this.setAttribute("data-invalid", valid ? null : "true");
+        return valid;
+      }
+      return true;
+    },
 
     setValue(value) {
       return this.__input ? this.__input.setValue(value) : null;
@@ -40266,6 +40335,14 @@ qx.Class.define("ville.ui.form.PinInput", {
       apply: "_rebuildCells"
     },
 
+    /** Native HTML base `name` attribute applied to each PIN cell (`<name>-digit-<n>`). */
+    name: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applyName"
+    },
+
     /** Combined string value across all PIN cells. */
     value: {
       check: "String",
@@ -40286,6 +40363,46 @@ qx.Class.define("ville.ui.form.PinInput", {
       this._rebuildCells();
     },
 
+    _getBaseCellId() {
+      return this.getDomId() || `ville-pin-${this.toHashCode()}`;
+    },
+
+    _getBaseCellName() {
+      return this.getName() || `ville-pin-${this.toHashCode()}`;
+    },
+
+    /**
+     * Returns the first digit cell's `<input>` ID so `<label for="...">` targets
+     * a valid labelable form control without duplicating the group container's `id`.
+     *
+     * @returns {string}
+     */
+    getLabelTargetId() {
+      return `${this._getBaseCellId()}-digit-1`;
+    },
+
+    _applyDomId(value) {
+      ville.ui.core.Box.prototype._applyDomId.call(this, value);
+      this._syncCellIdentifiers();
+    },
+
+    _applyName() {
+      this._syncCellIdentifiers();
+    },
+
+    _syncCellIdentifiers() {
+      if (!this.__cellInputs || this.__cellInputs.length === 0) return;
+      const baseId = this._getBaseCellId();
+      const baseName = this._getBaseCellName();
+      for (let i = 0; i < this.__cellInputs.length; i++) {
+        const el = this.__cellInputs[i].getContentElement();
+        el.setAttributes({
+          id: `${baseId}-digit-${i + 1}`,
+          name: `${baseName}-digit-${i + 1}`
+        });
+      }
+    },
+
     _rebuildCells() {
       this._removeAll();
       this.__cellInputs = [];
@@ -40295,12 +40412,16 @@ qx.Class.define("ville.ui.form.PinInput", {
       const isMasked = this.getMask();
       const ph = this.getPlaceholder() || "·";
       const currentChars = String(this.getValue() || "").split("");
+      const baseId = this._getBaseCellId();
+      const baseName = this._getBaseCellName();
 
       for (let i = 0; i < count; i++) {
         const cell = new ville.ui.core.Box("input");
         cell.addClass("ville-pin-cell");
         const el = cell.getContentElement();
         el.setAttributes({
+          id: `${baseId}-digit-${i + 1}`,
+          name: `${baseName}-digit-${i + 1}`,
           type: isMasked ? "password" : "text",
           inputmode: isNum ? "numeric" : "text",
           pattern: isNum ? "[0-9]*" : "[A-Za-z0-9]*",
@@ -40508,6 +40629,14 @@ qx.Class.define("ville.ui.form.PinInput", {
           cell.setAttribute("value", ch);
         }
       }
+    },
+
+    checkValidity() {
+      const val = String(this.getValue() || "");
+      const ok = !this.getRequired() || val.length >= (this.getLength() || 6);
+      this.setValid(ok);
+      this.setAttribute("data-invalid", ok ? null : "true");
+      return ok;
     },
 
     resetValue() {
@@ -41229,6 +41358,9 @@ qx.Class.define("ville.ui.form.renderer.Abstract", {
     /** @type {ville.ui.core.Widget[]} @protected */
     _errorLabels: null,
 
+    /** @type {number} @protected */
+    _buttonCount: 0,
+
     /**
      * Intercepts native HTML `<form>` submission (`Enter` key or `<button type="submit">`)
      * and invokes `this._form.submit()`.
@@ -41252,6 +41384,8 @@ qx.Class.define("ville.ui.form.renderer.Abstract", {
      */
     _render() {
       if (!this._form) return;
+
+      this._buttonCount = 0;
 
       const groups = this._form.getGroups();
       for (let i = 0; i < groups.length; i++) {
@@ -41313,19 +41447,23 @@ qx.Class.define("ville.ui.form.renderer.Abstract", {
       fieldBox.addClass("wtx-field-group ville-form-field");
 
       const itemId =
-        item && typeof item.getDomId === "function" ? item.getDomId() : null;
+        item && typeof item.getLabelTargetId === "function"
+          ? item.getLabelTargetId()
+          : item && typeof item.getDomId === "function"
+            ? item.getDomId()
+            : null;
 
       if (labelText && !opts.hideLabel) {
-        const labelWidget = new ville.ui.basic.Label(labelText);
+        const labelWidget = new ville.ui.form.Label(labelText, itemId);
         labelWidget.setStyles({ fontSize: "0.875rem", fontWeight: "500" });
-        if (itemId) {
-          labelWidget.setAttribute("for", itemId);
+        if (item && typeof item.getRequired === "function" && item.getRequired()) {
+          labelWidget.setAttribute("data-required", "true");
         }
         this._labels.push(labelWidget);
 
         if (opts.rightAccessory instanceof ville.ui.core.Widget) {
           const labelRow = new ville.ui.core.Box("div");
-          labelRow.addClass("wtx-field-label-row");
+          labelRow.addClass("wtx-field-label-row ville-form-label-row");
           labelRow.add(labelWidget);
           labelRow.add(opts.rightAccessory);
           fieldBox.add(labelRow);
@@ -41421,7 +41559,9 @@ qx.Class.define("ville.ui.form.renderer.Abstract", {
      * @param {Object|null} [options]
      */
     addButton(button, options) {
-      const btnType = (options && options.type) || "submit";
+      const btnType =
+        (options && options.type) || (this._buttonCount === 0 ? "submit" : "button");
+      this._buttonCount++;
       if (button && typeof button.setAttribute === "function") {
         button.setAttribute("type", btnType);
       }
@@ -41447,6 +41587,185 @@ qx.Class.define("ville.ui.form.renderer.Abstract", {
 qx.Class.define("ville.ui.form.renderer.AbstractVStackRenderer", {
   type: "abstract",
   extend: ville.ui.form.renderer.Abstract
+});
+
+
+/* === ville.ui.form.renderer.Single (Standalone Transpiled) === */
+/**
+ * Canonical Single-Column Semantic Form Renderer (`ville.ui.form.renderer.Single`).
+ *
+ * Concrete Path B counterpart to Qooxdoo's `qx.ui.form.renderer.Single` built on
+ * {@link ville.ui.form.renderer.Abstract}:
+ *  - Renders a semantic `<form novalidate>` vertical stack (`VStack`).
+ *  - Wires `<label for="...">` to every field via `ville.ui.form.Label` (supporting
+ *    `options.rightAccessory`, `options.hideLabel`, and reactive `<small role="alert">`
+ *    validation feedback).
+ *  - Groups action buttons in a `.ville-form-actions` container supporting `"start"`,
+ *    `"end"`, and `"stretch"` (full-width auth-card buttons) alignments, automatically
+ *    marking the first button `type="submit"` and secondary buttons `type="button"`.
+ *  - Supports an optional hidden `autocomplete="username"` input (`autocompleteUsername`)
+ *    for password-only forms (e.g., Confirm Password / Update Password) to satisfy
+ *    browser password-manager accessibility heuristics.
+ */
+qx.Class.define("ville.ui.form.renderer.Single", {
+  extend: ville.ui.form.renderer.Abstract,
+
+  /**
+   * @param {ville.ui.form.Form} form The form instance to render.
+   * @param {{ gap?: "xs"|"sm"|"md"|"lg"|"xl", buttonAlign?: "start"|"end"|"stretch", autocompleteUsername?: string|null }} [options]
+   */
+  construct(form, options = null) {
+    // @ts-ignore - @qooxdoo/compiler transforms ville.ui.form.renderer.Abstract.call(this) inside qx.Class.define
+    ville.ui.form.renderer.Abstract.call(this, form);
+
+    this.addClass("ville-form-single");
+
+    const opts = options || {};
+    if (opts.gap) {
+      this.setGap(opts.gap);
+    }
+    if (opts.buttonAlign) {
+      this.setButtonAlign(opts.buttonAlign);
+    }
+    if (opts.autocompleteUsername != null) {
+      this.setAutocompleteUsername(opts.autocompleteUsername);
+    }
+  },
+
+  properties: {
+    /**
+     * Alignment of the button actions row (`"start"`, `"end"`, or `"stretch"` for full-width buttons).
+     */
+    buttonAlign: {
+      check: ["start", "end", "stretch"],
+      init: "start",
+      apply: "_applyButtonAlign"
+    },
+
+    /**
+     * Optional username/email value rendered in a hidden `<input autocomplete="username">`
+     * element inside password-only forms for password-manager accessibility.
+     */
+    autocompleteUsername: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applyAutocompleteUsername"
+    }
+  },
+
+  members: {
+    /** @type {ville.ui.core.Box|null} @protected */
+    _actionsContainer: null,
+
+    /** @type {ville.ui.core.Box|null} @protected */
+    _usernameField: null,
+
+    /**
+     * @override
+     * @protected
+     */
+    _render() {
+      this._actionsContainer = null;
+      this._usernameField = null;
+      this._syncAutocompleteUsername(this.getAutocompleteUsername());
+      ville.ui.form.renderer.Abstract.prototype._render.call(this);
+    },
+
+    /**
+     * Adds an action button into the grouped `.ville-form-actions` row.
+     *
+     * @override
+     * @param {ville.ui.form.Button} button
+     * @param {Object|null} [options]
+     */
+    addButton(button, options) {
+      if (!this._actionsContainer) {
+        this._actionsContainer = new ville.ui.core.Box("div");
+        this._actionsContainer.addClass("ville-form-actions");
+        this._actionsContainer.setAttribute(
+          "data-align",
+          this.getButtonAlign() || "start"
+        );
+        this._add(this._actionsContainer);
+      }
+
+      const btnType =
+        (options && options.type) ||
+        (this._buttonCount === 0 ? "submit" : "button");
+      this._buttonCount++;
+
+      if (button && typeof button.setAttribute === "function") {
+        button.setAttribute("type", btnType);
+      }
+      if (this.getButtonAlign() === "stretch" && button && typeof button.addClass === "function") {
+        button.addClass("ville-form-btn-full");
+      }
+
+      this._actionsContainer.add(button);
+    },
+
+    _applyButtonAlign(value) {
+      const align = value || "start";
+      if (!this._actionsContainer) return;
+
+      this._actionsContainer.setAttribute("data-align", align);
+      const children =
+        typeof this._actionsContainer.getChildren === "function"
+          ? this._actionsContainer.getChildren()
+          : [];
+      for (let i = 0; i < children.length; i++) {
+        const child = children[i];
+        if (!child) continue;
+        if (align === "stretch" && typeof child.addClass === "function") {
+          child.addClass("ville-form-btn-full");
+        } else if (typeof child.removeClass === "function") {
+          child.removeClass("ville-form-btn-full");
+        }
+      }
+    },
+
+    _applyAutocompleteUsername(value) {
+      this._syncAutocompleteUsername(value);
+    },
+
+    /**
+     * Inserts, updates, or removes the hidden `autocomplete="username"` field
+     * at the top of the `<form>` for password-only forms.
+     *
+     * @param {string|null} value Username or email string.
+     * @protected
+     */
+    _syncAutocompleteUsername(value) {
+      if (value == null || value === "") {
+        if (this._usernameField) {
+          this._remove(this._usernameField);
+          this._usernameField.dispose();
+          this._usernameField = null;
+        }
+        return;
+      }
+
+      if (!this._usernameField) {
+        const input = new ville.ui.core.Box("input");
+        input.getContentElement().setAttributes({
+          type: "text",
+          id: `ville-form-username-${this.toHashCode()}`,
+          name: "username",
+          autocomplete: "username",
+          value: String(value),
+          readonly: "readonly",
+          tabindex: "-1",
+          "aria-hidden": "true",
+          hidden: "hidden"
+        });
+        this._usernameField = input;
+        this._addAt(input, 0);
+      } else {
+        this._usernameField.getContentElement().setAttribute("value", String(value));
+      }
+    }
+  }
 });
 
 
@@ -49410,7 +49729,7 @@ qx.Class.define("ville.ui.overlay.Notification", {
      */
     _populateCardDom(rec) {
       const { card } = rec;
-      card.innerHTML = "";
+      card.replaceChildren();
       card.setAttribute("data-variant", rec.variant);
       card.setAttribute(
         "data-persistent",
@@ -55761,7 +56080,7 @@ qx.Class.define("ville.ui.table.Table", {
     },
 
     _populateColumnMenuDom(pop, model) {
-      pop.innerHTML = "";
+      pop.replaceChildren();
       const colCount = model.getColumnCount();
 
       const hdr = document.createElement("div");
@@ -56682,6 +57001,7 @@ qx.Class.define("ville.ui.table.Table", {
       };
 
       input.addEventListener("keydown", (ke) => {
+        if (ke.isComposing || ke.keyCode === 229) return;
         if (ke.key === "Enter") {
           ke.preventDefault();
           commit(true);
@@ -60392,6 +60712,10 @@ const Typography = globalThis.ville?.ui?.typography?.Typography;
 
 const Form = globalThis.ville?.ui?.form?.Form;
 
+const FormLabel = globalThis.ville?.ui?.form?.Label;
+
+const SingleFormRenderer = globalThis.ville?.ui?.form?.renderer?.Single;
+
 const FieldSet = globalThis.ville?.ui?.form?.FieldSet;
 
 const Button = globalThis.ville?.ui?.form?.Button;
@@ -63336,7 +63660,7 @@ qx.Class.define("villeuiapp.pages.app.AdminView", {
     btnResetEdits.setVariant("default");
     btnResetEdits.addListener("execute", () => {
       store.setRanges(
-        JSON.parse(JSON.stringify(villeuiapp.data.LocalData.RANGES))
+        structuredClone(villeuiapp.data.LocalData.RANGES)
       );
       this.refresh();
       ville.ui.overlay.Notification.info(
@@ -65797,8 +66121,7 @@ qx.Class.define("villeuiapp.pages.Dashboard", {
       const store = villeuiapp.data.LocalData.getInstance();
       const sorted = store
         .getRanges()
-        .slice()
-        .sort(
+        .toSorted(
           (a, b) =>
             ((b.highest_peak && b.highest_peak.elevation_ft) || 0) -
             ((a.highest_peak && a.highest_peak.elevation_ft) || 0)

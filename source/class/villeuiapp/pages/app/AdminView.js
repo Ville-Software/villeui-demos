@@ -125,7 +125,7 @@ qx.Class.define("villeuiapp.pages.app.AdminView", {
     btnResetEdits.setVariant("default");
     btnResetEdits.addListener("execute", () => {
       store.setRanges(
-        JSON.parse(JSON.stringify(villeuiapp.data.LocalData.RANGES))
+        structuredClone(villeuiapp.data.LocalData.RANGES)
       );
       this.refresh();
       ville.ui.overlay.Notification.info(

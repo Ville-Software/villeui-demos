@@ -310,8 +310,7 @@ qx.Class.define("villeuiapp.pages.Dashboard", {
       const store = villeuiapp.data.LocalData.getInstance();
       const sorted = store
         .getRanges()
-        .slice()
-        .sort(
+        .toSorted(
           (a, b) =>
             ((b.highest_peak && b.highest_peak.elevation_ft) || 0) -
             ((a.highest_peak && a.highest_peak.elevation_ft) || 0)
