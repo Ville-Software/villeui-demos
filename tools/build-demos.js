@@ -11,6 +11,10 @@
 
 const fs = require("fs");
 const path = require("path");
+const { runModernWebGuidanceCheck } = require(path.resolve(
+  __dirname,
+  "../../ville/tools/check-modern-web-guidance.js"
+));
 
 const ROOT = path.resolve(__dirname, "..");
 const VILLE_REPO = path.resolve(ROOT, "../ville");
@@ -583,6 +587,7 @@ function buildDemos() {
 
 if (require.main === module) {
   buildDemos();
+  runModernWebGuidanceCheck(ROOT, { label: "@villesoftware/villeui-demos" });
 }
 
 module.exports = { buildDemos };
