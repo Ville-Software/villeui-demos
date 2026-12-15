@@ -427,13 +427,33 @@ qx.Class.define("villeuiapp.pages.Dashboard", {
         return;
       }
 
-      // Attempt lazy load of local Plotly bundle once
+      // Attempt lazy load of build-selected Tier 1 Plotly.js partial bundle (`STRAT-EXT-02`)
       if (
         typeof document !== "undefined" &&
         !this.__plotlyScriptLoading &&
         typeof document.createElement === "function"
       ) {
         this.__plotlyScriptLoading = true;
+        const envGet = (key, fallback) => {
+          if (
+            typeof ville !== "undefined" &&
+            ville.core &&
+            ville.core.Environment &&
+            typeof ville.core.Environment.get === "function"
+          ) {
+            const v = ville.core.Environment.get(key);
+            if (v !== undefined && v !== null) return v;
+          }
+          if (
+            typeof window !== "undefined" &&
+            window.qx &&
+            window.qx.$$environment &&
+            window.qx.$$environment[key] !== undefined
+          ) {
+            return window.qx.$$environment[key];
+          }
+          return fallback;
+        };
         const resBase =
           typeof window !== "undefined" &&
           window.qx &&
@@ -442,25 +462,43 @@ qx.Class.define("villeuiapp.pages.Dashboard", {
           window.qx.$$libraries.villeui.resourceUri
             ? window.qx.$$libraries.villeui.resourceUri
             : "../resource";
-        const script = document.createElement("script");
-        script.src = `${resBase}/villeuiapp/js/plotly.min.js`;
-        script.async = true;
-        script.onload = () => {
-          this._renderPlotlyChart();
-        };
-        script.onerror = () => {
-          const cdnScript = document.createElement("script");
-          cdnScript.src = "https://cdn.plot.ly/plotly-2.35.2.min.js";
-          cdnScript.async = true;
-          cdnScript.onload = () => {
+        const source = envGet("ville.plotly.source", "hybrid");
+        const localUrl = envGet(
+          "ville.plotly.localUrl",
+          `${resBase}/villeuiapp/js/plotly-basic.min.js`
+        );
+        const cdnUrl = envGet(
+          "ville.plotly.cdnUrl",
+          "https://cdn.plot.ly/plotly-basic-2.35.2.min.js"
+        );
+
+        const loadScript = (src, onError) => {
+          const s = document.createElement("script");
+          s.src = src;
+          s.async = true;
+          s.onload = () => {
+            this.__plotlyScriptLoading = false;
             this._renderPlotlyChart();
           };
-          cdnScript.onerror = () => {
-            this.__plotlyScriptLoading = false;
-          };
-          document.head.appendChild(cdnScript);
+          s.onerror = onError;
+          document.head.appendChild(s);
         };
-        document.head.appendChild(script);
+
+        if (source === "cdn") {
+          loadScript(cdnUrl, () => {
+            this.__plotlyScriptLoading = false;
+          });
+        } else if (source === "local") {
+          loadScript(localUrl, () => {
+            this.__plotlyScriptLoading = false;
+          });
+        } else {
+          loadScript(localUrl, () => {
+            loadScript(cdnUrl, () => {
+              this.__plotlyScriptLoading = false;
+            });
+          });
+        }
       }
     }
   }

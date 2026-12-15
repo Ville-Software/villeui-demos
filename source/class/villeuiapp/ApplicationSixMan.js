@@ -1062,35 +1062,82 @@ qx.Class.define("villeuiapp.ApplicationSixMan", {
       });
     },
 
+    /**
+     * Loads the build-selected Tier 1 Plotly.js partial bundle (`STRAT-EXT-02`)
+     * configured in `ville.core.Environment` (`ville.plotly.{source,localUrl,cdnUrl}`).
+     *
+     * @param {Function} onReady
+     * @protected
+     */
+    _ensurePlotlyLoaded(onReady) {
+      if (
+        typeof window !== "undefined" &&
+        window.Plotly &&
+        typeof window.Plotly.react === "function"
+      ) {
+        onReady();
+        return;
+      }
+      if (this.__plotlyLoading || typeof document === "undefined") {
+        return;
+      }
+      this.__plotlyLoading = true;
+      const envGet = (key, fallback) => {
+        if (
+          typeof ville !== "undefined" &&
+          ville.core &&
+          ville.core.Environment &&
+          typeof ville.core.Environment.get === "function"
+        ) {
+          const v = ville.core.Environment.get(key);
+          if (v !== undefined && v !== null) return v;
+        }
+        if (window.qx && window.qx.$$environment && window.qx.$$environment[key] !== undefined) {
+          return window.qx.$$environment[key];
+        }
+        return fallback;
+      };
+      const resBase =
+        window.qx &&
+        window.qx.$$libraries &&
+        window.qx.$$libraries.villeui &&
+        window.qx.$$libraries.villeui.resourceUri
+          ? window.qx.$$libraries.villeui.resourceUri
+          : "../resource";
+      const source = envGet("ville.plotly.source", "hybrid");
+      const localUrl = envGet("ville.plotly.localUrl", `${resBase}/villeuiapp/js/plotly-basic.min.js`);
+      const cdnUrl = envGet("ville.plotly.cdnUrl", "https://cdn.plot.ly/plotly-basic-2.35.2.min.js");
+
+      const loadScript = (src, onError) => {
+        const s = document.createElement("script");
+        s.src = src;
+        s.async = true;
+        s.onload = () => {
+          this.__plotlyLoading = false;
+          onReady();
+        };
+        s.onerror = onError;
+        document.head.appendChild(s);
+      };
+
+      if (source === "cdn") {
+        loadScript(cdnUrl, () => { this.__plotlyLoading = false; });
+      } else if (source === "local") {
+        loadScript(localUrl, () => { this.__plotlyLoading = false; });
+      } else {
+        loadScript(localUrl, () => {
+          loadScript(cdnUrl, () => { this.__plotlyLoading = false; });
+        });
+      }
+    },
+
     _renderModalTrajectoryChart(teamObj, rankings) {
       if (
         typeof window === "undefined" ||
         !window.Plotly ||
         typeof window.Plotly.react !== "function"
       ) {
-        if (!this.__plotlyLoading && typeof document !== "undefined") {
-          this.__plotlyLoading = true;
-          const resBase =
-            window.qx &&
-            window.qx.$$libraries &&
-            window.qx.$$libraries.villeui &&
-            window.qx.$$libraries.villeui.resourceUri
-              ? window.qx.$$libraries.villeui.resourceUri
-              : "../resource";
-          const script = document.createElement("script");
-          script.src = `${resBase}/villeuiapp/js/plotly.min.js`;
-          script.async = true;
-          script.onload = () => this._renderModalTrajectoryChart(teamObj, rankings);
-          script.onerror = () => {
-            const cdnScript = document.createElement("script");
-            cdnScript.src = "https://cdn.plot.ly/plotly-2.35.2.min.js";
-            cdnScript.async = true;
-            cdnScript.onload = () => this._renderModalTrajectoryChart(teamObj, rankings);
-            cdnScript.onerror = () => { this.__plotlyLoading = false; };
-            document.head.appendChild(cdnScript);
-          };
-          document.head.appendChild(script);
-        }
+        this._ensurePlotlyLoaded(() => this._renderModalTrajectoryChart(teamObj, rankings));
         return;
       }
 
@@ -1526,29 +1573,7 @@ qx.Class.define("villeuiapp.ApplicationSixMan", {
         !window.Plotly ||
         typeof window.Plotly.react !== "function"
       ) {
-        if (!this.__plotlyLoading && typeof document !== "undefined") {
-          this.__plotlyLoading = true;
-          const resBase =
-            window.qx &&
-            window.qx.$$libraries &&
-            window.qx.$$libraries.villeui &&
-            window.qx.$$libraries.villeui.resourceUri
-              ? window.qx.$$libraries.villeui.resourceUri
-              : "../resource";
-          const script = document.createElement("script");
-          script.src = `${resBase}/villeuiapp/js/plotly.min.js`;
-          script.async = true;
-          script.onload = () => this._renderAnalyticsCharts();
-          script.onerror = () => {
-            const cdnScript = document.createElement("script");
-            cdnScript.src = "https://cdn.plot.ly/plotly-2.35.2.min.js";
-            cdnScript.async = true;
-            cdnScript.onload = () => this._renderAnalyticsCharts();
-            cdnScript.onerror = () => { this.__plotlyLoading = false; };
-            document.head.appendChild(cdnScript);
-          };
-          document.head.appendChild(script);
-        }
+        this._ensurePlotlyLoaded(() => this._renderAnalyticsCharts());
         return;
       }
 

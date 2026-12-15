@@ -15,6 +15,10 @@ const { runModernWebGuidanceCheck } = require(path.resolve(
   __dirname,
   "../../ville/tools/check-modern-web-guidance.js"
 ));
+const { resolvePlotlyOptimization } = require(path.resolve(
+  __dirname,
+  "../../ville/tools/optimize-plotly.js"
+));
 
 const ROOT = path.resolve(__dirname, "..");
 const VILLE_REPO = path.resolve(ROOT, "../ville");
@@ -303,6 +307,21 @@ function buildDemos() {
 
   const allAppChunksJoined = orderedNames.map((n) => transpiledChunks[n]).join("\n\n");
 
+  const plotlyOpt = resolvePlotlyOptimization({
+    projectRoot: ROOT,
+    jsFiles: allAppJsFiles,
+    localResourcePrefix: "../resource/villeuiapp/js"
+  });
+  console.log(
+    `📊 [Plotly.js Tier 1] Selected "${plotlyOpt.bundle}" (${plotlyOpt.npmPackage}) · traces: [${plotlyOpt.traces.join(", ")}] · source: ${plotlyOpt.source} · CDN: ${plotlyOpt.cdnUrl}`
+  );
+  for (const w of plotlyOpt.warnings) {
+    console.warn(`⚠️  [Plotly.js Tier 1] ${w}`);
+  }
+  const plotlyEnvLines = Object.entries(plotlyOpt.environment).map(
+    ([k, v]) => `    ${JSON.stringify(k)}: ${JSON.stringify(v)},`
+  );
+
   for (const target of demoTargets) {
     const targetDir = path.join(DIST_DIR, target.slug);
     fs.mkdirSync(targetDir, { recursive: true });
@@ -319,6 +338,7 @@ function buildDemos() {
       `    "ville.cssLayout": true,`,
       `    "ville.cssEngine": "ville",`,
       `    "ville.css.bundleAllThemes": true,`,
+      ...plotlyEnvLines,
       `    "ville.kernel.qxAliases": true`,
       `  }, g.qx.$$environment || {});`,
       `})();`,
@@ -581,7 +601,8 @@ function buildDemos() {
 
   return {
     totalClasses: orderedNames.length,
-    targets: demoTargets.map((t) => t.slug)
+    targets: demoTargets.map((t) => t.slug),
+    plotly: plotlyOpt
   };
 }
 
