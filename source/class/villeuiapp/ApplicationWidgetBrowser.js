@@ -40,6 +40,7 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
     __sampleModal: null,
     __sampleDrawer: null,
     __sampleWindow: null,
+    __sampleAlertDialog: null,
 
     _readSavedTheme() {
       try {
@@ -175,7 +176,8 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
         this._buildTabsMenusAndNavTab(),
         this._buildOverlaysAndIndicatorsTab(),
         this._buildLayoutsAndFieldSetsTab(),
-        this._buildTypographyAndLocaleTab()
+        this._buildTypographyAndLocaleTab(),
+        this._buildV1PrimitivesTab()
       ]) {
         this.__tabView.add(tabPage);
       }
@@ -1029,6 +1031,310 @@ qx.Class.define("villeuiapp.ApplicationWidgetBrowser", {
       );
 
       stack.add(locCard, typeCard);
+      page.add(stack);
+      return page;
+    },
+
+    // =========================================================================
+    // TAB 8: v1.0 Universal Primitives (Sprints 1 & 2)
+    // =========================================================================
+    _buildV1PrimitivesTab() {
+      const page = new ville.ui.tabview.Page("8. v1.0 Primitives");
+      const stack = new ville.ui.layout.VStack({ gap: "md", padding: 12 });
+
+      // 1. Alerts (`ville.ui.feedback.Alert`)
+      const alertSection = this._createSectionCard(
+        "Inline Alerts (ville.ui.feedback.Alert)",
+        "Semantic role=status / role=alert banners with light, filled, and outline variants."
+      );
+      const alertStack = new ville.ui.layout.VStack({ gap: "sm" });
+      const infoAlert = new ville.ui.feedback.Alert(
+        "System Update",
+        "All 8 Chameleon themes hot-swap with zero page reload.",
+        "info"
+      );
+      const successAlert = new ville.ui.feedback.Alert(
+        "Build Verified",
+        "0 qx.* leaks and 0 Modern Web Guidance findings.",
+        "success"
+      );
+      const warnAlert = new ville.ui.feedback.Alert(
+        "Dismissible Warning",
+        "Click × to test dismissal, then use Restore below.",
+        "warning"
+      );
+      warnAlert.setDismissible(true);
+      const errAlert = new ville.ui.feedback.Alert(
+        "Action Required",
+        "High-contrast filled error alert banner.",
+        "error"
+      );
+      errAlert.setVariant("filled");
+
+      const restoreAlertBtn = new ville.ui.form.Button("Restore Warning Alert", null, "default");
+      restoreAlertBtn.setSize("xs");
+      restoreAlertBtn.addListener("execute", () => warnAlert.showAlert());
+
+      alertStack.add(infoAlert, successAlert, warnAlert, errAlert, restoreAlertBtn);
+      alertSection.add(alertStack);
+
+      // 2. Avatars & Badges (`ville.ui.basic.Avatar`, `ville.ui.indicator.Badge`)
+      const displaySection = this._createSectionCard(
+        "Avatars & Badges (ville.ui.basic.Avatar & ville.ui.indicator.Badge)",
+        "Initials fallback, presence status rings, count overflow (99+), and dot indicators."
+      );
+      const avatarRow = new ville.ui.layout.HGroup({ gap: "md", align: "center" });
+      avatarRow.setStyles({ "flex-wrap": "wrap" });
+      const av1 = new ville.ui.basic.Avatar("Chris Eskew", null, "sm");
+      av1.setStatus("online");
+      const av2 = new ville.ui.basic.Avatar("Ville Software", null, "md");
+      av2.setStatus("away");
+      const av3 = new ville.ui.basic.Avatar("Guadalupe Peak", null, "lg");
+      av3.setRadius("md");
+      av3.setStatus("busy");
+      const av4 = new ville.ui.basic.Avatar("Path B", null, "xl");
+      av4.setStatus("offline");
+      avatarRow.add(av1, av2, av3, av4);
+
+      const badgeRow = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
+      badgeRow.setStyles({ "flex-wrap": "wrap" });
+      const bNew = new ville.ui.indicator.Badge("v1.0 LTS", "info");
+      const bCount = new ville.ui.indicator.Badge(142, "error");
+      const bLight = new ville.ui.indicator.Badge("Verified", "success");
+      bLight.setVariant("light");
+      const bOutline = new ville.ui.indicator.Badge("Beta", "warning");
+      bOutline.setVariant("outline");
+      const bDot = new ville.ui.indicator.Badge(null, "success");
+      bDot.setDot(true);
+      badgeRow.add(bNew, bCount, bLight, bOutline, bDot);
+      displaySection.add(avatarRow, badgeRow);
+
+      // 3. Loaders & Skeletons (`ville.ui.indicator.Loader`, `ville.ui.indicator.Skeleton`)
+      const loadingSection = this._createSectionCard(
+        "Loaders & Skeletons (ville.ui.indicator.Loader & ville.ui.indicator.Skeleton)",
+        "Pure CSS loading indicators and shimmer placeholders (prefers-reduced-motion safe)."
+      );
+      const loaderRow = new ville.ui.layout.HGroup({ gap: "lg", align: "center" });
+      loaderRow.add(
+        new ville.ui.indicator.Loader("sm", "ring", "Loading ring"),
+        new ville.ui.indicator.Loader("md", "dots", "Loading dots"),
+        new ville.ui.indicator.Loader("md", "bars", "Loading bars"),
+        new ville.ui.indicator.Loader("lg", "ring", "Loading large")
+      );
+      const skelRow = new ville.ui.layout.HGroup({ gap: "md", align: "center" });
+      const skelAvatar = new ville.ui.indicator.Skeleton("circle", "44px", "44px");
+      const skelLines = new ville.ui.indicator.Skeleton("text", "100%", null);
+      skelLines.setLines(3);
+      skelLines.setStyles({ flex: "1 1 auto" });
+      skelRow.add(skelAvatar, skelLines);
+      loadingSection.add(loaderRow, skelRow);
+
+      // 4. Semantic Cards (`ville.ui.container.Card`)
+      const cardGrid = new ville.ui.layout.SimpleGrid();
+      cardGrid.setStyles({
+        display: "grid",
+        "grid-template-columns": "repeat(auto-fit, minmax(240px, 1fr))",
+        gap: "1rem"
+      });
+      for (const [title, sub, variant, body] of [
+        ["Outlined Card", "Default border surface", "outlined", "Semantic <article> with header, body, and footer slots."],
+        ["Elevated Card", "Subtle elevation shadow", "elevated", "Supports CSS @container queries and interactive hover feedback."],
+        ["Filled Card", "Tinted accent surface", "filled", "Zero utility-class lock-in; adapts automatically to all 8 themes."]
+      ]) {
+        const c = new ville.ui.container.Card(title, sub, variant);
+        c.setInteractive(true);
+        c.add(new ville.ui.typography.Text(body));
+        const footBtn = new ville.ui.form.Button("Inspect", null, "subtle");
+        footBtn.setSize("xs");
+        c.addToFooter(footBtn);
+        cardGrid.add(c);
+      }
+
+      // 5. Pagination, Stepper & AlertDialog
+      const navSection = this._createSectionCard(
+        "Pagination, Stepper & AlertDialog",
+        "Interactive semantic <nav>, <ol> stepper, and non-dismissible <dialog role=alertdialog>."
+      );
+      const pageReadout = new ville.ui.typography.Text("Active page: 5 of 12");
+      const pagination = new ville.ui.navigation.Pagination(12, 5);
+      pagination.setShowEdges(true);
+      pagination.addListener("pageChange", (e) => {
+        pageReadout.setText(`Active page: ${e.getData()} of 12`);
+      });
+
+      const stepper = new ville.ui.navigation.Stepper(
+        [
+          { label: "Audit", description: "761 vendor rows" },
+          { label: "Build", description: "Tier A primitives" },
+          { label: "Verify", description: "8 themes + SSR" }
+        ],
+        1
+      );
+      stepper.setClickable(true);
+      const stepBtns = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
+      const prevStepBtn = new ville.ui.form.Button("Prev Step", null, "default");
+      prevStepBtn.setSize("xs");
+      prevStepBtn.addListener("execute", () => stepper.prevStep());
+      const nextStepBtn = new ville.ui.form.Button("Next Step", null, "filled");
+      nextStepBtn.setSize("xs");
+      nextStepBtn.addListener("execute", () => stepper.nextStep());
+      stepBtns.add(prevStepBtn, nextStepBtn);
+
+      const alertDialogReadout = new ville.ui.typography.Text("AlertDialog status: Idle");
+      this.__sampleAlertDialog = new ville.ui.overlay.AlertDialog(
+        "Archive Production Snapshot?",
+        "This moves the snapshot to cold storage. You can restore it later from the vault.",
+        "danger"
+      );
+      this.__sampleAlertDialog.setConfirmLabel("Archive Snapshot");
+      this.__sampleAlertDialog.addListener("confirm", () => {
+        alertDialogReadout.setText("AlertDialog status: Confirmed!");
+      });
+      this.__sampleAlertDialog.addListener("cancel", () => {
+        alertDialogReadout.setText("AlertDialog status: Cancelled.");
+      });
+      const openAlertDialogBtn = new ville.ui.form.Button("Open AlertDialog", null, "outline");
+      openAlertDialogBtn.addListener("execute", () => this.__sampleAlertDialog.open());
+
+      navSection.add(
+        pagination,
+        pageReadout,
+        stepper,
+        stepBtns,
+        openAlertDialogBtn,
+        alertDialogReadout
+      );
+
+      // 6. ButtonGroup, SearchField & SegmentedControl (Sprint 3)
+      const controlsSection = this._createSectionCard(
+        "ButtonGroup, SearchField & SegmentedControl",
+        "Joined role=group buttons, native <input type=search> with clear button, and role=radiogroup segmented switchers."
+      );
+      const controlsReadout = new ville.ui.typography.Text("View: Grid · Search: (empty)");
+      const btnGroup = new ville.ui.form.ButtonGroup("horizontal", true);
+      btnGroup.setAriaLabel("Alignment actions");
+      for (const lbl of ["Left", "Center", "Right"]) {
+        const b = new ville.ui.form.Button(lbl, null, "default");
+        b.setSize("sm");
+        b.addListener("execute", () => {
+          controlsReadout.setText(`ButtonGroup clicked: ${lbl}`);
+        });
+        btnGroup.add(b);
+      }
+
+      const segCtrl = new ville.ui.form.SegmentedControl(["List", "Grid", "Board"], "Grid");
+      segCtrl.addListener("changeValue", (e) => {
+        controlsReadout.setText(`SegmentedControl active: ${e.getData()}`);
+      });
+
+      const searchField = new ville.ui.form.SearchField("Filter West Texas ranges...");
+      searchField.setDebounceMs(150);
+      searchField.addListener("search", (e) => {
+        const q = e.getData() || "(empty)";
+        controlsReadout.setText(`SearchField query: ${q}`);
+      });
+
+      const controlsRow = new ville.ui.layout.HGroup({ gap: "md", align: "center" });
+      controlsRow.setStyles({ "flex-wrap": "wrap" });
+      controlsRow.add(btnGroup, segCtrl);
+      controlsSection.add(controlsRow, searchField, controlsReadout);
+
+      // 7. EmptyState & Live Validator + FieldError (Sprints 3 & 4)
+      const feedbackSection = this._createSectionCard(
+        "EmptyState & Live Validator + FieldError (STRAT-FORM-01)",
+        "Standardized zero-data placeholder and reactive inline validation bound via Validator.bindField()."
+      );
+      const emptyState = new ville.ui.feedback.EmptyState(
+        "No Saved Reports Yet",
+        "Create your first custom query or import a dataset to populate this workspace.",
+        "SEARCH"
+      );
+      emptyState.setSize("sm");
+      const emptyCta = new ville.ui.form.Button("Create Report", null, "filled");
+      emptyCta.setSize("xs");
+      emptyState.addAction(emptyCta);
+
+      const emailBox = new ville.ui.layout.VStack({ gap: "xs" });
+      const emailField = new ville.ui.form.TextField("");
+      emailField.setPlaceholder("Type an email address (e.g. chris@ville.software)...");
+      const emailError = new ville.ui.form.FieldError();
+      const emailBinding = ville.ui.form.Validator.bindField(
+        emailField,
+        ville.ui.form.Validator.string().required("Email is required").email("Please enter a valid email address"),
+        emailError
+      );
+      const validateBtn = new ville.ui.form.Button("Validate Email", null, "default");
+      validateBtn.setSize("xs");
+      validateBtn.addListener("execute", () => emailBinding.validate());
+      emailBox.add(emailField, emailError, validateBtn);
+
+      feedbackSection.add(emptyState, emailBox);
+
+      // 8. Full-Screen Editorial LightBox (`ville.ui.overlay.LightBox`)
+      const lightboxSection = this._createSectionCard(
+        "Full-Screen LightBox (ville.ui.overlay.LightBox)",
+        "Native top-layer <dialog> full-bleed hero lightbox with keyboard ← / → / Escape navigation and pill Close/CTA controls."
+      );
+      const makeHeroSvg = (c1, c2, ridge) =>
+        `data:image/svg+xml,${encodeURIComponent(
+          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">` +
+            `<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">` +
+            `<stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/>` +
+            `</linearGradient></defs><rect width="1600" height="900" fill="url(#g)"/>` +
+            `<path d="${ridge}" fill="#0a100c" fill-opacity="0.72"/></svg>`
+        )}`;
+      const guadalupeSlides = [
+        {
+          kicker: "1 · Often Overlooked, Unmistakably Grand",
+          title: "Guadalupe Mountains National Park",
+          description: "Rising over 3,000 feet straight above the Chihuahuan Desert, Guadalupe Mountains is one of the quietest national parks in the continental United States.",
+          img: makeHeroSvg("#1c3b29", "#0f1e15", "M0,660 L340,420 L620,510 L980,260 L1320,440 L1600,360 L1600,900 L0,900 Z"),
+          alt: "Guadalupe Mountains silhouette rising above the desert",
+          credit: "Ville UI LightBox · Guadalupe v1.0 Showcase"
+        },
+        {
+          kicker: "2 · Quietly Holding the Highest Ground",
+          title: "Guadalupe Peak (8,751 ft) & El Capitan",
+          description: "The highest natural point in Texas, flanked by El Capitan—a sheer 1,000-foot Permian limestone cliff that has guided travelers across the Southwest for centuries.",
+          img: makeHeroSvg("#243949", "#101c26", "M0,700 L280,520 L680,240 L940,390 L1260,310 L1600,500 L1600,900 L0,900 Z"),
+          alt: "Guadalupe Peak and El Capitan cliff silhouette",
+          credit: "Ville UI LightBox · Guadalupe v1.0 Showcase"
+        },
+        {
+          kicker: "3 · Built on an Enduring Foundation",
+          title: "260-Million-Year-Old Global Reference Standard",
+          description: "Preserves the finest exposed Permian-age fossil reef on Earth—the global boundary reference standard for the Middle Permian.",
+          img: makeHeroSvg("#3f2e21", "#18110c", "M0,680 L420,470 L760,330 L1120,410 L1600,290 L1600,900 L0,900 Z"),
+          alt: "Permian reef limestone escarpment silhouette",
+          credit: "Ville UI LightBox · Guadalupe v1.0 Showcase"
+        }
+      ];
+      this.__sampleLightBox = new ville.ui.overlay.LightBox(guadalupeSlides, "fullscreen");
+      const lbBtns = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
+      lbBtns.setStyles({ "flex-wrap": "wrap" });
+      const openFullLbBtn = new ville.ui.form.Button("Open Full-Screen LightBox", null, "filled");
+      openFullLbBtn.addListener("execute", () => {
+        this.__sampleLightBox.setMode("fullscreen");
+        this.__sampleLightBox.openAt(0);
+      });
+      const openContainedLbBtn = new ville.ui.form.Button("Open Contained LightBox", null, "outline");
+      openContainedLbBtn.addListener("execute", () => {
+        this.__sampleLightBox.setMode("contained");
+        this.__sampleLightBox.openAt(0);
+      });
+      lbBtns.add(openFullLbBtn, openContainedLbBtn);
+      lightboxSection.add(lbBtns);
+
+      stack.add(
+        alertSection,
+        displaySection,
+        loadingSection,
+        cardGrid,
+        navSection,
+        controlsSection,
+        feedbackSection,
+        lightboxSection
+      );
       page.add(stack);
       return page;
     },

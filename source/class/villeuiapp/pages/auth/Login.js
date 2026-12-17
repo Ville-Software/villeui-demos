@@ -104,8 +104,8 @@ qx.Class.define("villeuiapp.pages.auth.Login", {
       "Forgot password?",
       "button"
     );
+    forgotLink.setSize("xs");
     forgotLink.setStyles({
-      fontSize: "0.82rem",
       color: "var(--wtx-text-secondary)",
       textDecoration: "underline"
     });

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" data-ville-theme="ville" data-mantine-color-scheme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gear 1: Zero-Build Drop-In HTML — Ville UI v1.0.0</title>
+  <link rel="stylesheet" href="../resource/villeuiapp/css/bundle.ville.min.css">
+  <style>
+    body { margin: 0; padding: 2.5rem 1.25rem; font-family: system-ui, -apple-system, sans-serif; background: var(--background, #f8fafc); color: var(--foreground, #18181b); }
+    #zero-build-mount { max-width: 720px; margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <div id="zero-build-mount"></div>
+  <script type="module">
+    import { ville, InlineRoot, VStack, HGroup, Card, Title, Text, TextField, Button, Alert, Modal, Badge, ThemeMeta } from "./villeui.min.mjs";
+    ThemeMeta.getInstance().setTheme(ville.theme.ville.Theme);
+    const root = new InlineRoot("#zero-build-mount");
+    const stack = new VStack({ gap: "md" });
+    const card = new Card();
+    const body = new VStack({ gap: "sm" });
+    body.add(
+      new Badge("Gear 1 · Zero-Build Drop-In ESM"),
+      new Title(2, "Plain HTML + <script type=module> — Zero Bundler"),
+      new Text("This page imports villeui.min.mjs directly in the browser with no Vite, no Node.js, and no build step. Ideal for prototypes, CDN embeds, and Strangler-Fig widgets via ville.ui.root.Inline."),
+      new Alert("Live Zero-Build Mount", "Mounted cleanly via ville.ui.root.Inline onto #zero-build-mount.", "success")
+    );
+    const nameField = new TextField("Guadalupe Peak");
+    const modal = new Modal("Zero-Build Native <dialog>");
+    const modalMsg = new Text("Hello from a native #top-layer dialog running with zero build step!");
+    modal.add(modalMsg);
+    const openBtn = new Button("Open Native Dialog", null, "filled");
+    openBtn.addListener("execute", () => {
+      modalMsg.setValue("Hello, " + (nameField.getValue() || "Explorer") + "! Rendered with zero build tools.");
+      modal.open();
+    });
+    const row = new HGroup({ gap: "sm", align: "center" });
+    row.add(nameField, openBtn);
+    body.add(row, modal);
+    card.add(body);
+    stack.add(card);
+    root.add(stack);
+  </script>
+</body>
+</html>
